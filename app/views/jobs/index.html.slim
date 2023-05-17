@@ -1,0 +1,74 @@
+=render partial: 'carousel'
+
+h2.total_job
+    | TOTAL JOBS :   
+    = @total_job
+/ .header_search
+= form_with url: "/jobs/search", class: 'header_search', method: :get do |f|
+        i.fa-solid.fa-magnifying-glass.search-icon
+        = text_field_tag :q , params[:q], class: 'search-input', :placeholder =>"Tìm kiếm theo kỹ năng, chức vụ, công ty..."
+        = submit_tag "SEARCH", name: nil, class: 'search-button'
+.content
+  .content_lastest-job
+    h1.heading-content
+      | LASTEST JOBS
+    hr
+    ul.row.justify-content-md-center.lastest_job-list.index
+      - @lastest_jobs.each do |job|
+          li.lastest_job-item.col-sm-7
+            .job_item-content
+              h4.job_item-title
+                = job.name
+              p.job_item-company-name
+                = job.description
+              .locate-salary
+                p.job_item-place
+                  i.fa-solid.fa-location-dot
+                  span
+                    = job.work_place
+                p.job_item-salary
+                  i.fa-solid.fa-dollar-sign
+                  span
+                    = job.salary
+  .content_city
+    h1.heading-content
+      | TOP CITIES
+    hr
+    .content_city-list
+      -@top_cities.each_slice(3) do |list|
+        .content_city-row.row.justify-content-md-center
+            -list.each do |city|
+              .col-sm.content_city-item
+                .city_item-info
+                  h3.city_item-name
+                    = city[0]
+                  p.city_item-total-jobs
+                    | TOTAL JOBS :
+                    = city[1]
+                  button.city_item-btn
+                    | VIEW MORES
+        
+    button.view-all
+      | ALL CITIES
+  .content_industry
+    h1.heading-content
+      | TOP INDUSTRY
+    hr
+    .content_industry-list
+        -@top_industry.each_slice(3) do |list|
+          .content_industry-row.row.justify-content-md-center
+             -list.each do |industry|
+              .col-sm.content_industry-item
+          
+                .industry_item-info
+                  h3.industry_item-name
+                    = industry[0]
+                  p.industry_item-total-jobs
+                    | TOTAL JOBS :
+                    = industry[1]
+                  button.industry_item-btn
+                    | VIEW MORES
+    button.view-all
+      | ALL INDUSTRIES
+
+       

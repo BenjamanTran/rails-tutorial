@@ -1,0 +1,23 @@
+#carouselExampleIndicators.carousel.slide[data-bs-ride="carousel"]
+  .carousel-indicators
+    button.active[type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" aria-current="true" aria-label="Slide 1"]
+    button[type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"]
+    button[type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"]
+  .carousel-inner
+    .carousel-item.active
+      = image_tag "banner.jpg" , class: " header_banner"
+      / img.d-block.w-100[src="danang.jpg" alt="..."]
+    .carousel-item
+      = image_tag "danang.jpg" , class: " header_banner"
+      / img.d-block.w-100[src="hanoi.jpeg" alt="..."]
+    .carousel-item
+      = image_tag "hcm-city.webp" , class: " header_banner"
+      / img.d-block.w-100[src="hcm.jpeg" alt="..."]
+  button.carousel-control-prev[type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev"]
+    span.carousel-control-prev-icon[aria-hidden="true"]
+    span.visually-hidden
+      | Previous
+  button.carousel-control-next[type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next"]
+    span.carousel-control-next-icon[aria-hidden="true"]
+    span.visually-hidden
+      | Next

@@ -1,0 +1,24 @@
+header
+  .head
+    .head_logo
+      = link_to root_path do
+        = image_tag "logo-itviec.png", id:"logo-header"
+    .head_block
+      .block_account
+        a.account_login[href="#"]
+          i.fa-solid.fa-right-to-bracket
+          span
+            | LOGIN
+        a.account_register[href="#"]
+          i.fa-solid.fa-registered
+          span
+            | REGISTER
+      .block_notify
+        a.notify_favorite
+          i.fa-solid.fa-heart
+          span
+            | FAVORITE
+        a.notify_hisrory
+          i.fa-solid.fa-bell
+          span
+            | HISTORY
