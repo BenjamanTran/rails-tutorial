@@ -18,3 +18,7 @@
 # end
 
 # Learn more: http://github.com/javan/whenever
+set :environment, 'development'
+every 1.day, at: '08:00' do
+    rake 'db:seed'
+  end

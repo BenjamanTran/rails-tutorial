@@ -71,7 +71,7 @@ group :test do
   gem "webdrivers"
 end
 #my add gems
-gem "countries", "~> 5.4"
+gem "countries", require: 'countries/global'
 gem 'formtastic', '~> 4.0'
 gem 'formtastic-bootstrap'
 gem 'slim'
@@ -114,4 +114,5 @@ gem 'dotenv-rails', groups: [:development, :test]
 
 # gem for evn
 gem "figaro"
-
+gem "activerecord-import" 
+gem 'unicode_utils'

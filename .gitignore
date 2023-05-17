@@ -39,6 +39,8 @@
 # /solr/development
 # /solr/pids
 # /solr/test
+
+!/solr/configsets/sunspot/conf/schema.xml
 /solr
 # test
 /test

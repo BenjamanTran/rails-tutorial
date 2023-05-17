@@ -1,7 +1,92 @@
-# This file should contain all the record creation needed to seed the database with its default values.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Examples:
-#
-#   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
-#   Character.create(name: "Luke", movie: movies.first)
+require "zip"
+require "csv"
+require "net/ftp"
+require "unicode_utils"
+City.delete_all
+Job.delete_all
+Industry.delete_all
+ftp = Net::FTP.new
+ftp.connect(ENV["FTP_HOST"], ENV["FTP_PORT"])
+ftp.login(ENV["FTP_USER"], ENV["FTP_PASSWORD"])
+ftp.get("jobs.zip", "jobs.zip")
+ftp.close
+job_list = []
+city_list = []
+industry_list = []
+cities = Country[:VN].subdivision_names_with_codes("vi")
+cities.each do |city|
+  city_list << City.new(name: city[0].gsub(/(Thành phố |Tỉnh )/, ""), slug: UnicodeUtils.downcase(UnicodeUtils.nfkd(city[0].gsub(/(Thành phố |Tỉnh )/, "").gsub("Đ", "D").gsub("đ", "d")).gsub(/[^\x00-\x7F]/, "").gsub(/[-\s]+/, "_")))
+end
+# IMPORT DATA CITY
+City.import city_list, :on_duplicate_key_ignore
+Zip::File.open("jobs.zip") do |file|
+  file.each do |item|
+    if File.extname(item.name) == ".csv"
+      csv_data = item.get_input_stream.read
+      csv_data.force_encoding("ISO-8859-1")
+      csv_data.encode!("UTF-8", "UTF-8", :invalid => :replace)
+      csv_objects = CSV.parse(csv_data, headers: true).map(&:to_hash)
+      csv_objects.each_with_index do |row, index|
+        industry_list << Industry.new(name: row["category"], slug: UnicodeUtils.downcase(UnicodeUtils.nfkd(row["category"].gsub("Đ", "D").gsub("đ", "d")).gsub(/[^\x00-\x7F]/, "").gsub(/\/|\,|\s|\-/, "_")))
+      end
+      # IMPORT DATA INDUSTRY
+      Industry.import industry_list, :on_duplicate_key_ignore
+      csv_objects.each_with_index do |row, index|
+        job_list << Job.new(
+          benefit: row["benefit"],
+          company_address: row["company address"],
+          company_district: row["company district"],
+          company_id: row["company id"],
+          company_name: row["company name"],
+          company_province: row["company province"],
+          description: row["description"],
+          level: row["level"],
+          name: row["name"],
+          requirement: row["requirement"],
+          salary: row["salary"],
+          type_job: row["type"],
+          contact_email: row["contact email"],
+          contact_name: row["contact name"],
+          contact_phone: row["contact phone"],
+          work_place: row["work place"].gsub(/[\[\]"]/, ""),
+          industry_id: Industry.find_by(name: row["category"]).id,
+        )
+      end
+    end
+  end
+end
+Job.import job_list, :on_duplicate_key_ignore
+
+
+
+# IMPORT DATA WITH LOCAL FILE
+
+#CSV.foreach("/home/tantt/Documents/jobs.csv", headers: true) do |row|
+#   industry_list << Industry.new(name: row["category"] , slug: UnicodeUtils.downcase(UnicodeUtils.nfkd(row["category"].gsub("Đ", "D").gsub("đ", "d")).gsub(/[^\x00-\x7F]/, "").gsub(/\/|\,|\s|\-/, '_')))
+# end
+# Industry.import industry_list, :on_duplicate_key_ignore
+# ids = Industry.select("MIN(id) as id").group(:name).collect(&:id)
+# Industry.where("id NOT IN (?)",ids).destroy_all
+
+# CSV.foreach("/home/tantt/Documents/jobs.csv", headers: true) do |row|
+#   job_list << Job.new(
+#     benefit: row["benefit"],
+#     company_address: row["company address"],
+#     company_district: row["company district"],
+#     company_id: row["company id"],
+#     company_name: row["company name"],
+#     company_province: row["company province"],
+#     description: row["description"],
+#     level: row["level"],
+#     name: row["name"],
+#     requirement: row["requirement"],
+#     salary: row["salary"],
+#     type_job: row["type"],
+#     contact_email: row["contact email"],
+#     contact_name: row["contact name"],
+#     contact_phone: row["contact phone"],
+#     work_place: row["work place"].gsub(/[\[\]"]/,''),
+#     industry_id: Industry.find_by(name: row["category"]).id
+#   )
+# end
+# Job.import job_list, :on_duplicate_key_ignore

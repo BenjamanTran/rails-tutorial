@@ -92,7 +92,9 @@
       <analyzer>
         <tokenizer class="solr.StandardTokenizerFactory"/>
         <filter class="solr.StandardFilterFactory"/>
+        <!-- set up  -->
         <filter class="solr.ASCIIFoldingFilterFactory"/>
+
         <filter class="solr.LowerCaseFilterFactory"/>
       </analyzer>
     </fieldType>
