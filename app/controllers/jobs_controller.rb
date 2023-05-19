@@ -4,7 +4,7 @@ class JobsController < ApplicationController
     @top_cities=City.order(count_job: :DESC).limit(9)
     @top_industry=Industry.order(count_job: :DESC).limit(9)
     # @top_cities = solr_count_city
-    # @total_job = Job.count
+    @total_job = Job.count
     # industries = Industry.joins(:jobs).group(:name).count
     # @top_industry = industries.sort_by { |key, value| -value }.take(9)
   end
