@@ -2,9 +2,6 @@ require "zip"
 require "csv"
 require "net/ftp"
 require "unicode_utils"
-City.delete_all
-Job.delete_all
-Industry.delete_all
 # ftp = Net::FTP.new
 # ftp.connect(ENV["FTP_HOST"], ENV["FTP_PORT"])
 # ftp.login(ENV["FTP_USER"], ENV["FTP_PASSWORD"])
@@ -113,11 +110,16 @@ industry_list.each do |industry|
     end
   end
   result_industry[industry.id] = jobs_in_industry.total
-end
-
+end  
 result_city.each do |key, value|
   City.where(id: key).update(count_job: value)
 end
 result_industry.each do |key, value|
   Industry.where(id: key).update(count_job: value)
 end
+count_industry_other= Job.search do
+  fulltext '"Khác"' do
+    fields(:industry_name, :name)
+  end
+end
+Industry.where(name: "Khac").update(count_job: count_industry_other.total)
