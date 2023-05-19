@@ -48,3 +48,5 @@
 /vendor
 /storage
 /app/assets
+.rake_tasks~
+/db/seeds.rb

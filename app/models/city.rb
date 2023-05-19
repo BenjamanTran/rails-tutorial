@@ -1,3 +1,4 @@
 class City < ApplicationRecord
-    
-end
+    has_many :jobs
+  end
+  
