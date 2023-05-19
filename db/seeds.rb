@@ -33,8 +33,19 @@ Zip::File.open("jobs.zip") do |file|
       csv_objects.each_with_index do |row, index|
         industry_list << Industry.new(name: row["category"], slug: UnicodeUtils.downcase(UnicodeUtils.nfkd(row["category"].gsub("Đ", "D").gsub("đ", "d")).gsub(/[^\x00-\x7F]/, "").gsub(/\/|\,|\s|\-/, "_")))
       end
-      # IMPORT DATA INDUSTRY
-      Industry.import industry_list, :on_duplicate_key_ignore
+    end
+  end
+end
+# IMPORT DATA INDUSTRY
+Industry.import industry_list, :on_duplicate_key_ignore
+# IMPORT DATA JOBS
+Zip::File.open("jobs.zip") do |file|
+  file.each do |item|
+    if File.extname(item.name) == ".csv"
+      csv_data = item.get_input_stream.read
+      csv_data.force_encoding("ISO-8859-1")
+      csv_data.encode!("UTF-8", "UTF-8", :invalid => :replace)
+      csv_objects = CSV.parse(csv_data, headers: true).map(&:to_hash)
       csv_objects.each_with_index do |row, index|
         job_list << Job.new(
           benefit: row["benefit"],
@@ -63,8 +74,8 @@ end
 Job.import job_list, :on_duplicate_key_ignore
 Job.reindex
 # IMPORT COUNT JOB FOR CITY AND INDUSTRY
-city_list = City.all.where.not(name: 'Khac')
-industry_list = Industry.all.where.not(name: 'Khac')
+city_list = City.all.where.not(name: "Khac")
+industry_list = Industry.all.where.not(name: "Khac")
 result_city = {}
 result_industry = {}
 city_list.each do |city|
@@ -85,19 +96,19 @@ industry_list.each do |industry|
     end
   end
   result_industry[industry.id] = jobs_in_industry.total
-end  
+end
 result_city.each do |key, value|
   City.where(id: key).update(count_job: value)
 end
 result_industry.each do |key, value|
   Industry.where(id: key).update(count_job: value)
 end
-count_industry_other= Job.search do
+count_industry_other = Job.search do
   fulltext '"Khác"' do
-    fields(:industry_name, :name)
+    fields(:industry_name)
   end
 end
-count_city_other= Job.search do
+count_city_other = Job.search do
   fulltext '"Khác"' do
     fields(:work_name)
   end
