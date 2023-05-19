@@ -63,8 +63,8 @@ end
 Job.import job_list, :on_duplicate_key_ignore
 Job.reindex
 # IMPORT COUNT JOB FOR CITY AND INDUSTRY
-city_list = City.all
-industry_list = Industry.all
+city_list = City.all.where.not(name: 'Khac')
+industry_list = Industry.all.where.not(name: 'Khac')
 result_city = {}
 result_industry = {}
 city_list.each do |city|
@@ -85,19 +85,25 @@ industry_list.each do |industry|
     end
   end
   result_industry[industry.id] = jobs_in_industry.total
-end
+end  
 result_city.each do |key, value|
   City.where(id: key).update(count_job: value)
 end
 result_industry.each do |key, value|
   Industry.where(id: key).update(count_job: value)
 end
-count_industry_other = Job.search do
+count_industry_other= Job.search do
   fulltext '"Khác"' do
     fields(:industry_name, :name)
   end
 end
+count_city_other= Job.search do
+  fulltext '"Khác"' do
+    fields(:work_name)
+  end
+end
 Industry.where(name: "Khac").update(count_job: count_industry_other.total)
+City.where(name: "Khac").update(count_job: count_city_other.total)
 # IMPORT DATA WITH LOCAL FILE
 
 # CSV.foreach("/home/tantt/Documents/jobs.csv", headers: true) do |row|
