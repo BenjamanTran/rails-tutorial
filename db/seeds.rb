@@ -12,11 +12,15 @@ ftp.get("jobs.zip", "jobs.zip")
 ftp.close
 job_list = []
 city_list = []
+orthers_city = ["16", "Xã Xuân Giao", "Khác"]
 industry_list = []
 cities = Country[:VN].subdivision_names_with_codes("vi")
 cities.each do |city|
   city_list << City.new(name: city[0].gsub(/(Thành phố |Tỉnh )/, ""), slug: UnicodeUtils.downcase(UnicodeUtils.nfkd(city[0].gsub(/(Thành phố |Tỉnh )/, "").gsub("Đ", "D").gsub("đ", "d")).gsub(/[^\x00-\x7F]/, "").gsub(/[-\s]+/, "_")))
 end
+orthers_city.each { |city|
+  city_list << City.new(name: city.gsub(/(Thành phố |Tỉnh )/, ""), slug: UnicodeUtils.downcase(UnicodeUtils.nfkd(city.gsub(/(Thành phố |Tỉnh )/, "").gsub("Đ", "D").gsub("đ", "d")).gsub(/[^\x00-\x7F]/, "").gsub(/[-\s]+/, "_")))
+}
 # IMPORT DATA CITY
 City.import city_list, :on_duplicate_key_ignore
 Zip::File.open("jobs.zip") do |file|
