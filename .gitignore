@@ -47,6 +47,5 @@
 /tmp
 /vendor
 /storage
+!/app/assets/stylesheets/application.css.scss
 /app/assets
-.rake_tasks~
-/db/seeds.rb
