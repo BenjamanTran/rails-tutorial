@@ -15,12 +15,7 @@ class Job < ApplicationRecord
     text :requirement, stored: true, boost: 59
     text :company_address, stored: true
     text :company_district, stored: true
-    text :company_province, stored: true
-    string :category_title, stored:true do |p|
-      p.industry.name
-    end
-    integer :industry_id , stored: true
-    integer :city_id , stored: true
+    text :company_province, stored: true 
     integer :id , stored: true
   end
 end
