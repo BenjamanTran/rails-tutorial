@@ -16,7 +16,8 @@ aaafoo => aaabar
 bbbfoo => bbbfoo bbbbar
 cccfoo => cccbar cccbaz
 fooaaa,baraaa,bazaaa
-
+student  => hoc sinh
+hoc sin  => hoc sinh
 # Some synonym groups specific to this example
 GB,gib,gigabyte,gigabytes
 MB,mib,megabyte,megabytes

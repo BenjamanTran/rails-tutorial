@@ -63,7 +63,9 @@
       <analyzer>
         <filter class="solr.LowerCaseFilterFactory"/>
         <charFilter class="solr.MappingCharFilterFactory" mapping="mapping-VNI.txt" />
+        <filter class="solr.StopFilterFactory" ignoreCase="true" words="lang/stopwords_en.txt" />
         <tokenizer class="solr.StandardTokenizerFactory"/>
+        <filter class="solr.SynonymFilterFactory" ignoreCase="true" expand="true" synonyms="synonyms.txt" />
         <filter class="solr.StandardFilterFactory"/>
         <filter class="solr.PorterStemFilterFactory"/>
       </analyzer>
