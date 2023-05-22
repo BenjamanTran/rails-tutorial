@@ -202,9 +202,7 @@ industry_list.each do |industry|
         fields(:industry_name)
       end
     else
-      fulltext "\"#{text}\"" do
-        fields(:industry_name, :name, :requirement, :benefit, :description)
-      end
+      fulltext "\"#{text}\"" 
     end
     
   end
