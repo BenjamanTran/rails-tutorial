@@ -1,9 +1,9 @@
 .city-list-button
-  a.vn-btn[href=""]
+  a.vn-btn[href="#vn"]
     | VIET NAM
-  a[href=""]
+  a[href="#international"]
     |  INTERNATIONAL
-.vn_city
+.vn_city#vn
   h1.heading-title
     | VIET NAM
   hr
@@ -22,7 +22,7 @@
                     = city.count_job
                   = link_to 'VIEW MORES' , city_show_job_path(city),class: 'item-btn'
                     
-.international_city
+.international_city#international
   h1.heading-title
     | INTERNATIONAL
   hr
