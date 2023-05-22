@@ -3,9 +3,9 @@ require "csv"
 require "net/ftp"
 require "unicode_utils"
 
-City.delete_all
-Job.delete_all
-Industry.delete_all
+ActiveRecord::Base.connection.execute('TRUNCATE TABLE cities')
+ActiveRecord::Base.connection.execute('TRUNCATE TABLE jobs')
+ActiveRecord::Base.connection.execute('TRUNCATE TABLE industries')
 
 job_list = []
 city_list = []

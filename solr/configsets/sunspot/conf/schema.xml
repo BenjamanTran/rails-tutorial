@@ -89,9 +89,10 @@
          cased words). -->
     <fieldType name="textSpell" class="solr.TextField" positionIncrementGap="100" omitNorms="true">
       <analyzer>
+        <filter class="solr.LowerCaseFilterFactory"/>
+        <charFilter class="solr.MappingCharFilterFactory" mapping="mapping-VNI.txt" />
         <tokenizer class="solr.StandardTokenizerFactory"/>
         <filter class="solr.StandardFilterFactory"/>
-        <filter class="solr.LowerCaseFilterFactory"/>
       </analyzer>
     </fieldType>
     <!-- A specialized field for geospatial search. If indexed, this fieldType must not be multivalued. -->

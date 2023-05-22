@@ -454,6 +454,7 @@
 
     <arr name="components">
       <str>query</str>
+      <str>spellcheck</str>
     </arr>
   </requestHandler>
 
@@ -577,7 +578,6 @@
       <str name="breakWords">true</str>
       <int name="maxChanges">10</int>
     </lst>
-    -->
   </searchComponent>
 
   <!-- Search Components
@@ -613,6 +613,7 @@
     </lst>     
     <arr name="components">
       <str>terms</str>
+      <str>spellcheck</str>
     </arr>
   </requestHandler>
 
