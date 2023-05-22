@@ -30,5 +30,9 @@
                   i.fa-solid.fa-dollar-sign
                   span
                     = job.salary
+            .job_item-block-date-favorite
+                  p.item_block-favorite
+                    i.fa-regular.fa-heart
+                    |  Luu viec lam        
 .panigation
     = paginate @jobs_in_city, :window => 1 
