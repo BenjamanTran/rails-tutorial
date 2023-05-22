@@ -7,5 +7,7 @@ Rails.application.routes.draw do
   resources :jobs
   root "jobs#index"
   resources :cities, only: :index
+  resources :industries, only: :index
   get "/jobs/city/:id" => "cities#show", :as => :city_show_job
+  get "/jobs/industry/:id" => "industries#show", :as => :industry_show_job
 end

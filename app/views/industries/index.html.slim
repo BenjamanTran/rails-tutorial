@@ -1,0 +1,23 @@
+=render partial: 'jobs/carousel'
+.vn_city
+  h1.heading-title
+    | INDUSTRIES
+  hr
+  .list
+    -@industries.each_slice(4) do |list|
+            .row.city-row
+             -list.each do |industry|
+              .col-sm.item
+                / img.item-img[src="./assets/img/hcm.jpeg" alt=""]
+                .item-info
+                  h3.item-name
+                    = industry.name
+
+                  p.item-total-jobs
+                    | Total:   
+                    = industry.count_job
+                  = link_to 'VIEW MORES' , industry_show_job_path(industry),class: 'item-btn'
+
+                    
+.panigation
+    = paginate @industries, :window => 1 

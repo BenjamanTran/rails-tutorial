@@ -1,0 +1,34 @@
+=render partial: 'jobs/carousel'
+= form_with url: "/jobs/search", class: 'header_search', method: :get do |f|
+        i.fa-solid.fa-magnifying-glass.search-icon
+        = text_field_tag :q , params[:q], class: 'search-input', :placeholder =>"Tìm kiếm theo kỹ năng, chức vụ, công ty..."
+        = submit_tag "SEARCH", name: nil, class: 'search-button'
+.content
+  .content_lastest-job
+    h2.heading-content
+      | TOTAL :     
+      = @jobs_in_industry.total
+    h2.heading-content
+      |  RESULT FOR :  
+      =  @name_industry
+    = paginate @jobs_in_industry, :window => 1 
+    hr
+    ul.row.justify-content-md-center.lastest_job-list.index
+      - @jobs_in_industry.each_hit_with_result do |hit, job|
+          li.lastest_job-item.col-sm-7
+            .job_item-content
+              h4.job_item-title
+                = job.name
+              p.job_item-company-name
+                = job.description.first(250)  
+              .locate-salary
+                p.job_item-place
+                  i.fa-solid.fa-location-dot
+                  span
+                    = job.city.name
+                p.job_item-salary
+                  i.fa-solid.fa-dollar-sign
+                  span
+                    = job.salary
+.panigation
+    = paginate @jobs_in_industry, :window => 1 
