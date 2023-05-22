@@ -188,9 +188,7 @@ city_list.each do |city|
         fields(:work_name, :company_province)
       end
     else
-      fulltext "\"#{text}\"" do
-        fields(:name, :work_name, :requirement, :benefit, :description, :company_province)
-      end
+      keywords "\"#{text}\"" 
     end
   end
   result_city[city.id] = jobs_in_city.total
