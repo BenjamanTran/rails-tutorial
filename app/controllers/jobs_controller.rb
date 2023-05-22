@@ -14,5 +14,6 @@ class JobsController < ApplicationController
       keywords(params[:q])
       paginate :page => params[:page], :per_page => 20
     end
+    @name_search=params[:q]
   end
 end

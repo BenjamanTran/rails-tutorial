@@ -20,8 +20,7 @@
                   p.item-total-jobs
                     | Total:   
                     = city.count_job
-                  button.item-btn
-                    | VIEW MORES
+                  = link_to 'VIEW MORES' , city_show_job_path(city),class: 'item-btn'
                     
 .international_city
   h1.heading-title
@@ -37,5 +36,4 @@
           p.item-total-jobs
             | Total: 
             =@orther_city.count_job
-          button.item-btn
-            | VIEW MORES
+          = link_to 'VIEW MORES' , city_show_job_path(@orther_city),class: 'item-btn'

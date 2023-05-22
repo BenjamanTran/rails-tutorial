@@ -71,48 +71,49 @@ group :test do
   gem "webdrivers"
 end
 #my add gems
-gem "countries", require: 'countries/global'
-gem 'formtastic', '~> 4.0'
-gem 'formtastic-bootstrap'
-gem 'slim'
+gem "countries", require: "countries/global"
+gem "formtastic", "~> 4.0"
+gem "formtastic-bootstrap"
+gem "slim"
 gem "slim-rails"
-gem 'sass-rails'
-gem 'mysql2'
-gem 'enumerize'
-gem 'kaminari'
+gem "sass-rails"
+gem "mysql2"
+gem "enumerize"
+gem "kaminari"
 gem "devise", "~> 4.1"
 gem "font-awesome-sass", "~> 6.4.0"
 gem "sunspot_with_kaminari"
 # gem 'bootstrap-kaminari-views'
-gem 'bootstrap4-kaminari-views'
+gem "bootstrap4-kaminari-views"
 # gem 'will_paginate', '~> 3.3'
 
 # for bootstrap
 # gem 'bootstrap-sass' chay dc
-gem 'bootstrap', '~> 5.2', '>= 5.2.3'
-gem 'jquery-rails'
+gem "bootstrap", "~> 5.2", ">= 5.2.3"
+gem "jquery-rails"
 
 # solr search
 gem "sunspot_rails"
 gem "sunspot_solr"
 gem "progress_bar"
 # connect to net ssh
-gem 'whenever', :require => false
+gem "whenever", :require => false
 # gem 'net-ssh'
-gem 'net-ftp'
+gem "net-ftp"
 # gem 'bootstrap', '~> 5.3.0.alpha3'
 # gem 'jquery-rails'
 # gem 'rails_admin'
 
 group :development do
-  gem 'better_errors'
-  gem 'binding_of_caller'
+  gem "better_errors"
+  gem "binding_of_caller"
 end
 
-gem 'dotenv-rails', groups: [:development, :test]
+gem "dotenv-rails", groups: [:development, :test]
 # gem "cssbundling-rails"
 
 # gem for evn
 gem "figaro"
-gem "activerecord-import" 
-gem 'unicode_utils'
+gem "activerecord-import"
+gem "unicode_utils"
+gem "friendly_id"

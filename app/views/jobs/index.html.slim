@@ -45,11 +45,12 @@ h2.total_job
                   p.city_item-total-jobs
                     | TOTAL JOBS :
                     = city.count_job
-                  button.city_item-btn
-                    | VIEW MORES
-        
-    button.view-all
-      | ALL CITIES
+                  = link_to 'VIEW MORES' , city_show_job_path(city),class: 'city_item-btn item-btn'
+                  / button.city_item-btn
+                  /   | VIEW MORES
+    = link_to 'ALL CITIES' , cities_path ,class: 'view-all item-btn'    
+    / button.view-all
+    /   | ALL CITIES
   .content_industry
     h1.heading-content
       | TOP INDUSTRY
