@@ -5,7 +5,7 @@
 .content_lastest-job
   h1.heading-content
     | JOB LIST
-    = @total
+    = @search.total
   hr
   ul.lastest_job-list.row.justify-content-md-center.bg-content-job
     - @search.each_hit_with_result do |hit, post|

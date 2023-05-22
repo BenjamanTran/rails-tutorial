@@ -1,0 +1,41 @@
+.city-list-button
+  a.vn-btn[href=""]
+    | VIET NAM
+  a[href=""]
+    |  INTERNATIONAL
+.vn_city
+  h1.heading-title
+    | VIET NAM
+  hr
+  .list
+    -@city_list.each_slice(4) do |list|
+            .row.city-row
+             -list.each do |city|
+              .col-sm.item
+                / img.item-img[src="./assets/img/hcm.jpeg" alt=""]
+                .item-info
+                  h3.item-name
+                    = city.name
+
+                  p.item-total-jobs
+                    | Total:   
+                    = city.count_job
+                  button.item-btn
+                    | VIEW MORES
+                    
+.international_city
+  h1.heading-title
+    | INTERNATIONAL
+  hr
+  .list
+    .row.justify-content-between.city-row
+      .col-sm.item
+        / img.item-img[src="./assets/img/hcm.jpeg" alt=""]
+        .item-info
+          h3.item-name
+            =@orther_city.name
+          p.item-total-jobs
+            | Total: 
+            =@orther_city.count_job
+          button.item-btn
+            | VIEW MORES

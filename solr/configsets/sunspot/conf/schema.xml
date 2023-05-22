@@ -45,7 +45,6 @@
 -->
 <schema name="sunspot" version="1.0">
   <types>
-   
     <!-- field type definitions. The "name" attribute is
        just a label to be used by field definitions.  The "class"
        attribute and any other attributes determine the real
@@ -62,10 +61,10 @@
     <!-- *** This fieldType is used by Sunspot! *** -->
     <fieldType name="text" class="solr.TextField" omitNorms="false">
       <analyzer>
+        <filter class="solr.LowerCaseFilterFactory"/>
+        <charFilter class="solr.MappingCharFilterFactory" mapping="mapping-VNI.txt" />
         <tokenizer class="solr.StandardTokenizerFactory"/>
         <filter class="solr.StandardFilterFactory"/>
-        <filter class="solr.ASCIIFoldingFilterFactory"/>
-        <filter class="solr.LowerCaseFilterFactory"/>
         <filter class="solr.PorterStemFilterFactory"/>
       </analyzer>
     </fieldType>
@@ -92,9 +91,6 @@
       <analyzer>
         <tokenizer class="solr.StandardTokenizerFactory"/>
         <filter class="solr.StandardFilterFactory"/>
-        <!-- set up  -->
-        <filter class="solr.ASCIIFoldingFilterFactory"/>
-
         <filter class="solr.LowerCaseFilterFactory"/>
       </analyzer>
     </fieldType>
