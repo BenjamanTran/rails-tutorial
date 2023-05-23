@@ -3,9 +3,9 @@ require "csv"
 require "net/ftp"
 require "unicode_utils"
 
-City.delete_all
-Job.delete_all
-Industry.delete_all
+ActiveRecord::Base.connection.execute('TRUNCATE TABLE jobs')
+ActiveRecord::Base.connection.execute('TRUNCATE TABLE industries')
+ActiveRecord::Base.connection.execute('TRUNCATE TABLE cities')
 
 job_list = []
 city_list = []
@@ -23,7 +23,7 @@ City.import city_list, :on_duplicate_key_ignore
 CSV.foreach("/home/tantt/Documents/jobs.csv", headers: true) do |row|
   industry_list << Industry.new(name: row["category"], slug: UnicodeUtils.downcase(UnicodeUtils.nfkd(row["category"].gsub("Đ", "D").gsub("đ", "d")).gsub(/[^\x00-\x7F]/, "").gsub(/\/|\,|\s|\-/, "_")))
 end
-Industry.import industry_list, :on_duplicate_key_ignore
+Industry.import industry_list, on_duplicate_key_ignore: true
 ids = Industry.select("MIN(id) as id").group(:name).collect(&:id)
 Industry.where("id NOT IN (?)", ids).destroy_all
 city_list = City.pluck(:name, :id).to_h
@@ -51,7 +51,7 @@ CSV.foreach("/home/tantt/Documents/jobs.csv", headers: true) do |row|
     contact_name: row["contact name"],
     contact_phone: row["contact phone"],
     industry_id: industry_list[row["category"]],
-    city_id: industry_city[translate].nil? ? 0 : industry_city[translate],
+    city_id: city_list[translate].nil? ? 0 : city_list[translate],
     company_province: row["company province"],
   )
 end
