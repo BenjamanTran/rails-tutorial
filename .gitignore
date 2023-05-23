@@ -47,5 +47,3 @@
 /tmp
 /vendor
 /storage
-!/app/assets/stylesheets/application.css.scss
-/app/assets
