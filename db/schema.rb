@@ -10,13 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_18_020714) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_23_055909) do
   create_table "cities", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "name"
     t.string "slug"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "count_job"
+    t.index ["name"], name: "index_cities_on_name", unique: true
   end
 
   create_table "industries", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
@@ -25,6 +26,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_18_020714) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "count_job"
+    t.index ["name"], name: "index_industries_on_name", unique: true
   end
 
   create_table "jobs", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
