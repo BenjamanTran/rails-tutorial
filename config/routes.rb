@@ -3,7 +3,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "articles#index"
-  get "/jobs/search", to: "jobs#search"
+  # get "/jobs/search", to: "jobs#search"
   resources :jobs
   root "jobs#index"
   resources :cities, only: :index
