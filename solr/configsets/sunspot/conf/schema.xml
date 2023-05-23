@@ -79,7 +79,8 @@
     <!-- *** This fieldType is used by Sunspot! *** -->
     <fieldType name="tfloat" class="solr.TrieFloatField" omitNorms="true"/>
     <!-- *** This fieldType is used by Sunspot! *** -->
-    <fieldType name="tdate" class="solr.TrieDateField" omitNorms="true"/>
+    <fieldType name="tdate" class="solr.TrieDateField"
+               omitNorms="true"/>
 
     <fieldType name="daterange" class="solr.DateRangeField" omitNorms="true" />
 
@@ -248,7 +249,7 @@
     <dynamicField name="*_drms" stored="true" type="daterange" multiValued="true" indexed="true" />
 
     <!-- Type used to index the lat and lon components for the "location" FieldType -->
-    <dynamicField name="*_coordinate" type="tdouble" indexed="true" stored="false" multiValued="false"/>
+    <dynamicField name="*_coordinate"  type="tdouble" indexed="true"  stored="false" multiValued="false"/>
     <dynamicField name="*_p" type="location" indexed="true" stored="true" multiValued="false"/>
 
     <dynamicField name="*_ll" stored="false" type="location" multiValued="false" indexed="true"/>
@@ -256,11 +257,11 @@
     <dynamicField name="*_lls" stored="true" type="location" multiValued="false" indexed="true"/>
     <dynamicField name="*_llms" stored="true" type="location" multiValued="true" indexed="true"/>
     <field name="textSpell" stored="false" type="textSpell" multiValued="true" indexed="true"/>
-
+    
     <!-- required by Solr 5 -->
     <field name="_version_" type="tlong" indexed="true" stored="true" multiValued="false" />
   </fields>
-
+  
   <!-- Field to use to determine and enforce document uniqueness.
       Unless this field is marked with required="false", it will be a required field
    -->
@@ -276,6 +277,6 @@
 
   <!-- Use copyField to copy the fields you want to run spell checking
        on into one field. For example: -->
-  <copyField source="*_text" dest="textSpell" />
-  <copyField source="*_s" dest="textSpell" />
+  <copyField source="*_text"  dest="textSpell" />
+  <copyField source="*_s"  dest="textSpell" />
 </schema>
