@@ -110,7 +110,7 @@ City.import city_list, :on_duplicate_key_ignore
 #         fields(:industry_name, :name, :requirement, :benefit, :description)
 #       end
 #     end
-    
+
 #   end
 #   result_industry[industry.id] = jobs_in_industry.total
 # end
@@ -134,7 +134,6 @@ City.import city_list, :on_duplicate_key_ignore
 #     end
 # end
 # Industry.import industries_update, on_duplicate_key_update: [:count_job]
-
 
 # IMPORT DATA WITH LOCAL FILE
 
@@ -188,7 +187,7 @@ city_list.each do |city|
         fields(:work_name, :company_province)
       end
     else
-      keywords "\"#{text}\"" 
+      keywords "\"#{text}\""
     end
   end
   result_city[city.id] = jobs_in_city.total
@@ -202,29 +201,28 @@ industry_list.each do |industry|
         fields(:industry_name)
       end
     else
-      fulltext "\"#{text}\"" 
+      fulltext "\"#{text}\""
     end
-    
   end
   result_industry[industry.id] = jobs_in_industry.total
 end
 
 cities_update = []
 result_city.each do |id_city, total|
-	city = City.find(id_city)
-    if city.present?
-    	city.count_job = total
-      cities_update << city
-    end
+  city = City.find(id_city)
+  if city.present?
+    city.count_job = total
+    cities_update << city
+  end
 end
 City.import cities_update, on_duplicate_key_update: [:count_job]
 
 industries_update = []
-result_industry.each do |id_industry,total|
-	industry = Industry.find(id_industry)
-    if industry.present?
-    	industry.count_job = total
-      industries_update << industry
-    end
+result_industry.each do |id_industry, total|
+  industry = Industry.find(id_industry)
+  if industry.present?
+    industry.count_job = total
+    industries_update << industry
+  end
 end
 Industry.import industries_update, on_duplicate_key_update: [:count_job]
