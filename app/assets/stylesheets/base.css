@@ -35,6 +35,11 @@ html {
 
 .none-underline{
     text-decoration: none;
+    color: var(--primary-color)
+}
+.none-underline:hover{
+    opacity: 0.8;
+    color: var(--primary-color)
 }
 i{
     padding-right: 8px;
