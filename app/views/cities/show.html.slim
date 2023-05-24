@@ -18,9 +18,9 @@
           li.lastest_job-item.col-sm-7
             .job_item-content
               h4.job_item-title
-                = job.name
+                = link_to "#{job.name}" , detail_job_path(job.id), class:"none-underline"
               p.job_item-company-name
-                = job.description.first(250)  
+                = job.description&.first(250)  
               .locate-salary
                 p.job_item-place
                   i.fa-solid.fa-location-dot

@@ -1,0 +1,38 @@
+.content_details
+  .breadcrumb
+    = link_to "TOP  >", root_path , class:"top"
+    = link_to "#{@job.city.name}  >" , city_show_job_path(@job.city),class: 'city'
+    = link_to "#{@job.industry.name}  >" , industry_show_job_path(@job.industry),class: 'industry'
+    a.short-title
+      = @job.name
+  .details
+    h1.title
+      i.fa-solid.fa-briefcase
+      = @job.name
+    .company-with-button
+      h3.company
+        i.fa-solid.fa-building
+        = @job.company_name
+      a.apply-job[href=""]
+        i.fa-solid.fa-check.iwhite
+        | APPLY JOB
+    = link_to city_show_job_path(@job.city),class: 'location' do
+      i.fa-solid.fa-location-dot
+      = @job.city.name
+    h3.salary
+      i.fa-solid.fa-dollar-sign
+      = @job.salary
+    span.description
+      i.fa-solid.fa-circle-info
+      | DESCRIPTION
+    p.info
+      / = @job.description.html_safe
+      =ERB::Util.html_escape(@job.description)
+  .button_apply-and-favorite
+    a.apply[href=""]
+      i.fa-solid.fa-check
+      | APPLY JOB
+    a.favorite[href=""]
+      i.fa-solid.fa-heart
+      | FAVORITE JOB
+ 

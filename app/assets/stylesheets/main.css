@@ -3,7 +3,7 @@
     /* opacity: 0.9; */
     display: flex;
     justify-content: space-between;
-    height: 80px;
+    height: 88px;
     padding: 10px;
     width: 100%;
     position: fixed;
@@ -53,6 +53,7 @@
     text-decoration: none;
     font-size: 1.6rem;
     color: white;
+    cursor: pointer;
 }
 
 .notify_hisrory {
@@ -64,22 +65,22 @@
 .header_banner {
     margin-top: 78px;
     display: block;
-    width:100%;
+    width: 100%;
     min-height: 320px;
-    max-height:428px;
+    max-height: 428px;
     /* background-image: url('banner.jpg'); */
     object-fit: cover;
     border: none;
     /* will rs to 100% 100% in mobile devide */
 }
 
-.total_job{
-    width:100%;
+.total_job {
+    width: 100%;
     color: white;
     text-align: center;
     background-color: var(--background-color);
     margin-bottom: 0;
-    padding-top:8px;
+    padding-top: 8px;
 
 }
 
@@ -96,7 +97,7 @@
 
 .search-icon {
     color: black;
-    left: 28px;
+    left: 34px;
     position: relative;
     font-size: 1.6rem;
     opacity: 0.5;
@@ -132,23 +133,26 @@
 /* ABOUT LASTEST JOBS */
 .lastest_job-list {
     width: 100%;
-    
+
 }
-.content_lastest-job{
-    display:flex;
+
+.content_lastest-job {
+    display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     padding-top: 8px;
     align-items: center;
-    
+
 }
-.lastest_job-list.index{
+
+.lastest_job-list.index {
     margin-top: 8px;
 }
-.content_lastest-job > hr{
-    margin-bottom:0 ;
+
+.content_lastest-job>hr {
+    margin-bottom: 0;
     /* padding-bottom: 10px; */
-    
+
 }
 
 
@@ -161,7 +165,7 @@
     border-radius: 4px;
     position: relative;
     color: #666;
-    
+
 }
 
 .heading-content {
@@ -196,7 +200,8 @@
 .job_item-benefits>span {
     padding-right: 8px;
 }
-.job_item-company-name{
+
+.job_item-company-name {
     font-size: 1.3rem;
     font-weight: 400;
     color: var(--text-color);
@@ -210,6 +215,7 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
 }
+
 .job_item-salary {
     color: #008563;
     position: absolute;
@@ -227,34 +233,39 @@
     font-size: 1.4rem;
     text-align: end;
 
-   
+
 }
-.job_item-block-date-favorite>p{
-    display:flex;
+
+.job_item-block-date-favorite>p {
+    display: flex;
     justify-content: center;
-    align-items:center
+    align-items: center
 }
+
 .job_item-block-date-favorite>p>i {
     padding-right: 4px;
 
 }
+
 /* new edit lastest job */
-.locate-salary{
+.locate-salary {
     display: flex;
     justify-content: start;
     font-size: 1.4rem;
 }
-.bg-content-job{
-    background-color:var(--content-color);
-    margin:0 !important;
+
+.bg-content-job {
+    background-color: var(--content-color);
+    margin: 0 !important;
     padding-top: 10px
-    
 }
+
 /* END LASTEST JOB */
 /* start list city */
 .content_city {
     background-color: var(--background-color);
-    position: relative;         /* dc dung lai */
+    position: relative;
+    /* dc dung lai */
     padding-bottom: 56px;
 }
 
@@ -279,7 +290,7 @@
     background-color: white;
     margin: 0 8px;
     padding: 0 !important;
-    position:relative;
+    position: relative;
     padding-bottom: 16px;
 }
 
@@ -316,11 +327,11 @@
     font-size: 1.6rem;
     color: white;
     height: 42px;
-    position:absolute;
+    position: absolute;
     bottom: 10px;
-    right : 10px;
+    right: 10px;
     text-decoration: none;
-    display:flex;
+    display: flex;
     align-items: center;
     padding: 0 8px;
 }
@@ -369,7 +380,7 @@
     background-color: white;
     margin: 0 8px;
     padding: 0 0 48px 0 !important;
-    position:relative;
+    position: relative;
 
 }
 
@@ -413,9 +424,9 @@
     font-size: 1.6rem;
     color: white;
     height: 42px;
-    position:absolute;
+    position: absolute;
     bottom: 10px;
-    right : 10px;
+    right: 10px;
 }
 
 /* end list industry */
@@ -519,36 +530,43 @@
 
 /* END FOOTER */
 /* PANIGATION FOR SEARCH JOBS */
-.panigation{
-    display:flex;
+.panigation {
+    display: flex;
     justify-content: center;
     background-color: var(--content-color);
     padding-bottom: 16px;
 }
-.set-font{
+
+.set-font {
     border-radius: 0;
-    border:none
+    border: none
 }
-.set-font > li > a{
+
+.set-font>li>a {
     font-size: 1.6rem !important;
-    font-weight:400;
-    color:var(--background-color);
-    padding: 8px 14px ;
-    border:none;
+    font-weight: 400;
+    color: var(--background-color);
+    padding: 8px 14px;
+    border: none;
 }
-li.active > a.page-link{
-    background-color:var(--primary-color);
-   
-}
-li.active:hover > a.page-link{
-    color: white 
-}
-li.page-item:hover > a{
-    color: var(--primary-color) 
-}
-li.page-item{
-    border-radius: 0 !important;
-    margin:0 4px;
+
+li.active>a.page-link {
+    background-color: var(--primary-color);
 
 }
+
+li.active:hover>a.page-link {
+    color: white
+}
+
+li.page-item:hover>a {
+    color: var(--primary-color)
+}
+
+li.page-item {
+    border-radius: 0 !important;
+    margin: 0 4px;
+
+}
+
 /*END PANIGATION FOR SEARCH JOBS */

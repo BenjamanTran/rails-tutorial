@@ -17,7 +17,7 @@
             li.lastest_job-item.col-sm-8
                 .job_item-content
                   h4.job_item-title
-                    =  post.name  
+                    = link_to "#{post.name}" , detail_job_path(post.id)  
                   p.job_item-company-name
                     =  post.description.first(250)  
                   .locate-salary
