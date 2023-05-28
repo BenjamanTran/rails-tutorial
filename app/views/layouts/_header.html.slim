@@ -9,10 +9,10 @@ header
           i.fa-solid.fa-right-to-bracket
           span
             | LOGIN
-        a.account_register[href="#"]
-          i.fa-solid.fa-registered
-          span
-            | REGISTER
+        = link_to 'REGISTER', new_user_registration_path , class: 'account_register' 
+          / i.fa-solid.fa-registered
+          / span
+          /   | REGISTER
       .block_notify
         a.notify_favorite
           i.fa-solid.fa-heart

@@ -80,7 +80,7 @@ gem "sass-rails"
 gem "mysql2"
 gem "enumerize"
 gem "kaminari"
-gem "devise", "~> 4.1"
+gem "devise",'~> 4.9', '>= 4.9.2'
 gem "font-awesome-sass", "~> 6.4.0"
 gem "sunspot_with_kaminari"
 # gem 'bootstrap-kaminari-views'
@@ -117,3 +117,4 @@ gem "figaro"
 gem "activerecord-import"
 gem "unicode_utils"
 gem "friendly_id"
+gem 'letter_opener', '~> 1.4', '>= 1.4.1'

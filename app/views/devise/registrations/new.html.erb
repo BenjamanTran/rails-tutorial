@@ -1,0 +1,52 @@
+<div class="background-account">
+  <div class="modal__body">
+    <div class="modal__login-close">
+      <%= link_to root_path do %>
+        <i class="fa-solid fa-xmark"></i>
+      <%end%>
+    </div>
+    <div class="modal__login type--register">
+      <header class="modal__login-title">
+        <h3>Đăng ký</h3>
+      </header>
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'modal__login-form'}) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+        <div class="field">
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "modal__form-input", placeholder: 'Enter your email'%>
+        </div>
+        <div class="actions">
+          <%= f.submit "Sign up", class: "modal__form-input-submit"%>
+        </div>
+      <% end %>
+      <div class="modal__login-style register">
+        <hr />
+        <span>HOẶC</span>
+        <hr />
+      </div>
+      <div class="modal__login-apps">
+        <div class="modal__login-app-item">
+          <i class="fa-brands fa-facebook"></i>
+          <span>Facebook</span>
+        </div>
+        <div class="modal__login-app-item">
+          <i class="fa-brands fa-google"></i>
+          <span>Google</span>
+        </div>
+        <div class="modal__login-app-item">
+          <i class="fa-brands fa-apple"></i>
+          <span>Apple</span>
+        </div>
+      </div>
+      <div class="modal__login-link-register">
+        <p>
+          Bằng việc đăng kí, bạn đã đồng ý với Shopee về
+          <a href="" class="modal__link"> Điều khoản dịch vụ</a> &
+          <a href="" class="modal__link"> Chính sách bảo mật</a>
+        </p>
+      </div>
+      <div class="modal__register--hava-account">
+        <p>Bạn đã có tài khoản? <%= render "devise/shared/links" %></p>
+      </div>
+    </div>
+  </div>
+</div>
