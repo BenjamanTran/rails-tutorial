@@ -23,8 +23,9 @@ class Users::ConfirmationsController < Devise::ConfirmationsController
   #   super(resource_name)
   # end
 
-  # The path used after confirmation.
-  # def after_confirmation_path_for(resource_name, resource)
-  #   super(resource_name, resource)
-  # end
+  #The path used after confirmation.
+  def after_confirmation_path_for(resource_name, resource)
+    sign_in(resource)
+    edit_user_registration_path(code: resource.confirmation_token)
+  end
 end
