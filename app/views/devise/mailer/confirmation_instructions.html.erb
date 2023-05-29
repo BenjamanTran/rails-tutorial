@@ -1,5 +1,19 @@
-<p>Welcome <%= @email %>!</p>
-
-<p>You can confirm your account email through the link below:</p>
-
-<p><%= link_to 'Confirm my account', confirmation_url(@resource, confirmation_token: @token) %></p>
+<table class="mail-confirm">
+  <tr>
+    <td>SUBJECT</td>
+    <td>Welcome To VeNJOB! Confirm Your Email</td>
+  </tr>
+  <tr>
+    <td>TO</td>
+    <td><%= @email %></td>
+  </tr>
+  <tr>
+    <td>BODY</td>
+    <td>
+      <p>You're on your way!</p>
+      <p>Let's confirm your email address.</p>
+      <p>By clicking on the following link, you are confirming your email address and agreeing to VeNJOB's Terms of Service.</p>
+      <p><%= link_to "/registration/3?code=#{@token}", confirmation_url(@resource, confirmation_token: @token) %></p>
+    </td>
+  </tr>
+</table>

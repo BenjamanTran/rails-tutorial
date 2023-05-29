@@ -8,8 +8,11 @@
     <div class="modal__login type--register">
       <header class="modal__login-title">
         <h3>Đăng ký</h3>
+        <%flash.each do |name,message|%>
+          <%= content_tag :div,message, class: name%>
+        <%end%>
       </header>
-      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'modal__login-form'}) do |f| %>
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'modal__login-form'},data:{turbo: false}) do |f| %>
         <%= render "devise/shared/error_messages", resource: resource %>
         <div class="field">
           <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "modal__form-input", placeholder: 'Enter your email'%>

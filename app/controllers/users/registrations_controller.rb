@@ -14,14 +14,13 @@ class Users::RegistrationsController < Devise::RegistrationsController
     user_param = params.require(:user).permit(:email)
     @user = User.new(user_param)
     @user.password = generate_random_password
-    if  @user.save
-      flash[:notice]= 'successfully created product'
-      @user.send_confirmation_instructions
-      redirect_to jobs_url
-  else
-      flash.now[:notice]= 'failed created product '
+    if @user.save
+      flash[:notice] = "successfully created product"
+      # @user.send_confirmation_instructions
+      redirect_to register_step_two_path
+    else
       render :new
-  end
+    end
   end
 
   # GET /resource/edit

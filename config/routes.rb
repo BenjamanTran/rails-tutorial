@@ -1,10 +1,6 @@
 Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations", sessions: "users/sessions" }, path: "", path_names: { sign_up: "register/1" }
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Defines the root path route ("/")
-  # root "articles#index"
-  # get "/jobs/search", to: "jobs#search"
+  get 'register/2', to: 'application#finish_email', as: 'register_step_two'
   resources :jobs
   root "jobs#index"
   resources :cities, only: :index
