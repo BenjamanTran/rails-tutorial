@@ -1,43 +1,74 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
-
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+<div class="background-account">
+  <div class="modal__body">
+    <div class="modal__login-close">
+      <%= link_to root_path do %>
+        <i class="fa-solid fa-xmark"></i>
+      <%end%>
+    </div>
+    <div class="modal__login type--register">
+      <header class="modal__login-title">
+        <h3>Đăng ký</h3>
+        <%flash.each do |name,message|%>
+          <%= content_tag :div,message, class: name%>
+        <%end%>
+      </header>
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: 'modal__login-form' },data:{turbo: false}) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+        <div class="field">
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "modal__form-input", readonly: true %>
+        </div>
+        <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+          <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
+        <% end %>
+         <div class="field">
+          <%= f.text_field :full_name, class: "modal__form-input", placeholder: 'Họ và tên' %>
+        </div>
+        <div class="field">
+          <i>(leave blank if you don't want to change it)</i><br />
+          <%= f.password_field :password, autocomplete: "new-password" , class: "modal__form-input"%>
+          
+        </div>
+        <div class="field">
+          <%= f.password_field :password_confirmation, autocomplete: "new-password",  class: "modal__form-input" %>
+        </div>
+        <div class="field">
+          <%= f.file_field :cv, accept: '.doc, .pdf, .xls, .xlsx, .zip', input_html: { multiple: false }, class: "modal__form-input" %>
+        </div>
+        <div class="actions">
+          <%= f.submit "Update", class: "modal__form-input-submit" %>
+        </div>
+      <% end %>
+      <div class="modal__login-style register">
+        <hr />
+        <span>HOẶC</span>
+        <hr />
+      </div>
+      <div class="modal__login-apps">
+        <div class="modal__login-app-item">
+          <i class="fa-brands fa-facebook"></i>
+          <span>Facebook</span>
+        </div>
+        <div class="modal__login-app-item">
+          <i class="fa-brands fa-google"></i>
+          <span>Google</span>
+        </div>
+        <div class="modal__login-app-item">
+          <i class="fa-brands fa-apple"></i>
+          <span>Apple</span>
+        </div>
+      </div>
+      <div class="modal__login-link-register">
+        <p>
+          Bằng việc đăng kí, bạn đã đồng ý với Shopee về
+          <a href="" class="modal__link"> Điều khoản dịch vụ</a> &
+          <a href="" class="modal__link"> Chính sách bảo mật</a>
+        </p>
+      </div>
+      <div class="modal__register--hava-account">
+        
+       
+        <p>Bạn đã có tài khoản? <%= render "devise/shared/links" %></p>
+      </div>
+    </div>
   </div>
-
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
-
-  <div class="field">
-    <%= f.label :password %> <i>(leave blank if you don't want to change it)</i><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-    <% if @minimum_password_length %>
-      <br />
-      <em><%= @minimum_password_length %> characters minimum</em>
-    <% end %>
-  </div>
-
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+</div>

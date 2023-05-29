@@ -30,7 +30,11 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # PUT /resource
   def update
-    resource.update(user_params)
+    if resource.update(user_params)
+      redirect_to jobs_url
+    else
+      render :edit
+    end
   end
 
   private
