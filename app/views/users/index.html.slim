@@ -1,0 +1,25 @@
+.user-info
+    .apply-form
+      h2.apply-title
+        | MY PAGE
+      form.mt-78
+        .mb-3.a-line
+          label.form-label[for="exampleInputFullName"]
+            | FULL NAME:
+          input#exampleInputFullName.form-control[type="text" aria-describedby="emailHelp" value="#{@user.full_name}" readonly=true]
+        .mb-3.a-line
+          label.form-label[for="exampleInputEmail1"]
+            | EMAIL ADDRESS:
+          input#exampleInputEmail1.form-control[type="email" aria-describedby="emailHelp" value="#{@user.email}" readonly=true]
+        .mb-3.a-line
+          label.form-label[for="exampleInputEmail1"]
+            | CV:
+          - if @user.cv.present?
+                = link_to "Download CV #{File&.basename(@user.cv&.url.to_s)}", @user.cv&.url, download: true , id: 'exampleInputEmail1' ,class: 'form-control fs1-6 none-underline' 
+          - else
+                input#exampleInputEmail1.form-control.none-underline[type="email" aria-describedby="emailHelp" value="Chưa có CV" readonly=true]   
+        .block-btn  
+            button.apply-btn.background-green[type="submit"]
+              | Update
+            button.apply-btn[type="submit"]
+              | My jobs

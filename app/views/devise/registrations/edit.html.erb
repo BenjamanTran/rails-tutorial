@@ -24,12 +24,12 @@
           <%= f.text_field :full_name, class: "modal__form-input", placeholder: 'Họ và tên' %>
         </div>
         <div class="field">
-          <i>(leave blank if you don't want to change it)</i><br />
-          <%= f.password_field :password, autocomplete: "new-password" , class: "modal__form-input"%>
+          <i></i><br />
+          <%= f.password_field :password, autocomplete: "new-password" , class: "modal__form-input",placeholder: 'Enter your password'%>
           
         </div>
         <div class="field">
-          <%= f.password_field :password_confirmation, autocomplete: "new-password",  class: "modal__form-input" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password",  class: "modal__form-input",placeholder: 'Enter your confirmation password' %>
         </div>
         <div class="field">
           <%= f.file_field :cv, accept: '.doc, .pdf, .xls, .xlsx, .zip', input_html: { multiple: false }, class: "modal__form-input" %>

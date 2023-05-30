@@ -2,6 +2,9 @@ Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations", sessions: "users/sessions" }, path: "",
                      path_names: { sign_up: "register/1", edit: "register/3", sign_in: "login" }
   get "register/2", to: "application#finish_email", as: "register_step_two"
+  authenticated :user do
+    get '/my', to: 'users#index', as: :my_page
+  end
   resources :jobs
   root "jobs#index"
   resources :cities, only: :index

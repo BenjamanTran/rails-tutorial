@@ -1,3 +1,8 @@
+<% if user_signed_in? %>
+  <%= redirect_to my_page_path %>
+<% else %>
+  <!-- Form đăng nhập -->
+
 <div class="background-account">
   <div class="modal__body">
     <div class="modal__login-close">
@@ -54,6 +59,7 @@
     </div>
   </div>
 </div>
+<% end %>
 <script
       type="module"
       src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
