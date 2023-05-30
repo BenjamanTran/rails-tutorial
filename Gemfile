@@ -97,7 +97,7 @@ gem "sunspot_rails"
 gem "sunspot_solr"
 gem "progress_bar"
 # connect to net ssh
-gem "whenever", :require => false
+gem 'whenever', '~> 0.9.4', :require => false
 # gem 'net-ssh'
 gem "net-ftp"
 # gem 'bootstrap', '~> 5.3.0.alpha3'
@@ -113,7 +113,6 @@ gem "dotenv-rails", groups: [:development, :test]
 # gem "cssbundling-rails"
 
 # gem for evn
-gem "figaro"
-gem "activerecord-import"
-gem "unicode_utils"
-gem "friendly_id"
+gem 'figaro', '~> 1.1', '>= 1.1.1'
+gem 'activerecord-import', '~> 0.15.0'
+gem 'unicode_utils', '~> 1.4'
