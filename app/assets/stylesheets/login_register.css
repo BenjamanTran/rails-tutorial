@@ -124,12 +124,12 @@
 .modal__login-forget {
     margin: 8px 0;
     display: flex;
-    justify-content: space-between;
+    justify-content: space-evenly;
 }
 
 .modal__login-forget-link {
     text-decoration: none;
-    color: #007cc8;
+    color: var(--primary-color);
     font-size: 1.2rem;
 }
 
