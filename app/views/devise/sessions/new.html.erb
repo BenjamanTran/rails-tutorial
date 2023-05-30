@@ -1,26 +1,62 @@
-<h2>Log in</h2>
-
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :password %><br />
-    <%= f.password_field :password, autocomplete: "current-password" %>
-  </div>
-
-  <% if devise_mapping.rememberable? %>
-    <div class="field">
-      <%= f.check_box :remember_me %>
-      <%= f.label :remember_me %>
+<div class="background-account">
+  <div class="modal__body">
+    <div class="modal__login-close">
+      <i class="fa-solid fa-xmark"></i>
     </div>
-  <% end %>
-
-  <div class="actions">
-    <%= f.submit "Log in" %>
+    <div class="modal__login">
+      <header class="modal__login-title">
+        <h3>Đăng nhập</h3>
+        <div class="modal__login-qrcode">
+          <p>Đăng nhập với mã QR</p>
+          <div class="triangle-qrcode"></div>
+        </div>
+        <div class="modal__login-qrcode-img">
+          <span><ion-icon name="qr-code-outline"></ion-icon></span>
+        </div>
+      </header>
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name),class: "modal__login-form") do |f| %>
+        <div class="field">
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "modal__form-input",placeholder: "Email" %>
+        </div>
+        <div class="field">
+          <%= f.password_field :password, autocomplete: "current-password", class: "modal__form-input" ,placeholder: "Password"%>
+        </div>
+        <div class="actions">
+          <%= f.submit "Log in", class: "modal__form-input-submit" %>
+        </div>
+      <% end %>
+      <div class="modal__login-forget">
+        <%= link_to "Quên mật khẩu ?", new_password_path(resource_name) ,class: "modal__login-forget-link none-underline" %><br />
+        <%= link_to "Đăng ký", new_registration_path(resource_name) ,class: "modal__login-forget-link none-underline" %><br />
+        <%# <a href="" class="modal__login-forget-link">Đăng nhập với SMS</a> %>
+      </div>
+      <div class="modal__login-style">
+        <hr />
+        <span>HOẶC</span>
+        <hr />
+      </div>
+      <div class="modal__login-apps">
+        <div class="modal__login-app-item">
+          <i class="fa-brands fa-facebook"></i>
+          <span>Facebook</span>
+        </div>
+        <div class="modal__login-app-item">
+          <i class="fa-brands fa-google"></i>
+          <span>Google</span>
+        </div>
+        <div class="modal__login-app-item">
+          <i class="fa-brands fa-apple"></i>
+          <span>Apple</span>
+        </div>
+      </div>
+    </div>
   </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</div>
+<script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+<script
+      nomodule
+      src="https://unpkg .com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
