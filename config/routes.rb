@@ -6,6 +6,7 @@ Rails.application.routes.draw do
     get "/my", to: "users#index", as: :my_page
     get "/my/info/", to: "users#edit", as: :edit_current_user
     put "/my/info/", to: "users#update", as: :update_current_user
+    get "/forgot_password", to: "users/passwords#new", as: :forgot_password
   end
   resources :jobs
   root "jobs#index"
