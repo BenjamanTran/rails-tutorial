@@ -99,6 +99,8 @@
 .apply-btn{
     border: none;
     background-color: var(--primary-color);
+    text-align:center;
+    text-decoration: none;
     color: white;
     padding: 8px 0;
     width: 45%;
@@ -134,4 +136,8 @@
 .user-info{
     margin-top:89px;
     background-color: var(--content-color);
+}
+.notice{
+    font-size:1.6rem;
+    color:var(--primary-color)
 }

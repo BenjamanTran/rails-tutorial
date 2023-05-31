@@ -19,7 +19,8 @@
           - else
                 input#exampleInputEmail1.form-control.none-underline[type="email" aria-describedby="emailHelp" value="Chưa có CV" readonly=true]   
         .block-btn  
-            button.apply-btn.background-green[type="submit"]
+            / = link_to edit_user_registration_path(code: @user.confirmation_token) ,class:"apply-btn background-green"
+            = link_to edit_current_user_path ,class:"apply-btn background-green"
               | Update
             button.apply-btn[type="submit"]
               | My jobs
