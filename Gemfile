@@ -119,3 +119,4 @@ gem "unicode_utils"
 gem "friendly_id"
 gem 'letter_opener', '~> 1.4', '>= 1.4.1'
 gem 'carrierwave'
+gem 'byebug', '~> 11.1', '>= 11.1.3'

@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations", sessions: "users/sessions" }, path: "",
+  devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations", sessions: "users/sessions", passwords: "users/passwords" }, path: "",
                      path_names: { sign_up: "register/1", edit: "register/3", sign_in: "login" }
   get "register/2", to: "application#finish_email", as: "register_step_two"
   devise_scope :user do
@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     get "/my/info/", to: "users#edit", as: :edit_current_user
     put "/my/info/", to: "users#update", as: :update_current_user
     get "/forgot_password", to: "users/passwords#new", as: :forgot_password
+    get "/reset_password/:token",to: "users/passwords#edit", as: :forgot_password_edit
   end
   resources :jobs
   root "jobs#index"
