@@ -2,7 +2,7 @@
 <div class="background-account ">
   <div class="modal__body">
     <div class="modal__login-close">
-      <%= link_to root_path do %>
+      <%= link_to new_user_session_path do %>
         <i class="fa-solid fa-xmark"></i>
       <%end%>
     </div>
@@ -15,7 +15,7 @@
         <%= render "devise/shared/error_messages", resource: resource %>
         <%= f.hidden_field :reset_password_token %>
         <div class="field">
-          <%= f.text_field :email, value: "#{@email}" , class: "modal__form-input", readonly: true %>
+          <%= f.text_field :email, value: "#{@user_forgot.email}" , class: "modal__form-input", readonly: true %>
         </div>
         <div class="field">
           
@@ -29,7 +29,6 @@
         <div class="actions">
           <%= f.submit "Change my password", class: "modal__form-input-submit"%>
         </div>
-        <%= render "devise/shared/links" %>
       <% end %>
     </div>
   </div>

@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations", sessions: "users/sessions", passwords: "users/passwords" }, path: "",
-                     path_names: { sign_up: "register/1", edit: "register/3", sign_in: "login" }
+                     path_names: { sign_up: "register/1", edit: "register/3", sign_in: "login"}
   get "register/2", to: "application#finish_email", as: "register_step_two"
   devise_scope :user do
     get "/my", to: "users#index", as: :my_page

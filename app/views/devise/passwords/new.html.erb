@@ -1,8 +1,7 @@
-
 <div class="background-account forgot-password-form">
   <div class="modal__body">
     <div class="modal__login-close">
-      <%= link_to root_path do %>
+      <%= link_to new_user_session_path do %>
         <i class="fa-solid fa-xmark"></i>
       <%end%>
     </div>
@@ -18,7 +17,6 @@
         <div class="actions">
           <%= f.submit "Send me reset password instructions", class: "modal__form-input-submit"%>
         </div>
-        <%= render "devise/shared/links" %>
       <% end %>
     </div>
   </div>

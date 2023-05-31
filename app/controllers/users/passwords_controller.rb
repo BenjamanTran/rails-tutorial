@@ -13,16 +13,14 @@ class Users::PasswordsController < Devise::PasswordsController
 
   # GET /resource/password/edit?reset_password_token=abcdef
   def edit
-    @email = User.with_reset_password_token(params[:reset_password_token]).email
-    
+    @user_forgot = User.with_reset_password_token(params[:reset_password_token])
     super
   end
 
   # PUT /resource/password
-  def update
-    super
-    
-  end
+  # def update
+  #   super
+  # end
 
   # protected
 
