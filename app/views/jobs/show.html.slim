@@ -29,7 +29,7 @@
       / = @job.description.html_safe
       =ERB::Util.html_escape(@job.description)
   .button_apply-and-favorite
-    a.apply[href=""]
+    =link_to apply_job_path(job_id: @job.id),class: 'apply'
       i.fa-solid.fa-check
       | APPLY JOB
     a.favorite[href=""]

@@ -17,4 +17,6 @@ Rails.application.routes.draw do
   get "/detail/:id" => "jobs#show", :as => :detail_job
   get "/jobs/city/:id" => "jobs#show_for_city", :as => :city_show_job
   get "/jobs/industry/:id" => "jobs#show_for_industry", :as => :industry_show_job
+  get "/apply" => "applies#new_apply", :as => :apply_job 
+  post "/confirm" => "applies#confirm_apply", :as => :confirmation_apply
 end
