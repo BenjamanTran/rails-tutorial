@@ -51,6 +51,19 @@
             color: #f7abb2;
         }
     }
+    .last-check {
+        &:after {
+            content: "";
+            display: block;
+            position: absolute;
+            border-width: 15px;
+            left: 0;
+            top: 0;
+            border-style: solid;
+            border-color: transparent transparent transparent #f7abb2;
+        }
+    }
+
 }
 .apply-form {
     display: flex;
@@ -142,21 +155,24 @@
 }
 .forgot-password-form {
     padding-bottom: 48px;
-    padding-top:120px;
+    padding-top: 120px;
 }
-.content-apply{
+.content-apply {
     padding-bottom: 48px;
-    padding-top:88px;
+    padding-top: 88px;
 }
-.btn-w100{
-    width:100%;
+.btn-w100 {
+    width: 100%;
 }
-a.btn-w100{
-    display:inline-block
+a.btn-w100 {
+    display: inline-block;
 }
-.btn-link{
-    display:inline-block
+.btn-link {
+    display: inline-block;
 }
-.background-yellow{
+.background-yellow {
     background-color: #ffc107;
+}
+.content-apply.done {
+    padding-bottom: 118px;
 }

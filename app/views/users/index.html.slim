@@ -15,7 +15,7 @@
           label.form-label[for="exampleInputEmail1"]
             | CV:
           - if @user.cv.present?
-                = link_to "Download CV #{File&.basename(@user.cv&.url.to_s)}", @user.cv&.url, download: true , id: 'exampleInputEmail1' ,class: 'form-control fs1-6 none-underline' 
+                = link_to "Download CV #{File&.basename(@user.cv&.url.to_s)}", @user.cv&.url, download: File&.basename(@user.cv&.url.to_s) , id: 'exampleInputEmail1' ,class: 'form-control fs1-6 none-underline' 
           - else
                 input#exampleInputEmail1.form-control.none-underline[type="email" aria-describedby="emailHelp" value="Chưa có CV" readonly=true]   
         .block-btn  

@@ -19,9 +19,21 @@ class AppliesController < ApplicationController
 
   def submit_apply
     apply = Apply.new(submit_params)
+    apply_info = session[:apply]
+    apply_info["user_email"] = apply.user.email
+    apply_info["user_name"] = apply.user.full_name
+    apply_info["title"] = apply.job.name
+    apply_info["location"] = apply.job.city.name
+    apply_info["company"] = apply.job.company_name
+    apply_info["cv"] = 'http://127.0.0.1:3000'+apply.user.cv.url.to_s
+    ApplyMailer.job_application_success(apply_info).deliver_now
     apply.save!
     session.delete(:apply)
     session.delete(:job_id)
+    redirect_to done_apply_path
+  end
+
+  def done_apply
   end
 
   private

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+  </head>
+  <body>
+    <h3>Dear <%= @apply['user_name'] %></h3>
+    <h4>Thank you for applied with VenJOB. Your applied job's information is as follow:</h4>
+    <h4>Job title: <%= @apply['title'] %></h4>
+    <h4>Location: <%= @apply['location'] %></h4>
+    <h4>Company: <%= @apply['company'] %></h4>
+    <br>
+    <h4>Full Name: <%= @apply['full_name'] %></h4>
+    <h4>Email: <%= @apply['email'] %></h4>
+    <%= link_to "Download CV #{File.basename(@apply['cv'])}", @apply['cv'], download: File&.basename(@apply['cv']) %>
+  </body>
+</html>

@@ -13,7 +13,7 @@
       h3.company
         i.fa-solid.fa-building
         = @job.company_name
-      a.apply-job[href=""]
+      =link_to apply_job_path(job_id: @job.id),class: 'apply-job'
         i.fa-solid.fa-check.iwhite
         | APPLY JOB
     = link_to city_show_job_path(@job.city),class: 'location' do
