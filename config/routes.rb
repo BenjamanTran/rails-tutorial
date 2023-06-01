@@ -21,9 +21,4 @@ Rails.application.routes.draw do
   post "/apply" => "applies#create_apply", :as => :create_apply
   get "/confirm", to: "applies#show_confirm", :as => :show_confirm_apply
   post "/confirm", to: "applies#submit_apply", :as => :submit_apply
-  # get '/apply', to: 'applies#new'
-  # post '/apply', to: 'applies#confirm'
-  # get '/confirm', to: 'applies#show'
-  # post '/confirm', to: 'applies#create'
-  # get '/done', to: 'applies#done'
 end
