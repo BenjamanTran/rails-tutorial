@@ -16,6 +16,7 @@ class JobsController < ApplicationController
 
   def show
     @job = Job.find(params[:id])
+    session[:job_id] =@job.id
   end
 
   def show_for_city
