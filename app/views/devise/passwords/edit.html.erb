@@ -15,7 +15,7 @@
         <%= render "devise/shared/error_messages", resource: resource %>
         <%= f.hidden_field :reset_password_token %>
         <div class="field">
-          <%= f.text_field :email, value: "#{@user_forgot.email}" , class: "modal__form-input", readonly: true %>
+          <%= f.text_field :email, value: "#{session[:email]}" , class: "modal__form-input", readonly: true %>
         </div>
         <div class="field">
           
