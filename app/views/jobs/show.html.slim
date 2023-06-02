@@ -25,9 +25,9 @@
     span.description
       i.fa-solid.fa-circle-info
       | DESCRIPTION
-    p.info
+    pre.info
       / = @job.description.html_safe
-      =ERB::Util.html_escape(@job.description)
+      =@job.description
   .button_apply-and-favorite
     =link_to apply_job_path(job_id: @job.id),class: 'apply'
       i.fa-solid.fa-check
