@@ -134,3 +134,7 @@ i{
     background-color: #464444 ;
     
 }
+.error1{
+    font-size:1.4rem;
+    color:var(--primary-color)
+}
