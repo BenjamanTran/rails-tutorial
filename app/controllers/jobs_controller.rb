@@ -16,7 +16,13 @@ class JobsController < ApplicationController
 
   def show
     @job = Job.find(params[:id])
-    session[:job_id] =@job.id
+    if !current_user.nil?
+      session[:job_id] = @job.id
+      apply_last = Apply.where("job_id= :job_id AND user_id = :user_id", { job_id: params[:id], user_id: current_user.id }).last
+      if !apply_last.nil?
+        @check_applied = apply_last.created_at > (Time.now - 3.month)
+      end
+    end
   end
 
   def show_for_city
