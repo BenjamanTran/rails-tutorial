@@ -9,9 +9,12 @@ class Users::SessionsController < Devise::SessionsController
   # end
 
   # POST /resource/sign_in
-  # def create
-  #   super
-  # end
+  def create
+    super
+    if !current_user.nil?
+      flash.now[:notice]= 'username or password invalid'
+    end
+  end
 
   # DELETE /resource/sign_out
   # def destroy
