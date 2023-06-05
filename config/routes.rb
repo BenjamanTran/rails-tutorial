@@ -22,4 +22,8 @@ Rails.application.routes.draw do
   get "/confirm", to: "applies#show_confirm", :as => :show_confirm_apply
   post "/confirm", to: "applies#submit_apply", :as => :submit_apply
   get "/done", to: "applies#done_apply", :as => :done_apply
+  resources :favorites
+  post "/favorites", to: "favorites#create", :as => :create_favorite
+  delete "/favorites", to: "favorites#destroy", :as => :un_favorite
+  # delete "/unfavorite", to: "favorites#un_favorite", :as => :un_favorite
 end

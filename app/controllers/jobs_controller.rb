@@ -10,6 +10,7 @@ class JobsController < ApplicationController
         paginate :page => params[:page], :per_page => 20
       end
       @name_search = params[:search]
+      find_favorited_and_applied_jobs
       render "search"
     end
   end
@@ -18,9 +19,10 @@ class JobsController < ApplicationController
     @job = Job.find(params[:id])
     if !current_user.nil?
       session[:job_id] = @job.id
-      apply_last = Apply.where("job_id= :job_id AND user_id = :user_id", { job_id: params[:id], user_id: current_user.id }).last
-      if !apply_last.nil?
-        @check_applied = apply_last.created_at > (Time.now - 3.month)
+      @apply_last = Apply.where("job_id= :job_id AND user_id = :user_id", { job_id: params[:id], user_id: current_user.id }).last
+      @favorited = Favorite.where("job_id= :job_id AND user_id = :user_id", { job_id: params[:id], user_id: current_user.id }).last
+      if !@apply_last.nil?
+        @check_applied = @apply_last.created_at > (Time.now - 3.month)
       end
     end
   end
@@ -28,6 +30,7 @@ class JobsController < ApplicationController
   def show_for_city
     city = City.friendly.find(params[:id])
     @name_search = city.name
+    find_favorited_and_applied_jobs
     @search = Job.search do
       text = city.name.to_s
       if text == "Khác"
@@ -45,6 +48,7 @@ class JobsController < ApplicationController
   def show_for_industry
     industry = Industry.friendly.find(params[:id])
     @name_search = industry.name
+    find_favorited_and_applied_jobs
     @search = Job.search do
       text = industry.name
       if text == "Khác"
@@ -57,5 +61,14 @@ class JobsController < ApplicationController
       paginate :page => params[:page], :per_page => 20
     end
     render "search"
+  end
+
+  private
+
+  def find_favorited_and_applied_jobs
+    if current_user.present?
+      @jobs_id_favorite = Favorite.where(user_id: current_user.id).pluck(:job_id)
+      @jobs_id_apply = Apply.where(user_id: current_user.id).pluck(:job_id)
+    end
   end
 end

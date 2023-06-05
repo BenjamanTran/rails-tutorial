@@ -1,0 +1,36 @@
+=render partial: 'jobs/carousel'
+.content_lastest-job
+    h2.heading-content.title_favorited
+      | MY FAVORITED JOBS    
+    hr
+    -if @jobs_favorite.size > 0 
+        = form_with url: apply_job_path(job_id: params[:job_id]), method: :get do |f|
+          
+          ul.lastest_job-list.row.justify-content-md-center.bg-content-job
+            - @jobs_favorite.each do |job|
+                  li.lastest_job-item.col-sm-8
+                      =f.radio_button :job_id, job.id,checked: params[:job_id] == job.id
+                      .job_item-content
+                        h4.job_item-title
+                          = link_to "#{job.name}" , detail_job_path(job.id), class: "none-underline"  
+                        p.job_item-company-name
+                          =  job.description&.first(250)  
+                        .locate-salary
+                          p.job_item-place
+                            i.fa-solid.fa-location-dot
+                            span
+                               =  job.city.name
+                          p.job_item-salary
+                            i.fa-solid.fa-dollar-sign
+                            span
+                              =  job.salary
+                      = link_to un_favorite_path(job_id: job.id),data: {turbo_method: :delete}, class: 'favorite un-favorite'
+                        i.fa-solid.fa-heart-circle-minus
+                        | UNFAVORITE
+          .panigation
+            = paginate @jobs_favorite
+          .item-center
+            = f.submit 'APPLY', class: 'btn btn-danger my-4 apply'  
+    -else
+      h3.title_favorited
+       | Chưa có công việc yêu thích 

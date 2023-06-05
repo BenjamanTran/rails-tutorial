@@ -3,6 +3,9 @@ class AppliesController < ApplicationController
 
   def new_apply
     @apply = Apply.new
+    if session[:job_id].nil?
+      session[:job_id]=params[:job_id]
+    end
   end
 
   def create_apply
@@ -26,8 +29,13 @@ class AppliesController < ApplicationController
     apply_info["location"] = apply.job.city.name
     apply_info["company"] = apply.job.company_name
     apply_info["cv"] = 'http://127.0.0.1:3000'+apply.user.cv.url.to_s
+
     ApplyMailer.job_application_success(apply_info).deliver_now
     apply.save!
+    favorited =Favorite.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
+    if !favorited.nil?
+      favorited.destroy
+    end
     session.delete(:apply)
     session.delete(:job_id)
     redirect_to done_apply_path
@@ -39,7 +47,7 @@ class AppliesController < ApplicationController
   private
 
   def apply_params
-    params.require(:apply).permit(:email, :full_name, :cv)
+    params.require(:apply).permit(:email, :full_name, :cv,:job_id)
   end
 
   def submit_params

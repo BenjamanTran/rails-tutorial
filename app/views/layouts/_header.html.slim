@@ -20,10 +20,13 @@ header
               i.fa-solid.fa-registered
               | Register 
       .block_notify
-        a.notify_favorite
+        =link_to favorites_path,class:'notify_favorite'
           i.fa-solid.fa-heart
           span
             | FAVORITE
+            - if !session[:total_favorite].nil?
+              span.header_total_favorite
+                = session[:total_favorite]
         a.notify_hisrory
           i.fa-solid.fa-bell
           span

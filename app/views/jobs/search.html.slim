@@ -19,7 +19,7 @@
                   h4.job_item-title
                     = link_to "#{post.name}" , detail_job_path(post.id), class: "none-underline"  
                   p.job_item-company-name
-                    =  post.description.first(250)  
+                    =  post.description&.first(250)  
                   .locate-salary
                     p.job_item-place
                       i.fa-solid.fa-location-dot
@@ -29,18 +29,17 @@
                       i.fa-solid.fa-dollar-sign
                       span
                         =  post.salary
-                .job_item-block-date-favorite
-                  p.item_block-favorite
-                    i.fa-regular.fa-heart
-                    |  Luu viec lam
+                - if @jobs_id_favorite.include?(post.id)
+                  = link_to un_favorite_path(job_id: post.id),data: {turbo_method: :delete}, class: 'favorite un-favorite'
+                        i.fa-solid.fa-heart-circle-minus
+                        | UNFAVORITE
+                - elsif @jobs_id_apply.include?(post.id)
+                  a.favorite.applied
+                        i.fa-solid.fa-check
+                        | APPLIED JOB
+                - else
+                  = link_to create_favorite_path(fv_job_id: post.id), data: {turbo_method: :post}, class: 'favorite click-favorite'
+                        i.fa-solid.fa-heart-circle-plus
+                        | FAVORITE JOB
 .panigation
     = paginate @search, :window => 1 
-/ :theme => 'twitter-bootstrap-4', :pagination_class => "pagination-sm",
-/                    :nav_class => "d-inline-b"
-
-/ .header_banner
-/         - @search.each_hit_with_result do |hit, post|
-/                 h2
-/                 = h post.name  
-/                 h2
-/                 = h post.salary 

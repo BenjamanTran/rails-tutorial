@@ -2,6 +2,8 @@ class Job < ApplicationRecord
   belongs_to :industry
   belongs_to :city
   has_many :applies
+  has_many :favorites
+  has_many :users, through: [:favorites,:applies]
   searchable do
     text :name, stored: true, boost: 99
     text :description, stored: true, boost: 85

@@ -11,15 +11,17 @@ class Users::SessionsController < Devise::SessionsController
   # POST /resource/sign_in
   def create
     super
+    session[:total_favorite] = Favorite.where(user_id: current_user.id).length
     if !current_user.nil?
-      flash.now[:notice]= 'username or password invalid'
+      flash.now[:notice] = "username or password invalid"
     end
   end
 
   # DELETE /resource/sign_out
-  # def destroy
-  #   super
-  # end
+  def destroy
+    super
+    session.delete(:total_favorite)
+  end
 
   # protected
 
