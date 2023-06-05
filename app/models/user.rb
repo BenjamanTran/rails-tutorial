@@ -3,7 +3,7 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   has_many :applies
   has_many :favorites
-  has_many :jobs, through: [:favorites, :applies]
+  has_many :jobs, through: [:favorites, :applies, :histories]
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable, :confirmable
   mount_uploader :cv, CvUploader

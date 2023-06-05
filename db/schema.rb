@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_02_063223) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_05_025505) do
   create_table "applies", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "full_name"
     t.string "email"
@@ -39,6 +39,20 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_02_063223) do
     t.bigint "user_id"
     t.index ["job_id"], name: "index_favorites_on_job_id"
     t.index ["user_id"], name: "index_favorites_on_user_id"
+  end
+
+  create_table "histories", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "job_id"
+    t.bigint "user_id"
+    t.index ["job_id"], name: "index_histories_on_job_id"
+    t.index ["user_id"], name: "index_histories_on_user_id"
+  end
+
+  create_table "histories_createe_histories", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "industries", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|

@@ -26,4 +26,5 @@ Rails.application.routes.draw do
   resources :favorites
   post "/favorites", to: "favorites#create", :as => :create_favorite
   delete "/favorites", to: "favorites#destroy", :as => :un_favorite
+  get "/history", to: "histories#index"
 end

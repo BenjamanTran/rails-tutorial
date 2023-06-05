@@ -23,6 +23,8 @@ class JobsController < ApplicationController
       @favorited = Favorite.where("job_id= :job_id AND user_id = :user_id", { job_id: params[:id], user_id: current_user.id }).last
       if !@apply_last.nil?
         @check_applied = @apply_last.created_at > (Time.now - 3.month)
+      else
+        History.create(job_id: @job.id, user_id: current_user.id) if History.find_by(job_id: @job.id, user_id: current_user.id).nil?
       end
     end
   end

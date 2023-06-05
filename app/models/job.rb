@@ -3,7 +3,7 @@ class Job < ApplicationRecord
   belongs_to :city
   has_many :applies
   has_many :favorites
-  has_many :users, through: [:favorites,:applies]
+  has_many :users, through: [:favorites, :applies, :histories]
   searchable do
     text :name, stored: true, boost: 99
     text :description, stored: true, boost: 85
@@ -18,7 +18,7 @@ class Job < ApplicationRecord
     text :requirement, stored: true, boost: 59
     text :company_address, stored: true
     text :company_district, stored: true
-    text :company_province, stored: true 
-    integer :id , stored: true
+    text :company_province, stored: true
+    integer :id, stored: true
   end
 end

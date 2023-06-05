@@ -13,7 +13,7 @@ class AppliesController < ApplicationController
   end
   def new_apply
     @apply = Apply.new
-    if session[:job_id].nil?
+    if !params[:job_id].nil?
       session[:job_id]=params[:job_id]
     end
   end
@@ -43,8 +43,13 @@ class AppliesController < ApplicationController
     ApplyMailer.job_application_success(apply_info).deliver_now
     apply.save!
     favorited =Favorite.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
+    historied =History.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
     if !favorited.nil?
       favorited.destroy
+      session[:total_favorite] -= 1
+    end
+    if !historied.nil?
+      historied.destroy
     end
     session.delete(:apply)
     session.delete(:job_id)

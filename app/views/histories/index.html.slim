@@ -1,0 +1,31 @@
+=render partial: 'jobs/carousel'
+.content_lastest-job
+    h2.heading-content.title_favorited
+      | MY HISTORY    
+    hr
+    -if  @history_jobs.size > 0 
+        = form_with url: apply_job_path(job_id: params[:job_id]), method: :get do |f|
+          
+          ul.lastest_job-list.row.justify-content-md-center.bg-content-job
+            -  @history_jobs.each do |job|
+                  li.lastest_job-item.col-sm-8
+                      =f.radio_button :job_id, job.id,checked: params[:job_id] == job.id
+                      .job_item-content
+                        h4.job_item-title
+                          = link_to "#{job.name}" , detail_job_path(job.id), class: "none-underline"  
+                        p.job_item-company-name
+                          =  job.description&.first(250)  
+                        .locate-salary
+                          p.job_item-place
+                            i.fa-solid.fa-location-dot
+                            span
+                               =  job.city.name
+                          p.job_item-salary
+                            i.fa-solid.fa-dollar-sign
+                            span
+                              =  job.salary
+          .item-center
+            = f.submit 'APPLY', class: 'btn btn-danger my-4 apply'  
+    -else
+      h3.title_favorited
+       | Chưa có lịch sử 

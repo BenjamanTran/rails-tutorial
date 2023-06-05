@@ -12,6 +12,11 @@ class Users::SessionsController < Devise::SessionsController
   def create
     super
     session[:total_favorite] = Favorite.where(user_id: current_user.id).length
+    viewed_jobs=History.where(user_id: current_user.id).order(created_at: :desc)
+    if viewed_jobs.count > 20
+      oldest_viewed_jobs = viewed_jobs.offset(20)
+      oldest_viewed_jobs.destroy_all
+    end
     if !current_user.nil?
       flash.now[:notice] = "username or password invalid"
     end

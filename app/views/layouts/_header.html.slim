@@ -27,7 +27,7 @@ header
             - if !session[:total_favorite].nil?
               span.header_total_favorite
                 = session[:total_favorite]
-        a.notify_hisrory
+        =link_to history_path, class: "notify_hisrory"
           i.fa-solid.fa-bell
           span
-            | HISTORY
+            | HISTORY 
