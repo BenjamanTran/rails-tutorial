@@ -1,0 +1,33 @@
+=render partial: 'jobs/carousel'
+.content_lastest-job
+    h2.heading-content.title_favorited
+      | MY APPLIED JOBS    
+    hr
+    -if  @applied_job.size > 0 
+       ul.lastest_job-list.row.justify-content-md-center.bg-content-job
+        -@applied_job.each do |job|
+            li.lastest_job-item.col-sm-8
+                .job_item-content
+                  h4.job_item-title
+                    = link_to "#{job.name}" , detail_job_path(job.id), class: "none-underline"  
+                  p.job_item-company-name
+                    =  job.description&.first(250)  
+                  .locate-salary
+                    p.job_item-place
+                      i.fa-solid.fa-location-dot
+                      span
+                         =  job.city.name
+                    p.job_item-salary
+                      i.fa-solid.fa-dollar-sign
+                      span
+                        =  job.salary
+                .job_item-block-date-favorite
+                  p.item_block-favorite
+                    i.fa-solid.fa-calendar-days
+                    |APPLIED AT:  
+                    = job.created_at
+        .panigation
+            = paginate @applied_job
+    -else
+      h3.title_favorited
+       | Chưa có công việc 

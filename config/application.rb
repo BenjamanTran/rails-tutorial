@@ -23,5 +23,6 @@ module TestVenjob
     config.i18n.default_locale = :en
     #Quy ước en: English, vi: Tiếng Việt, ja: Tiếng Nhật
     config.i18n.available_locales = [:en, :vi, :ja]
+    config.time_zone = 'Asia/Ho_Chi_Minh'
   end
 end

@@ -1,6 +1,16 @@
 class AppliesController < ApplicationController
   before_action :authenticate_user!
+  def index
+    @applied_job=Apply.where(user_id: current_user.id).order(created_at: :desc).map(&:job)
+    time_applied=Apply.where(user_id: current_user.id).order(created_at: :desc).pluck(:created_at)
+    @applied_job.each_with_index do |job, index|
+      utc_time = Time.strptime(time_applied[index].to_s, "%Y-%m-%d %H:%M:%S")
+      local_time = utc_time.in_time_zone("Asia/Ho_Chi_Minh")
+      job.created_at = local_time
+    end
+    @applied_job = Kaminari.paginate_array(@applied_job).page(params[:page]).per(20)
 
+  end
   def new_apply
     @apply = Apply.new
     if session[:job_id].nil?
