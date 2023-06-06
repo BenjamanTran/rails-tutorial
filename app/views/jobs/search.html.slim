@@ -29,11 +29,11 @@
                       i.fa-solid.fa-dollar-sign
                       span
                         =  post.salary
-                - if @jobs_id_favorite.include?(post.id)
+                - if @jobs_id_favorite&.include?(post.id)
                   = link_to un_favorite_path(job_id: post.id),data: {turbo_method: :delete}, class: 'favorite un-favorite'
                         i.fa-solid.fa-heart-circle-minus
                         | UNFAVORITE
-                - elsif @jobs_id_apply.include?(post.id)
+                - elsif @jobs_id_apply&.include?(post.id)
                   a.favorite.applied
                         i.fa-solid.fa-check
                         | APPLIED JOB
