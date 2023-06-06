@@ -1,0 +1,27 @@
+.content-apply
+  .apply-form
+    h2.apply-title
+      | APPLIED JOBS
+    = form_with(url: create_apply_path, method: :get) do |f|
+      .mb-3.a-line
+        label.form-label[for="email"]
+          | EMAIL ADDRESS:
+        = f.email_field :email , class: "form-control"
+      .mb-3.a-line
+        label.form-label[for="city_name"]
+          | CITY:
+        = f.select :city_name ,options_for_select(@cities.map{|city| city=city['name']}),{ prompt: "Select a city" } ,class: "form-control"
+      .mb-3.a-line
+        label.form-label[for="industry_name"]
+          | INDUSTRY:
+        = f.select :industry_name ,options_for_select(@industries.map{|industry| industry=industry['name']}),{ prompt: "Select a industry" } ,class: "form-control"
+      .mb-3.a-line
+        label.form-label[for="date_field_name"]
+          | DATE:
+        = f.date_select :date_field_name, { order: [:year,:month, :day], prompt: true }, class: "form-control"
+        span
+          | -TO-
+        = f.date_select :to_date_field_name, { order: [:year,:month, :day], prompt: true }, class: "form-control"
+      .block-btn
+        = f.submit "SEARCH", class: "apply-btn background-green"
+        = link_to 'DOWNLOAD CV' , apply_job_path , class: 'apply-btn btn-link'

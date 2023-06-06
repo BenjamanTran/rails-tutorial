@@ -28,7 +28,9 @@ Rails.application.routes.draw do
   delete "/favorites", to: "favorites#destroy", :as => :un_favorite
   get "/history", to: "histories#index"
   namespace :admin do
-    get '/login', to: 'admins#new'
-    post '/login', to: 'admins#create'
+    get "/login", to: "admins#new"
+    post "/login", to: "admins#create"
+    get "/applies", to: "admins#index"
+    delete "/logout", to: "admins#destroy"
   end
 end

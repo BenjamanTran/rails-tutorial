@@ -1,0 +1,33 @@
+.min-body {
+    padding: 200px 40px;
+    h3 {
+        text-align: center;
+    }
+}
+.head-admin-logout {
+    position: absolute;
+    right: 8px;
+    top:30%;
+}
+select.form-control {
+    font-size: 1.6rem;
+}
+#_date_field_name_1i,
+#_date_field_name_2i,
+#_date_field_name_3i {
+    width: 10%;
+    text-align: center;
+    margin: 0 2px;
+}
+#_to_date_field_name_1i,
+#_to_date_field_name_2i,
+#_to_date_field_name_3i {
+    width: 10%;
+    text-align: center;
+    margin: 0 2px;
+}
+.mb-3 {
+    span {
+        padding: 0 16px;
+    }
+}

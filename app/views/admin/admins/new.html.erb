@@ -1,28 +1,34 @@
-<div class="background-account forgot-password-form">
-  <div class="modal__body">
-    <div class="modal__login-close">
-      <%= link_to new_user_session_path do %>
-        <i class="fa-solid fa-xmark"></i>
-      <%end%>
-    </div>
-    <div class="modal__login type--register">
-      <header class="modal__login-title">
-        <h3>Admin</h3>
-      </header>
-      <%= form_for(Admin.new,url: admin_login_path  ,html: { method: :post }) do |f| %>
-       <%flash.each do |name,message|%>
-          <%= content_tag :div,message, class: 'name error1'%>
+<%if session[:admin_id].nil?%>
+  <div class="background-account forgot-password-form">
+    <div class="modal__body">
+      <div class="modal__login-close">
+        <%= link_to new_user_session_path do %>
+          <i class="fa-solid fa-xmark"></i>
         <%end%>
-        <div class="field">
-          <%= f.text_field :username, autofocus: true,  class: "modal__form-input", placeholder: "Your admin username" %>
-        </div>
-         <div class="field">
-          <%= f.password_field :password, autofocus: true,  class: "modal__form-input", placeholder: "Your admin password" %>
-        </div>
-        <div class="actions">
-          <%= f.submit "LOGIN", class: "modal__form-input-submit"%>
-        </div>
-      <% end %>
+      </div>
+      <div class="modal__login type--register">
+        <header class="modal__login-title">
+          <h3>Admin</h3>
+        </header>
+        <%= form_for(Admin.new,url: admin_login_path  ,html: { method: :post }) do |f| %>
+          <%flash.each do |name,message|%>
+            <%= content_tag :div,message, class: 'name error1'%>
+          <%end%>
+          <div class="field">
+            <%= f.text_field :username, autofocus: true,  class: "modal__form-input", placeholder: "Your admin username" %>
+          </div>
+          <div class="field">
+            <%= f.password_field :password, autofocus: true,  class: "modal__form-input", placeholder: "Your admin password" %>
+          </div>
+          <div class="actions">
+            <%= f.submit "LOGIN", class: "modal__form-input-submit"%>
+          </div>
+        <% end %>
+      </div>
     </div>
   </div>
-</div>
+<%else%>
+  <div class="min-body">
+    <h3>Bạn đã đăng nhập admin</h3>
+  </div>
+<%end%>

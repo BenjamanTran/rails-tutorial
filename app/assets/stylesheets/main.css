@@ -12,7 +12,9 @@
 }
 
 #logo-header {
-    height: 40px;
+    position: relative;
+    top: -17px;
+    height: 96px;
     z-index: 3;
 }
 
@@ -21,12 +23,15 @@
     flex-direction: column;
     width: 30%;
 }
-.block_account >a:hover{
-    color:var(--primary-color)
-}  
-.block_notify >a:hover{
-    color:var(--primary-color)
-}  
+
+.block_account>a:hover {
+    color: var(--primary-color)
+}
+
+.block_notify>a:hover {
+    color: var(--primary-color)
+}
+
 .block_account {
     display: flex;
     justify-content: flex-end;
@@ -43,16 +48,19 @@
 .block_account a>i {
     color: white;
 }
-.change-button{
+
+.change-button {
     color: white;
     text-decoration: none;
     font-size: 1.6rem;
-    border:none;
+    border: none;
     background-color: var(--background-color);
 }
-.change-button:hover{
-    color:var(--primary-color)
+
+.change-button:hover {
+    color: var(--primary-color)
 }
+
 .account_register {
     padding-left: 24px;
 }
@@ -73,7 +81,8 @@
 .notify_hisrory {
     padding-left: 24px;
 }
-span.header_total_favorite{
+
+span.header_total_favorite {
     padding: 2.5px 6px;
     color: var(--primary-color);
     border-radius: 50%;
@@ -245,7 +254,7 @@ span.header_total_favorite{
 .job_item-salary {
     color: #008563;
     position: absolute;
-    left:22%;
+    left: 22%;
 }
 
 .job_item-block-date-favorite {

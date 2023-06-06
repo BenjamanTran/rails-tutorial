@@ -4,30 +4,35 @@ header
       = link_to root_path do
         = image_tag "new-logo.png", id:"logo-header"
     .head_block
-      .block_account
-        - if user_signed_in? 
-            = link_to my_page_path , class: 'account_login' 
-              i.fa-solid.fa-user
-              | My page 
-            = button_to destroy_user_session_path, method: :delete, class: 'account_register change-button'
-              i.fa-solid.fa-right-to-bracket
-              | Sign out 
-        - else 
-            = link_to  new_user_session_path , class: 'account_login' 
-              i.fa-solid.fa-user
-              | Login  
-            = link_to  new_user_registration_path , class: 'account_register' 
-              i.fa-solid.fa-registered
-              | Register 
-      .block_notify
-        =link_to favorites_path,class:'notify_favorite'
-          i.fa-solid.fa-heart
-          span
-            | FAVORITE
-            - if !session[:total_favorite].nil?
-              span.header_total_favorite
-                = session[:total_favorite]
-        =link_to history_path, class: "notify_hisrory"
-          i.fa-solid.fa-bell
-          span
-            | HISTORY 
+      -if @current_admin.nil?
+          .block_account
+            - if user_signed_in? 
+                = link_to my_page_path , class: 'account_login' 
+                  i.fa-solid.fa-user
+                  | My page 
+                = button_to destroy_user_session_path, method: :delete, class: 'account_register change-button'
+                  i.fa-solid.fa-right-to-bracket
+                  | Sign out 
+            - else 
+                = link_to  new_user_session_path , class: 'account_login' 
+                  i.fa-solid.fa-user
+                  | Login  
+                = link_to  new_user_registration_path , class: 'account_register' 
+                  i.fa-solid.fa-registered
+                  | Register 
+          .block_notify
+            =link_to favorites_path,class:'notify_favorite'
+              i.fa-solid.fa-heart
+              span
+                | FAVORITE
+                - if !session[:total_favorite].nil?
+                  span.header_total_favorite
+                    = session[:total_favorite]
+            =link_to history_path, class: "notify_hisrory"
+              i.fa-solid.fa-bell
+              span
+                | HISTORY 
+      -else
+          = button_to admin_logout_path, method: :delete, class: 'account_register change-button head-admin-logout'
+            i.fa-solid.fa-right-to-bracket
+            | LOGOUT 
