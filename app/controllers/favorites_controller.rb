@@ -8,20 +8,21 @@ class FavoritesController < ApplicationController
 
   def create
     user_id = current_user.id
-    if params[:fv_job_id].nil?
-      job_id = session[:job_id]
-    else
-      job_id = params[:fv_job_id]
-    end
-
+    params[:fv_job_id].nil? ? (job_id = session[:job_id]) : (job_id = params[:fv_job_id])
+    
     apply_last = Apply.where("job_id= :job_id AND user_id = :user_id", { job_id: job_id, user_id: user_id }).last
-    check_favorite = Favorite.where("job_id= :job_id AND user_id = :user_id", { job_id: job_id, user_id: user_id }).last
+    check_favorite = Favorite.find_by(job_id: job_id , user_id: user_id)
+    check_history=History.find_by(job_id: job_id , user_id: user_id)
+    if check_history.present?
+      check_history.destroy
+    end
     if apply_last.nil? && check_favorite.nil?
       favorite = Favorite.new(user_id: user_id, job_id: job_id)
       favorite.save
       session[:total_favorite] += 1
       redirect_to request.referrer
     end
+
   end
 
   def destroy
