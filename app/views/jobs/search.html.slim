@@ -1,5 +1,5 @@
 =render partial: 'carousel'
-= form_with path: jobs_path, class: 'header_search', method: :get do |f|
+= form_with url: search_job_path, class: 'header_search', method: :get do |f|
         i.fa-solid.fa-magnifying-glass.search-icon
         = text_field_tag :search , params[:search], class: 'search-input', :placeholder =>"Tìm kiếm theo kỹ năng, chức vụ, công ty..."
         = submit_tag "SEARCH", name: nil, class: 'search-button'
