@@ -1,10 +1,11 @@
 -default_date = Date.today.beginning_of_month
 -to_date = Date.today
-.content-apply
-  .apply-form
+.content-apply.for-ad
+  .apply-form.ad
     h2.apply-title
-      | APPLIED JOBS
-    = form_with(path: admin_applies_path, method: :get) do |f|
+      | APPLIED JOBS     
+      
+    = form_with(url: admin_applies_path, method: :get) do |f|
       .mb-3.a-line
         label.form-label[for="email"]
           | EMAIL ADDRESS:
@@ -26,37 +27,40 @@
         = f.date_select :date_to, { order: [:year,:month, :day], prompt: true, default: to_date, selected: to_date }, class: "form-control"
       .block-btn
         = f.submit "SEARCH", class: "apply-btn background-green"
-        = link_to 'DOWNLOAD CV' , apply_job_path , class: 'apply-btn btn-link'
-.content_lastest-job
+        -if @user.nil?
+          a.apply-btn.btn-link.none-click = 'DOWNLOAD CV'
+        -else
+          = link_to "Download CV #{File&.basename(@user&.cv.url.to_s)}", @user&.cv.url, download: File&.basename(@user&.cv.url.to_s)  ,class: 'apply-btn btn-link click' 
+.content_lastest-job.
     h2.heading-content.title_favorited
       | RESULT    
+      = "#{params[:email]} #{params[:city_name]} #{params[:industry_name]}" 
     hr
-      -if !@email_applied.nil?
-        -if  @email_applied.size > 0 
+      -if !@matched_applied.nil?
+        -if  @matched_applied.size > 0 
            ul.lastest_job-list.row.justify-content-md-center.bg-content-job
-            -@email_applied.each do |job|
+            -@matched_applied.each do |apply|
                 li.lastest_job-item.col-sm-8
                     .job_item-content
                       h4.job_item-title
-                        = link_to "#{job.name}" , detail_job_path(job.id), class: "none-underline"  
-                      p.job_item-company-name
-                        =  job.description&.first(250)  
-                      .locate-salary
-                        p.job_item-place
-                          i.fa-solid.fa-location-dot
-                          span
-                             =  job.city.name
-                        p.job_item-salary
-                          i.fa-solid.fa-dollar-sign
-                          span
-                            =  job.salary
+                        = link_to "#{apply.job.name}" , detail_job_path(apply.job_id), class: "none-underline"  
+                      = link_to admin_show_infor_path(user_id: apply.user_id), class: 'info'
+                        | FULLNAME:  
+                        =  apply.full_name  
+                      p.info
+                        | CV:
+                        =  apply.cv  
+                      p.info
+                        | EMAIL:  
+                        =  apply.email  
                     .job_item-block-date-favorite
                       p.item_block-favorite
                         i.fa-solid.fa-calendar-days
                         |APPLIED AT:  
-                        = job.created_at
-            .panigation
-                = paginate @email_applied
+                        = apply.created_at
+           .panigation.for-admin
+             = paginate @matched_applied 
+               
         -else
           h3.title_favorited
            | Chưa có công việc 

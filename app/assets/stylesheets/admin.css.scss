@@ -31,3 +31,27 @@ select.form-control {
         padding: 0 16px;
     }
 }
+.info{
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+    color:var(--background-color)
+}
+.none-click{
+    opacity:0.7;
+    &:hover{
+        color:white;
+    }
+}
+.click{
+    &:hover{
+        color:white;
+        opacity:0.7;
+    }
+}
+.for-admin{
+    width:100%;
+}
+.for-ad{
+    margin-bottom: 0;
+    padding-bottom:0
+}

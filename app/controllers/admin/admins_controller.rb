@@ -5,20 +5,35 @@ class Admin::AdminsController < ApplicationController
     @cities = City.all
     @industries = Industry.all
     @user = User.find_by(email: params[:email]) if !params[:email].nil?
-    if !@user.nil?
-      @email_applied = @user.applies.where(date: params[:date_from]..params[:date_to]).order(created_at: :desc).map(&:job)
-      time_applied = @user.applies.where(date: params[:date_from]..params[:date_to]).order(created_at: :desc).pluck(:created_at)
-      @email_applied.each_with_index do |job, index|
-        utc_time = Time.strptime(time_applied[index].to_s, "%Y-%m-%d %H:%M:%S")
-        local_time = utc_time.in_time_zone("Asia/Ho_Chi_Minh")
-        job.created_at = local_time
-      end
-      # @search =  @email_applied.search do
-      #   fulltext "\"#{params[:city_name]}\""
-      #   paginate :page => params[:page], :per_page => 20
-      # end
-       @email_applied = Kaminari.paginate_array(@email_applied).page(params[:page]).per(20)
+    if @user.nil?
+      u_apply=Apply.find_by(email: params[:email])
+      @user=u_apply&.user
     end
+    if !@user.nil? && params[:date_from].present? && params[:date_to].present?
+      applied = @user.applies.where(date: params[:date_from]..params[:date_to])
+    elsif !@user.nil? && params[:date_from].nil? && params[:date_to].nil?
+      applied = @user.applies
+    elsif @user.nil? && params[:date_from].present? && params[:date_to].present?
+      applied = Apply.where(date: params[:date_from]..params[:date_to])
+    else
+      applied = Apply.all
+    end
+    if params[:industry_name].present? || params[:city_name].present?
+      search = Job.search do
+        fulltext "\"#{params[:city_name]}\"" "\"#{params[:industry_name]}\""
+        paginate(page: 1, per_page: Job.count)
+      end
+      id_job_search = search.results.map(&:id)
+      @matched_applied = applied.select { |apply| id_job_search.include?(apply.job_id) }
+    else
+      @matched_applied = applied
+    end
+    @matched_applied.each do |apply|
+      utc_time = Time.strptime(apply.created_at.to_s, "%Y-%m-%d %H:%M:%S")
+      local_time = utc_time.in_time_zone("Asia/Ho_Chi_Minh")
+      apply.created_at = local_time
+    end
+    @matched_applied = Kaminari.paginate_array(@matched_applied).page(params[:page]).per(2)
   end
 
   def new
@@ -40,6 +55,10 @@ class Admin::AdminsController < ApplicationController
   def destroy
     session.delete(:admin_id)
     redirect_to "/admin/login"
+  end
+  def show
+    @user=User.find(params[:user_id])
+    render '/users/index'
   end
 
   private

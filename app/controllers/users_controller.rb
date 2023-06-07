@@ -11,6 +11,7 @@ class UsersController < ApplicationController
   def update
     if current_user.valid_password?(params[:user][:current_password])
       if current_user.update(user_params)
+        sign_in(current_user, bypass: true)
         redirect_to my_page_path
       else
         flash.now[:notice] = "your new password shoter than 8 characters"

@@ -10,9 +10,6 @@ class Users::SessionsController < Devise::SessionsController
 
   # POST /resource/sign_in
   def create
-    if !session[:admin_id].nil?
-      redirect_to jobs_url
-    end
     super
     session[:total_favorite] = Favorite.where(user_id: current_user.id).length
     viewed_jobs=History.where(user_id: current_user.id).order(created_at: :desc)
