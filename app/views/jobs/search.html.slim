@@ -19,7 +19,7 @@
                   h4.job_item-title
                     = link_to "#{post.name}" , detail_job_path(post.id), class: "none-underline"  
                   p.job_item-company-name
-                    =  post.description.first(250)  
+                    =  post.description&.first(250)  
                   .locate-salary
                     p.job_item-place
                       i.fa-solid.fa-location-dot
@@ -28,7 +28,7 @@
                     p.job_item-salary
                       i.fa-solid.fa-dollar-sign
                       span
-                        =  post.salary
+                        =  post&.salary
                 .job_item-block-date-favorite
                   p.item_block-favorite
                     i.fa-regular.fa-heart
