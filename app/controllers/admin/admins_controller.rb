@@ -33,7 +33,7 @@ class Admin::AdminsController < ApplicationController
       local_time = utc_time.in_time_zone("Asia/Ho_Chi_Minh")
       apply.created_at = local_time
     end
-    @matched_applied = Kaminari.paginate_array(@matched_applied).page(params[:page]).per(2)
+    @matched_applied = Kaminari.paginate_array(@matched_applied).page(params[:page]).per(10)
   end
 
   def new
