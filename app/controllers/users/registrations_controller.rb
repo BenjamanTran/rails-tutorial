@@ -28,7 +28,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # PUT /resource
   def update
     if resource.update(user_params)
-      redirect_to jobs_url
+      redirect_to root_path
     else
       render :edit
     end
