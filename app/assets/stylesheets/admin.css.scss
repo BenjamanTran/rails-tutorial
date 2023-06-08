@@ -7,7 +7,17 @@
 .head-admin-logout {
     position: absolute;
     right: 8px;
-    top:30%;
+    top: 30%;
+}
+.head-admin-dashboard {
+    font-size: 1.6rem;
+    padding: 1.5px;
+    text-decoration: none;
+    color: white;
+    position: absolute;
+    right: 111px;
+    top: 30%;
+    z-index: 1;
 }
 select.form-control {
     font-size: 1.6rem;
@@ -31,27 +41,27 @@ select.form-control {
         padding: 0 16px;
     }
 }
-.info{
+.info {
     font-size: 1.4rem;
     margin-bottom: 2px;
-    color:var(--background-color)
+    color: var(--background-color);
 }
-.none-click{
-    opacity:0.7;
-    &:hover{
-        color:white;
+.none-click {
+    opacity: 0.7;
+    &:hover {
+        color: white;
     }
 }
-.click{
-    &:hover{
-        color:white;
-        opacity:0.7;
+.click {
+    &:hover {
+        color: white;
+        opacity: 0.7;
     }
 }
-.for-admin{
-    width:100%;
+.for-admin {
+    width: 100%;
 }
-.for-ad{
+.for-ad {
     margin-bottom: 0;
-    padding-bottom:0
+    padding-bottom: 0;
 }

@@ -1,5 +1,3 @@
--default_date = Date.today.beginning_of_month
--to_date = Date.today
 .content-apply.for-ad
   .apply-form.ad
     h2.apply-title
@@ -21,10 +19,10 @@
       .mb-3.a-line
         label.form-label[for="date_from"]
           | DATE:
-        = f.date_select :date_from, { order: [:year,:month, :day], prompt: true, default: default_date,selected: default_date }, class: "form-control"
+        = f.datetime_field :date_from,class: "form-control"
         span
-          | -TO-
-        = f.date_select :date_to, { order: [:year,:month, :day], prompt: true, default: to_date, selected: to_date }, class: "form-control"
+          | ~
+        = f.datetime_field :date_to,class: "form-control"
       .block-btn
         = f.submit "SEARCH", class: "apply-btn background-green"
         -if @user.nil?

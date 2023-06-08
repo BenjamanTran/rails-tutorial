@@ -10,11 +10,11 @@ class Admin::AdminsController < ApplicationController
       @user=u_apply&.user
     end
     if !@user.nil? && params[:date_from].present? && params[:date_to].present?
-      applied = @user.applies.where(date: params[:date_from]..params[:date_to])
-    elsif !@user.nil? && params[:date_from].nil? && params[:date_to].nil?
+      applied = @user.applies.where(created_at: params[:date_from]..params[:date_to])
+    elsif !@user.nil? && params[:date_from].blank? && params[:date_to].blank?
       applied = @user.applies
     elsif @user.nil? && params[:date_from].present? && params[:date_to].present?
-      applied = Apply.where(date: params[:date_from]..params[:date_to])
+      applied = Apply.where(created_at: params[:date_from]..params[:date_to])
     else
       applied = Apply.all
     end

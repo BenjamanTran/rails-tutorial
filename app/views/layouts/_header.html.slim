@@ -33,6 +33,7 @@ header
               span
                 | HISTORY 
       -else
+          / =link_to 'DASHBOARD',admin_applies_path, class: "account_register head-admin-dashboard"     
           = button_to admin_logout_path, method: :delete, class: 'account_register change-button head-admin-logout'
             i.fa-solid.fa-right-to-bracket
             | LOGOUT 
