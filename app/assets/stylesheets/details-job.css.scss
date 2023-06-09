@@ -146,3 +146,18 @@
     color: white;
     font-size: 1.8rem;
 }
+span.description {
+    cursor: pointer;
+}
+.requirement-text {
+    display: none;
+}
+.benefit-text {
+    display: none;
+}
+.requirement-text.show {
+    display: block;
+}
+.benefit-text.show {
+    display: block;
+}
