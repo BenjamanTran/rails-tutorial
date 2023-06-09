@@ -67,6 +67,32 @@ class JobsController < ApplicationController
     render "search"
   end
 
+  def crawler
+    agent = Mechanize.new
+    page = agent.get "http://news.google.com"
+    @post_array = []
+    #Mỗi 1 post được bao bởi thẻ div esc-body
+	list_post = page.search "div.esc-body"
+
+    #Với mỗi post lấy được, tìm kiếm nội dung bên trong
+    list_post.each_with_index do |post, num|
+    	#Lấy nội dụng title
+    	title = post.search("h2 span.titletext").text
+
+        #Lấy description
+        description = post.search("div.esc-lead-snippet-wrapper").text
+
+        #Lấy đường link từ attributes của thẻ a
+        link = post.at("h2 a").attributes["href"].text
+
+        #Lấy link ảnh từ attributes của thẻ img
+        image = post.at("img.esc-thumbnail-image").attributes["src"].text
+
+        #Tạo hash và đưa vào mảng
+        @post_array[num] ={title: title, description: description, link: link, image: image}
+    end
+  end
+
   private
 
   def find_favorited_and_applied_jobs

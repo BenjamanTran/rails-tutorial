@@ -6,6 +6,7 @@ Rails.application.routes.draw do
   get "/jobs/city/:id" => "jobs#show_for_city", :as => :city_show_job
   get "/jobs/industry/:id" => "jobs#show_for_industry", :as => :industry_show_job
   get "/detail/:id" => "jobs#show", :as => :detail_job
+  get "/crawler" => "jobs#crawler"
   #USER
   devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations", sessions: "users/sessions", passwords: "users/passwords" }, path: "",
                      path_names: { sign_up: "register/1", edit: "register/3", sign_in: "login" }
