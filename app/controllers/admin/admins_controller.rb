@@ -4,24 +4,28 @@ class Admin::AdminsController < ApplicationController
   def index
     @cities = City.all
     @industries = Industry.all
-    @user = User.find_by(email: params[:email]) if !params[:email].nil?
-    if @user.nil?
+    user_find = User.find_by(email: params[:email]) if !params[:email].nil?
+    if user_find.nil?
       u_apply=Apply.find_by(email: params[:email])
-      @user=u_apply&.user
+      user_find=u_apply&.user
+      @user=User.new(email: user_find&.email,full_name: user_find&.full_name, cv: user_find&.cv)
     end
-    if !@user.nil? && params[:date_from].present? && params[:date_to].present?
-      applied = @user.applies.where(created_at: params[:date_from]..params[:date_to])
-    elsif !@user.nil? && params[:date_from].blank? && params[:date_to].blank?
-      applied = @user.applies
-    elsif @user.nil? && params[:date_from].present? && params[:date_to].present?
+    if !user_find.nil? && params[:date_from].present? && params[:date_to].present?
+      applied = user_find.applies.where(created_at: params[:date_from]..params[:date_to])
+    elsif !user_find.nil? && params[:date_from].blank? && params[:date_to].blank?
+      applied = user_find.applies
+    elsif user_find.nil? && params[:date_from].present? && params[:date_to].present?
       applied = Apply.where(created_at: params[:date_from]..params[:date_to])
     else
       applied = Apply.all
     end
+   
+    list_id_apply=applied.pluck(:job_id).uniq
+    list_job_apply= Job.where('id in (?)',list_id_apply)
     if params[:industry_name].present? || params[:city_name].present?
-      search = Job.search do
+      search = list_job_apply.search do
         fulltext "\"#{params[:city_name]}\"" "\"#{params[:industry_name]}\""
-        paginate(page: 1, per_page: Job.count)
+        paginate(page: 1, per_page: list_job_apply.size)
       end
       id_job_search = search.results.map(&:id)
       @matched_applied = applied.select { |apply| id_job_search.include?(apply.job_id) }
