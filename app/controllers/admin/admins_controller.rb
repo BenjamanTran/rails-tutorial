@@ -18,10 +18,12 @@ class Admin::AdminsController < ApplicationController
     else
       applied = Apply.all
     end
+    list_id_apply=applied.pluck(:job_id).uniq
+    list_job_apply= Job.where('id in (?)',list_id_apply)
     if params[:industry_name].present? || params[:city_name].present?
-      search = Job.search do
+      search = list_job_apply.search do
         fulltext "\"#{params[:city_name]}\"" "\"#{params[:industry_name]}\""
-        paginate(page: 1, per_page: Job.count)
+        paginate(page: 1, per_page: list_job_apply.size)
       end
       id_job_search = search.results.map(&:id)
       @matched_applied = applied.select { |apply| id_job_search.include?(apply.job_id) }
