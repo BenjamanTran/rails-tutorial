@@ -38,7 +38,7 @@
                   div id="favorites_grid_#{post.id}"
                     = render partial: 'favorites/favorite_button', locals: {job: post}
                 -else
-                  = link_to set_favorite_favorites_path, method: :post, class: 'favorite click-favorite'
+                  = link_to new_user_session_path, class: 'favorite click-favorite'
                     i.fa-solid.fa-heart-circle-plus
                     | FAVORITE JOB
                 / - if @jobs_id_favorite&.include?(post.id)

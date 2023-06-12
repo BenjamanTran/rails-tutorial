@@ -46,7 +46,11 @@
    
     - if !current_user.nil? && @check_applied == true  
       div
-    - else
+    - elsif current_user.nil?
+      = link_to new_user_session_path,class: 'favorite click-favorite'
+        i.fa-solid.fa-heart-circle-plus
+        | FAVORITE JOB
+    -else
       div id="favorites_grid_#{@job.id}"
        = render partial: 'favorites/favorite_button', locals: {job: @job}
     / = button_to create_favorite_path, method: :post, class: 'favorite'
