@@ -1,0 +1,9 @@
+- if current_user.favorites.pluck(:job_id).include?(job.id)
+    = link_to un_favorite_favorites_path(job_id: job.id),method: :delete, :remote => true,class: 'favorite un-favorite'
+        i.fa-solid.fa-heart-circle-minus
+        | UNFAVORITE
+- else
+    = link_to set_favorite_favorites_path(fv_job_id: job.id), method: :post, remote: true,class: 'favorite click-favorite'
+        i.fa-solid.fa-heart-circle-plus
+        | FAVORITE JOB
+/ = link_to "UNFAVORITE", un_favorite_favorites_path(job_id: job.id),data: {turbo_method: :delete, turbolinks: "false"}, :remote => true

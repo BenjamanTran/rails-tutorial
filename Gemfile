@@ -90,7 +90,6 @@ gem "bootstrap4-kaminari-views"
 # for bootstrap
 # gem 'bootstrap-sass' chay dc
 gem "bootstrap", "~> 5.2", ">= 5.2.3"
-gem "jquery-rails"
 
 # solr search
 gem "sunspot_rails"
@@ -101,7 +100,9 @@ gem "whenever", :require => false
 # gem 'net-ssh'
 gem "net-ftp"
 # gem 'bootstrap', '~> 5.3.0.alpha3'
-# gem 'jquery-rails'
+gem 'jquery-rails', '~> 4.4'
+gem 'turbolinks', '~> 2.5', '>= 2.5.3'
+gem 'jquery-ui-rails'
 # gem 'rails_admin'
 
 group :development do

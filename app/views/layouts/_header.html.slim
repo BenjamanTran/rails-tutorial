@@ -21,17 +21,7 @@ header
                   i.fa-solid.fa-registered
                   | Register 
           .block_notify
-            =link_to favorites_path,class:'notify_favorite'
-              i.fa-solid.fa-heart
-              span
-                | FAVORITE
-                - if !session[:total_favorite].nil?
-                  span.header_total_favorite
-                    = session[:total_favorite]
-            =link_to history_path, class: "notify_hisrory"
-              i.fa-solid.fa-bell
-              span
-                | HISTORY 
+           = render partial: 'layouts/total_favorite'
       -else
           / =link_to 'DASHBOARD',admin_applies_path, class: "account_register head-admin-dashboard"     
           = button_to admin_logout_path, method: :delete, class: 'account_register change-button head-admin-logout'

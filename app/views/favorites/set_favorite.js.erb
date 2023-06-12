@@ -1,0 +1,3 @@
+
+$("#favorites_grid_<%= @job.id %>").html("<%= escape_javascript(render partial: 'favorites/favorite_button', locals: { job: @job } ) %>");
+$(".block_notify").html("<%= escape_javascript(render partial: 'layouts/total_favorite') %>");

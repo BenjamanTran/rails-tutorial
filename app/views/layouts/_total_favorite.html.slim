@@ -1,0 +1,11 @@
+=link_to favorites_path,class:'notify_favorite'
+  i.fa-solid.fa-heart
+  span
+    | FAVORITE
+    - if !session[:total_favorite].nil?
+      span.header_total_favorite
+        = session[:total_favorite]
+=link_to history_path, class: "notify_hisrory"
+  i.fa-solid.fa-bell
+  span
+    | HISTORY 

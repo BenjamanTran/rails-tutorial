@@ -27,9 +27,12 @@ Rails.application.routes.draw do
   get "/done", to: "applies#done_apply", :as => :done_apply
   get "/my/jobs", to: "applies#index"
   #FAVORITE
-  resources :favorites
-  post "/favorites", to: "favorites#create", :as => :create_favorite
-  delete "/favorites", to: "favorites#destroy", :as => :un_favorite
+  resources :favorites, only: [:destroy, :index] do
+    collection do
+      post "/set_favorite", to: "favorites#set_favorite",defaults: { format: 'js' } ,:as => :set_favorite
+      delete "/favorites", to: "favorites#destroy", default: { format: :js }, :as => :un_favorite
+    end
+  end
   get "/history", to: "histories#index"
   #ADMIN
   namespace :admin do

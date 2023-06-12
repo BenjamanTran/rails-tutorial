@@ -23,19 +23,18 @@
       i.fa-solid.fa-circle-info
       | DESCRIPTION
     pre.info
-      =@job.description
+      =strip_tags(@job.description)
     span.description.requirement-title
       i.fa-solid.fa-circle-info
       | REQUIREMENT 
     pre.info.requirement-text
-      =@job.requirement
+      =strip_tags(@job.requirement)
     span.description.benefit-title
       i.fa-solid.fa-circle-info
       | BENEFIT
     pre.info.benefit-text
-      =@job.benefit
+      =sanitize(@job.benefit)
   .button_apply-and-favorite
-   
     - if !current_user.nil? && @check_applied == true
       =link_to :back,class: 'warning'
         i.fa-solid.fa-check
@@ -47,14 +46,9 @@
    
     - if !current_user.nil? && @check_applied == true  
       div
-    - elsif !current_user.nil? && @apply_last.nil? && !@favorited.nil?  
-      = button_to favorite_path(@favorited), method: :delete, class: 'favorite'
-        i.fa-solid.fa-heart-circle-minus
-        | UNFAVORITE JOB
     - else
-      = button_to create_favorite_path, method: :post, class: 'favorite'
-        i.fa-solid.fa-heart-circle-plus
-        | FAVORITE JOB
+      div id="favorites_grid_#{@job.id}"
+       = render partial: 'favorites/favorite_button', locals: {job: @job}
     / = button_to create_favorite_path, method: :post, class: 'favorite'
     /   i.fa-solid.fa-heart
     /   | FAVORITE JOB

@@ -30,17 +30,28 @@
                       i.fa-solid.fa-dollar-sign
                       span
                         =  post.salary
-                - if @jobs_id_favorite&.include?(post.id)
-                  = link_to un_favorite_path(job_id: post.id),data: {turbo_method: :delete}, class: 'favorite un-favorite'
-                        i.fa-solid.fa-heart-circle-minus
-                        | UNFAVORITE
-                - elsif @jobs_id_apply&.include?(post.id)
+                -if @jobs_id_apply&.include?(post.id)
                   a.favorite.applied
                         i.fa-solid.fa-check
                         | APPLIED JOB
-                - else
-                  = link_to create_favorite_path(fv_job_id: post.id), data: {turbo_method: :post}, class: 'favorite click-favorite'
-                        i.fa-solid.fa-heart-circle-plus
-                        | FAVORITE JOB
+                -elsif user_signed_in? 
+                  div id="favorites_grid_#{post.id}"
+                    = render partial: 'favorites/favorite_button', locals: {job: post}
+                -else
+                  = link_to set_favorite_favorites_path, method: :post, class: 'favorite click-favorite'
+                    i.fa-solid.fa-heart-circle-plus
+                    | FAVORITE JOB
+                / - if @jobs_id_favorite&.include?(post.id)
+                /   = link_to un_favorite_path(job_id: post.id),data: {turbo_method: :delete}, class: 'favorite un-favorite'
+                /         i.fa-solid.fa-heart-circle-minus
+                /         | UNFAVORITE
+                / - elsif @jobs_id_apply&.include?(post.id)
+                /   a.favorite.applied
+                /         i.fa-solid.fa-check
+                /         | APPLIED JOB
+                / - else
+                /   = link_to create_favorite_path(fv_job_id: post.id), data: {turbo_method: :post}, class: 'favorite click-favorite'
+                /         i.fa-solid.fa-heart-circle-plus
+                /         | FAVORITE JOB
 .panigation
     = paginate @search, :window => 1 
