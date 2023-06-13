@@ -7,3 +7,4 @@ Rails.application.routes.draw do
   get "/jobs/industry/:id" => "jobs#show_for_industry", :as => :industry_show_job
   get "/detail/:id" => "jobs#show", :as => :detail_job
 end
+
