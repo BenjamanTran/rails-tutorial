@@ -83,7 +83,11 @@ gem "kaminari"
 gem "devise", "~> 4.1"
 gem "font-awesome-sass", "~> 6.4.0"
 gem "sunspot_with_kaminari"
+
 gem "bootstrap4-kaminari-views"
+
+# for bootstrap
+
 gem "bootstrap", "~> 5.2", ">= 5.2.3"
 gem "jquery-rails"
 
@@ -92,7 +96,8 @@ gem "sunspot_rails"
 gem "sunspot_solr"
 gem "progress_bar"
 # connect to net ssh
-gem "whenever", :require => false
+gem "whenever", "~> 0.9.4", :require => false
+
 gem "net-ftp"
 
 group :development do
@@ -103,7 +108,7 @@ end
 gem "dotenv-rails", groups: [:development, :test]
 
 # gem for evn
-gem "figaro"
+gem "figaro", "~> 1.1", ">= 1.1.1"
 gem "activerecord-import"
-gem "unicode_utils"
+gem "unicode_utils", "~> 1.4"
 gem "friendly_id"
