@@ -11,3 +11,4 @@ Rails.application.routes.draw do
                      path_names: { sign_up: "register/1", edit: "register/3", sign_in: "login" }
   get "register/2", to: "application#finish_email", as: "register_step_two"
 end
+
