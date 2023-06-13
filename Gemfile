@@ -109,6 +109,6 @@ gem "dotenv-rails", groups: [:development, :test]
 
 # gem for evn
 gem "figaro", "~> 1.1", ">= 1.1.1"
-gem "activerecord-import", "~> 0.15.0"
+gem "activerecord-import"
 gem "unicode_utils", "~> 1.4"
-
+gem "friendly_id"
