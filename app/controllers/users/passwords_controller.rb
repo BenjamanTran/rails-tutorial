@@ -13,9 +13,12 @@ class Users::PasswordsController < Devise::PasswordsController
 
   # GET /resource/password/edit?reset_password_token=abcdef
   def edit
-    email = User.with_reset_password_token(params[:reset_password_token]).email
+    email = User.with_reset_password_token(params[:token]).email
     session[:email]=email
-    super
+    self.resource = resource_class.new
+    set_minimum_password_length
+    resource.reset_password_token = params[:token]
+    # super
   end
 
   # PUT /resource/password
@@ -24,14 +27,21 @@ class Users::PasswordsController < Devise::PasswordsController
     session.delete(:email)
   end
 
-  # protected
+  protected
 
-  # def after_resetting_password_path_for(resource)
-  #   super(resource)
-  # end
+  def after_resetting_password_path_for(resource)
+    super(resource)
+  end
 
   # The path used after sending reset password instructions
-  # def after_sending_reset_password_instructions_path_for(resource_name)
-  #   super(resource_name)
-  # end
+  def after_sending_reset_password_instructions_path_for(resource_name)
+    super(resource_name)
+  end
+
+  def assert_reset_token_passed
+    if params[:token].blank?
+      set_flash_message(:alert, :no_token)
+      redirect_to new_session_path(resource_name)
+    end
+  end
 end
