@@ -1,7 +1,7 @@
 =render partial: 'carousel'
-= form_with url: "/jobs/search", class: 'header_search', method: :get do |f|
+= form_with url: "/jobs/search", class: 'header_search' do |f|
         i.fa-solid.fa-magnifying-glass.search-icon
-        = text_field_tag :q , params[:q], class: 'search-input', :placeholder =>"Tìm kiếm theo kỹ năng, chức vụ, công ty..."
+        = text_field_tag :query , params[:query], class: 'search-input', :placeholder =>"Tìm kiếm theo kỹ năng, chức vụ, công ty..."
         = submit_tag "SEARCH", name: nil, class: 'search-button'
 .content_lastest-job
     h2.heading-content
@@ -13,34 +13,27 @@
     = paginate @search, :window => 1 
     hr
     ul.lastest_job-list.row.justify-content-md-center.bg-content-job
-      - @search.each_hit_with_result do |hit, post|
+      - @search.each_hit_with_result do |hit, job|
             li.lastest_job-item.col-sm-8
                 .job_item-content
                   h4.job_item-title
-                    =  post.name  
+                    =  job.name  
                   p.job_item-company-name
-                    =  post.description.first(250)  
+                    =  job.description.first(250)  
                   .locate-salary
                     p.job_item-place
                       i.fa-solid.fa-location-dot
                       span
-                         =  post.city.name
+                         =  job.city.name
                     p.job_item-salary
                       i.fa-solid.fa-dollar-sign
                       span
-                        =  post.salary
+                        =  job.salary
                 .job_item-block-date-favorite
                   p.item_block-favorite
                     i.fa-regular.fa-heart
                     |  Luu viec lam
 .panigation
     = paginate @search, :window => 1 
-/ :theme => 'twitter-bootstrap-4', :pagination_class => "pagination-sm",
-/                    :nav_class => "d-inline-b"
 
-/ .header_banner
-/         - @search.each_hit_with_result do |hit, post|
-/                 h2
-/                 = h post.name  
-/                 h2
-/                 = h post.salary 
+    
