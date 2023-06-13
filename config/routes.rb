@@ -16,3 +16,4 @@ Rails.application.routes.draw do
     put "/my/info/", to: "users#update", as: :update_current_user
   end
 end
+
