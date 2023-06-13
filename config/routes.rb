@@ -10,3 +10,4 @@ Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations", sessions: "users/sessions" }, path: "", path_names: { sign_up: "register/1" }
   get "register/2", to: "application#finish_email", as: "register_step_two"
 end
+
