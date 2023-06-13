@@ -71,46 +71,43 @@ group :test do
   gem "webdrivers"
 end
 #my add gems
-gem "countries", require: 'countries/global'
-gem 'formtastic', '~> 4.0'
-gem 'formtastic-bootstrap'
-gem 'slim'
+gem "countries", require: "countries/global"
+gem "formtastic", "~> 4.0"
+gem "formtastic-bootstrap"
+gem "slim"
 gem "slim-rails"
-gem 'sass-rails'
-gem 'mysql2'
-gem 'enumerize'
-gem 'kaminari'
+gem "sass-rails"
+gem "mysql2"
+gem "enumerize"
+gem "kaminari"
 gem "devise", "~> 4.1"
 gem "font-awesome-sass", "~> 6.4.0"
 gem "sunspot_with_kaminari"
 
-gem 'bootstrap4-kaminari-views'
-
+gem "bootstrap4-kaminari-views"
 
 # for bootstrap
 
-gem 'bootstrap', '~> 5.2', '>= 5.2.3'
-gem 'jquery-rails'
+gem "bootstrap", "~> 5.2", ">= 5.2.3"
+gem "jquery-rails"
 
 # solr search
 gem "sunspot_rails"
 gem "sunspot_solr"
 gem "progress_bar"
 # connect to net ssh
-gem 'whenever', '~> 0.9.4', :require => false
+gem "whenever", "~> 0.9.4", :require => false
 
-gem 'net-ftp'
-
+gem "net-ftp"
 
 group :development do
-  gem 'better_errors'
-  gem 'binding_of_caller'
+  gem "better_errors"
+  gem "binding_of_caller"
 end
 
-gem 'dotenv-rails', groups: [:development, :test]
-
+gem "dotenv-rails", groups: [:development, :test]
 
 # gem for evn
-gem 'figaro', '~> 1.1', '>= 1.1.1'
-gem 'activerecord-import', '~> 0.15.0'
-gem 'unicode_utils', '~> 1.4'
+gem "figaro", "~> 1.1", ">= 1.1.1"
+gem "activerecord-import"
+gem "unicode_utils", "~> 1.4"
