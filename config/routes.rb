@@ -22,3 +22,4 @@ Rails.application.routes.draw do
   get "/apply" => "applies#new_apply", :as => :apply_job
   post "/confirm" => "applies#confirm_apply", :as => :confirmation_apply
 end
+
