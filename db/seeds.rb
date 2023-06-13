@@ -24,8 +24,6 @@ CSV.foreach("/home/tantt/Documents/jobs.csv", headers: true) do |row|
   industry_list << Industry.new(name: row["category"], slug: UnicodeUtils.downcase(UnicodeUtils.nfkd(row["category"].gsub("Đ", "D").gsub("đ", "d")).gsub(/[^\x00-\x7F]/, "").gsub(/\/|\,|\s|\-/, "_")))
 end
 Industry.import industry_list, on_duplicate_key_ignore: true
-ids = Industry.select("MIN(id) as id").group(:name).collect(&:id)
-Industry.where("id NOT IN (?)", ids).destroy_all
 city_list = City.pluck(:name, :id).to_h
 industry_list = Industry.pluck(:name, :id).to_h
 CSV.foreach("/home/tantt/Documents/jobs.csv", headers: true) do |row|
