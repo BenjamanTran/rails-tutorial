@@ -19,3 +19,4 @@ Rails.application.routes.draw do
     put "/reset_password", to: "users/passwords#update", as: :update_forgot_user_password
   end
 end
+
