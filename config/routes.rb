@@ -25,3 +25,4 @@ Rails.application.routes.draw do
   post "/confirm", to: "applies#submit_apply", :as => :submit_apply
   get "/done", to: "applies#done_apply", :as => :done_apply
 end
+
