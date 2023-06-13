@@ -13,30 +13,29 @@
     = paginate @search, :window => 1 
     hr
     ul.lastest_job-list.row.justify-content-md-center.bg-content-job
-      - @search.each_hit_with_result do |hit, post|
+      - @search.each_hit_with_result do |hit, job|
             li.lastest_job-item.col-sm-8
                 .job_item-content
                   h4.job_item-title
-                    = link_to "#{post.name}" , detail_job_path(post.id), class: "none-underline"  
+                    = link_to "#{job.name}" , detail_job_path(job.id), class: "none-underline"  
                   p.job_item-company-name
-                    =  post.description&.first(250)  
-                    =  post.description&.first(250)  
+                    =  job.description&.first(250)   
                   .locate-salary
                     p.job_item-place
                       i.fa-solid.fa-location-dot
                       span
-                         =  post.city.name
+                         =  job.city.name
                     p.job_item-salary
                       i.fa-solid.fa-dollar-sign
                       span
-                        =  post.salary
-                -if @jobs_id_apply&.include?(post.id)
+                        =  job.salary
+                -if @jobs_id_apply&.include?(job.id)
                   a.favorite.applied
                         i.fa-solid.fa-check
                         | APPLIED JOB
                 -elsif user_signed_in? 
-                  div id="favorites_grid_#{post.id}"
-                    = render partial: 'favorites/favorite_button', locals: {job: post}
+                  div id="favorites_grid_#{job.id}"
+                    = render partial: 'favorites/favorite_button', locals: {job: job}
                 -else
                   = link_to new_user_session_path, class: 'favorite click-favorite'
                     i.fa-solid.fa-heart-circle-plus

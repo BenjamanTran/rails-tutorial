@@ -4,17 +4,16 @@ class Admin::AdminsController < ApplicationController
   def index
     @cities = City.all
     @industries = Industry.all
-    user_find = User.find_by(email: params[:email]) if !params[:email].nil?
-    if user_find.nil?
+    @user_find = User.find_by(email: params[:email]) if !params[:email].nil?
+    if @user_find.nil?
       u_apply=Apply.find_by(email: params[:email])
-      user_find=u_apply&.user
-      @user=User.new(email: user_find&.email,full_name: user_find&.full_name, cv: user_find&.cv)
+      @user_find=u_apply&.user
     end
-    if !user_find.nil? && params[:date_from].present? && params[:date_to].present?
+    if !@user_find.nil? && params[:date_from].present? && params[:date_to].present?
       applied = user_find.applies.where(created_at: params[:date_from]..params[:date_to])
-    elsif !user_find.nil? && params[:date_from].blank? && params[:date_to].blank?
-      applied = user_find.applies
-    elsif user_find.nil? && params[:date_from].present? && params[:date_to].present?
+    elsif !@user_find.nil? && params[:date_from].blank? && params[:date_to].blank?
+      applied = @user_find.applies
+    elsif @user_find.nil? && params[:date_from].present? && params[:date_to].present?
       applied = Apply.where(created_at: params[:date_from]..params[:date_to])
     else
       applied = Apply.all
@@ -61,7 +60,8 @@ class Admin::AdminsController < ApplicationController
     redirect_to "/admin/login"
   end
   def show
-    @user=User.find(params[:user_id])
+    user_click=User.find(params[:user_id])
+    @user=User.new(email: user_click.email,full_name: user_click.full_name,cv: user_click.cv)
     render '/users/index'
   end
 

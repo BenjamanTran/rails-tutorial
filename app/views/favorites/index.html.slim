@@ -8,7 +8,7 @@
           
           ul.lastest_job-list.row.justify-content-md-center.bg-content-job
             - @jobs_favorite.each do |job|
-                  li.lastest_job-item.col-sm-8
+                  li.lastest_job-item.col-sm-8 data-id="#{job.id}"
                       =f.radio_button :job_id, job.id,checked: params[:job_id] == job.id
                       .job_item-content
                         h4.job_item-title
@@ -24,7 +24,7 @@
                             i.fa-solid.fa-dollar-sign
                             span
                               =  job.salary
-                      = link_to un_favorite_favorites_path(job_id: job.id),data: {turbo_method: :delete, turbolinks: "false"},class: 'favorite un-favorite'
+                      = link_to un_favorite_favorites_path(id: job.id),method: :delete, remote: true, class: 'favorite un-favorite'
                         i.fa-solid.fa-heart-circle-minus
                         | UNFAVORITE
           .panigation

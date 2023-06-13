@@ -2,6 +2,7 @@ class FavoritesController < ApplicationController
   before_action :authenticate_user!, only: [:index, :set_favorite, :destroy]
 
   def index
+    session[:total_favorite] = Favorite.where(user_id: current_user.id).length
     @jobs_favorite = Favorite.where(user_id: current_user.id).order(created_at: :desc).map(&:job)
     @jobs_favorite = Kaminari.paginate_array(@jobs_favorite).page(params[:page]).per(20)
   end
@@ -19,7 +20,7 @@ class FavoritesController < ApplicationController
       @favorite = Favorite.new(job_id: job_id, user_id: user_id)
       respond_to do |format|
         @favorite.save
-        session[:total_favorite]+=1
+        session[:total_favorite] += 1
         format.js { render "favorites/set_favorite" }
       end
     end
@@ -27,15 +28,19 @@ class FavoritesController < ApplicationController
 
   def destroy
     if !params[:id].nil?
-      @favorite = Favorite.find(params[:id])
+      @favorite = Favorite.find_by(job_id: params[:id], user_id: current_user.id)
     else
       @favorite = Favorite.find_by(job_id: params[:job_id], user_id: current_user.id)
     end
     @job = @favorite.job
     respond_to do |format|
       @favorite.destroy
-      session[:total_favorite]-=1
-      format.js { render "favorites/set_favorite" }
+      session[:total_favorite] -= 1
+      if params[:id].present?
+        format.js { render "favorites/unfavorite" }
+      else
+        format.js { render "favorites/set_favorite" }
+      end
     end
   end
 end

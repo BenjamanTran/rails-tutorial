@@ -25,10 +25,10 @@
         = f.datetime_field :date_to,class: "form-control"
       .block-btn
         = f.submit "SEARCH", class: "apply-btn background-green"
-        -if @user.nil?
+        -if @user_find.nil?
           a.apply-btn.btn-link.none-click = 'DOWNLOAD CV'
         -else
-          = link_to "Download CV #{File&.basename(@user&.cv.url.to_s)}", @user&.cv.url, download: File&.basename(@user&.cv.url.to_s)  ,class: 'apply-btn btn-link click' 
+          = link_to "Download CV #{File&.basename(@user_find&.cv.url.to_s)}", @user_find&.cv.url, download: File&.basename(@user_find&.cv.url.to_s)  ,class: 'apply-btn btn-link click' 
 .content_lastest-job.
     h2.heading-content.title_favorited
       | RESULT    
