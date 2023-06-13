@@ -39,3 +39,4 @@ Rails.application.routes.draw do
     get "/show_infor", to: "admins#show"
   end
 end
+

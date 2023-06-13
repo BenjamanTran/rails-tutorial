@@ -83,12 +83,11 @@ gem "kaminari"
 gem "devise",'~> 4.9', '>= 4.9.2'
 gem "font-awesome-sass", "~> 6.4.0"
 gem "sunspot_with_kaminari"
-# gem 'bootstrap-kaminari-views'
+
 gem "bootstrap4-kaminari-views"
-# gem 'will_paginate', '~> 3.3'
 
 # for bootstrap
-# gem 'bootstrap-sass' chay dc
+
 gem "bootstrap", "~> 5.2", ">= 5.2.3"
 gem "jquery-rails"
 
@@ -97,12 +96,9 @@ gem "sunspot_rails"
 gem "sunspot_solr"
 gem "progress_bar"
 # connect to net ssh
-gem "whenever", :require => false
-# gem 'net-ssh'
+gem "whenever", "~> 0.9.4", :require => false
+
 gem "net-ftp"
-# gem 'bootstrap', '~> 5.3.0.alpha3'
-# gem 'jquery-rails'
-# gem 'rails_admin'
 
 group :development do
   gem "better_errors"
@@ -110,12 +106,11 @@ group :development do
 end
 
 gem "dotenv-rails", groups: [:development, :test]
-# gem "cssbundling-rails"
 
 # gem for evn
-gem "figaro"
+gem "figaro", "~> 1.1", ">= 1.1.1"
 gem "activerecord-import"
-gem "unicode_utils"
+gem "unicode_utils", "~> 1.4"
 gem "friendly_id"
 gem 'letter_opener', '~> 1.4', '>= 1.4.1'
 gem 'carrierwave'
