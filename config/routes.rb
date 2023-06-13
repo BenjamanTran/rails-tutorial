@@ -17,3 +17,4 @@ Rails.application.routes.draw do
     get "/forgot_password", to: "users/passwords#new", as: :forgot_password
   end
 end
+
