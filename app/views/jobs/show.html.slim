@@ -13,21 +13,6 @@
       h3.company
         i.fa-solid.fa-building
         = @job.company_name
-      / - if current_user.nil? && @apply.nil?
-      /   =link_to apply_job_path(job_id: @job.id),class: 'apply-job'
-      /     i.fa-solid.fa-check
-      /     | APPLY JOB
-      / - elsif !current_user.nil? && @check_applied == true
-      /   =link_to :back,class: 'warning'
-      /     i.fa-solid.fa-check
-      /     | APPLIED JOB
-      / - else
-      /   =link_to apply_job_path(job_id: @job.id),class: 'apply-job'
-      /     i.fa-solid.fa-check
-      /     | APPLY JOB
-      / =link_to apply_job_path(job_id: @job.id),class: 'apply-job'
-      /   i.fa-solid.fa-check.iwhite
-      /   | APPLY JOB
     = link_to city_show_job_path(@job.city),class: 'location' do
       i.fa-solid.fa-location-dot
       = @job.city.name
@@ -38,7 +23,6 @@
       i.fa-solid.fa-circle-info
       | DESCRIPTION
     pre.info
-      / = @job.description.html_safe
       =@job.description
   .button_apply-and-favorite
    
@@ -61,7 +45,3 @@
       = button_to create_favorite_path, method: :post, class: 'favorite'
         i.fa-solid.fa-heart-circle-plus
         | FAVORITE JOB
-    / = button_to create_favorite_path, method: :post, class: 'favorite'
-    /   i.fa-solid.fa-heart
-    /   | FAVORITE JOB
- 

@@ -31,3 +31,4 @@ Rails.application.routes.draw do
   delete "/favorites", to: "favorites#destroy", :as => :un_favorite
   get "/history", to: "histories#index"
 end
+

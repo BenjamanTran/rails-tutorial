@@ -343,7 +343,7 @@ GEM
     websocket-driver (0.7.5)
       websocket-extensions (>= 0.1.0)
     websocket-extensions (0.1.5)
-    whenever (1.0.0)
+    whenever (0.9.7)
       chronic (>= 0.6.3)
     xpath (3.2.0)
       nokogiri (~> 1.8)
@@ -368,7 +368,7 @@ DEPENDENCIES
   devise (~> 4.9, >= 4.9.2)
   dotenv-rails
   enumerize
-  figaro
+  figaro (~> 1.1, >= 1.1.1)
   font-awesome-sass (~> 6.4.0)
   formtastic (~> 4.0)
   formtastic-bootstrap
@@ -396,10 +396,10 @@ DEPENDENCIES
   sunspot_with_kaminari
   turbo-rails
   tzinfo-data
-  unicode_utils
+  unicode_utils (~> 1.4)
   web-console
   webdrivers
-  whenever
+  whenever (~> 0.9.4)
 
 RUBY VERSION
    ruby 3.1.4p223
