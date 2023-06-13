@@ -14,3 +14,4 @@ Rails.application.routes.draw do
     get '/my', to: 'users#index', as: :my_page
   end
 end
+
