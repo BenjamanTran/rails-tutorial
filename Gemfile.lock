@@ -373,7 +373,7 @@ DEPENDENCIES
   capybara
   countries
   debug
-  devise (~> 4.9, >= 4.9.2)
+  devise (~> 4.1)
   dotenv-rails
   enumerize
   figaro (~> 1.1, >= 1.1.1)
