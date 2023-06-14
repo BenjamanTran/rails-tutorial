@@ -1,8 +1,8 @@
 .content_details
   .breadcrumb
     = link_to "TOP  >", root_path , class:"top"
-    = link_to "#{@job.city.name}  >" , city_show_job_path(@job.city),class: 'city'
-    = link_to "#{@job.industry.name}  >" , industry_show_job_path(@job.industry),class: 'industry'
+    = link_to "#{@job.city.name}  >" , show_for_city_jobs_path(@job.city),class: 'city'
+    = link_to "#{@job.industry.name}  >" , show_for_industry_jobs_path(@job.industry),class: 'industry'
     a.short-title
       = @job.name
   .details
@@ -13,22 +13,7 @@
       h3.company
         i.fa-solid.fa-building
         = @job.company_name
-      / - if current_user.nil? && @apply.nil?
-      /   =link_to apply_job_path(job_id: @job.id),class: 'apply-job'
-      /     i.fa-solid.fa-check
-      /     | APPLY JOB
-      / - elsif !current_user.nil? && @check_applied == true
-      /   =link_to :back,class: 'warning'
-      /     i.fa-solid.fa-check
-      /     | APPLIED JOB
-      / - else
-      /   =link_to apply_job_path(job_id: @job.id),class: 'apply-job'
-      /     i.fa-solid.fa-check
-      /     | APPLY JOB
-      / =link_to apply_job_path(job_id: @job.id),class: 'apply-job'
-      /   i.fa-solid.fa-check.iwhite
-      /   | APPLY JOB
-    = link_to city_show_job_path(@job.city),class: 'location' do
+    = link_to show_for_city_jobs_path(@job.city),class: 'location' do
       i.fa-solid.fa-location-dot
       = @job.city.name
     h3.salary
@@ -39,18 +24,18 @@
       | DESCRIPTION
     pre.info
       / = @job.description.html_safe
-      =@job.description
+      = @job.description
   .button_apply-and-favorite
     - if current_user.nil? && @apply.nil?
-      =link_to apply_job_path(job_id: @job.id),class: 'apply'
+      = link_to apply_job_path(job_id: @job.id),class: 'apply'
         i.fa-solid.fa-check
         | APPLY JOB
     - elsif !current_user.nil? && @check_applied == true
-      =link_to :back,class: 'warning'
+      = link_to :back,class: 'warning'
         i.fa-solid.fa-check
         | APPLIED JOB
     - else
-      =link_to apply_job_path(job_id: @job.id),class: 'apply'
+      = link_to apply_job_path(job_id: @job.id),class: 'apply'
         i.fa-solid.fa-check
         | APPLY JOB
     a.favorite[href=""]
