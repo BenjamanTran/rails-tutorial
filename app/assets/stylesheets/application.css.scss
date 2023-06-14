@@ -10,11 +10,15 @@
  * files in this directory. Styles in this file should be added after the last require_* statement.
  * It is generally better to create a new file per style scope.
  */
- @import "bootstrap";
- @import "base.css";
- @import "main.css";
- @import "font-awesome";
- @import "city-list.css";
- @import "details-job.css";
- @import "login_register.css";
- @import "mail-confirm.css";
+@import "bootstrap";
+@import "base.css";
+@import "main.css";
+@import "font-awesome";
+@import "city-list.css";
+@font-face {
+    font-family: "Roboto";
+    src: url("/fonts/Roboto_Slab/RobotoSlab-VariableFont_wght.ttf") format("truetype");
+}
+@import "details-job.css";
+@import "login_register.css";
+@import "mail-confirm.css";

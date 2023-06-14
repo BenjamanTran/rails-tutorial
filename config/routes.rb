@@ -1,13 +1,16 @@
 Rails.application.routes.draw do
-  root "jobs#index"
+  root 'jobs#index'
   resources :cities, only: :index
   resources :industries, only: :index
-  get "/jobs" => "jobs#search_job", :as => :search_job
-  get "/jobs/city/:id" => "jobs#show_for_city", :as => :city_show_job
-  get "/jobs/industry/:id" => "jobs#show_for_industry", :as => :industry_show_job
-  get "/detail/:id" => "jobs#show", :as => :detail_job
+  resources :jobs do
+    collection do
+      get '/' => 'jobs#search_job', as: :search
+      get '/city/:id', to: 'jobs#show_for_city', as: :show_for_city
+      get '/industry/:id', to: 'jobs#show_for_industry', as: :show_for_industry
+    end
+  end
+  get '/detail/:id', to: 'jobs#show', as: :detail_job
   #USER
   devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations", sessions: "users/sessions" }, path: "", path_names: { sign_up: "register/1" }
   get "register/2", to: "application#finish_email", as: "register_step_two"
 end
-
