@@ -35,7 +35,7 @@ class JobsController < ApplicationController
   def show_for_industry
     industry = Industry.friendly.find(params[:id])
     @name_search = industry.name
-    @search = Job.search do
+    @search = Job.includes(:city).search do
       text = industry.name
       if text == "Khác"
         fulltext "\"#{text}\"" do
