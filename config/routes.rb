@@ -3,5 +3,10 @@ Rails.application.routes.draw do
   resources :jobs
   root 'jobs#index'
   resources :cities, only: :index
-  get '/jobs/city/:id', to: 'jobs#show_for_city', as: :city_show_job
+  resources :jobs do
+    collection do
+      get '/city/:id', to: 'jobs#show_for_city', as: :show_for_city
+    end
+  end
+  # get '/jobs/city/:id', to: 'jobs#show_for_city'
 end

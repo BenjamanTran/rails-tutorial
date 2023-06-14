@@ -12,13 +12,13 @@ class JobsController < ApplicationController
       keywords(params[:search])
       paginate page: params[:page], per_page: 20
     end
-    @name_search = params[:query]
+    @name_search = params[:search]
   end
 
   def show_for_city
     city = City.friendly.find(params[:id])
     @name_search = city.name
-    @search = Job.search do
+    @search = Job.includes(:city).search do
       text = city.name.to_s
       if text == "Khác"
         fulltext "\"#{text}\"" do
