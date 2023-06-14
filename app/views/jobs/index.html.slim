@@ -1,13 +1,13 @@
-=render partial: 'carousel'
+= render partial: 'carousel'
 
 h2.total_job
     | TOTAL JOBS :   
     = @total_job
 / .header_search
-= form_with url: "/jobs/search", class: 'header_search', method: :get do |f|
+= form_with url: jobs_search_path, method: :get ,class: 'header_search' do |f|
         i.fa-solid.fa-magnifying-glass.search-icon
-        = text_field_tag :query , params[:query], class: 'search-input', :placeholder =>"Tìm kiếm theo kỹ năng, chức vụ, công ty..."
-        = submit_tag "SEARCH", name: nil, class: 'search-button'
+        = text_field_tag :search , params[:search], class: 'search-input', placeholder: "Tìm kiếm theo kỹ năng, chức vụ, công ty..."
+        = submit_tag "SEARCH", class: 'search-button'
 .content
   .content_lastest-job
     h1.heading-content
@@ -35,9 +35,9 @@ h2.total_job
       | TOP CITIES
     hr
     .content_city-list
-      -@top_cities.each_slice(3) do |list|
+      - @top_cities.each_slice(3) do |list|
         .content_city-row.row.justify-content-md-center
-            -list.each do |city|
+            - list.each do |city|
               .col-sm.content_city-item
                 .city_item-info
                   h3.city_item-name
@@ -55,11 +55,10 @@ h2.total_job
       | TOP INDUSTRY
     hr
     .content_industry-list
-        -@top_industry.each_slice(3) do |list|
+        - @top_industry.each_slice(3) do |list|
           .content_industry-row.row.justify-content-md-center
-             -list.each do |industry|
+             - list.each do |industry|
               .col-sm.content_industry-item
-          
                 .industry_item-info
                   h3.industry_item-name
                     = industry.name

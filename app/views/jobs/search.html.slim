@@ -1,6 +1,6 @@
-= form_with url: "/jobs/search", class: 'header_search mt-78' do |form|
+= form_with url: jobs_search_path,method: :get ,class: 'header_search mt-78' do |form|
         i.fa-solid.fa-magnifying-glass.search-icon
-        = text_field_tag :query , params[:query], class: 'search-input', :placeholder =>"Tìm kiếm theo kỹ năng, chức vụ, công ty..."
+        = text_field_tag :search , params[:search], class: 'search-input', placeholder: "Tìm kiếm theo kỹ năng, chức vụ, công ty..."
         = submit_tag "SEARCH", name: nil, class: 'search-button'
 .content_lastest-job
   h1.heading-content
