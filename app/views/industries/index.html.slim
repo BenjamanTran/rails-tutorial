@@ -4,9 +4,9 @@
     | INDUSTRIES
   hr
   .list
-    -@industries.each_slice(4) do |list|
+    - @industries.each_slice(4) do |list|
             .row.city-row
-             -list.each do |industry|
+             - list.each do |industry|
               .col-sm.item
                 / img.item-img[src="./assets/img/hcm.jpeg" alt=""]
                 .item-info
@@ -16,7 +16,7 @@
                   p.item-total-jobs
                     | Total:   
                     = industry.count_job
-                  = link_to 'VIEW MORES' , industry_show_job_path(industry),class: 'item-btn'
+                  = link_to 'VIEW MORES' , show_for_industry_jobs_path(industry),class: 'item-btn'
 
                     
 .panigation
