@@ -8,10 +8,9 @@ class JobsController < ApplicationController
   end
 
   def search
-    @search = Job.search do
+    @search = Job.includes(:city).search do
       keywords(params[:search])
       paginate page: params[:page], per_page: 20
-      with(:work_name)
     end
   end
 end
