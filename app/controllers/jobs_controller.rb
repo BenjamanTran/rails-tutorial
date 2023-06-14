@@ -1,23 +1,24 @@
+# For top page
 class JobsController < ApplicationController
   def index
-    @lastest_jobs = Job.order(id: :DESC).limit(5)
-    @top_cities = City.order(count_job: :DESC).limit(9)
-    @top_industry = Industry.order(count_job: :DESC).limit(9)
+    @lastest_jobs = Job.includes(:city).order(id: :desc).limit(5)
+    @top_cities = City.order(count_job: :desc).limit(9)
+    @top_industry = Industry.order(count_job: :desc).limit(9)
     @total_job = Job.count
   end
 
   def search
-    @search = Job.search do
-      keywords(params[:query])
-      paginate :page => params[:page], :per_page => 20
+    @search = Job.includes(:city).search do
+      keywords(params[:search])
+      paginate page: params[:page], per_page: 20
     end
-    @name_search = params[:query]
+    @name_search = params[:search]
   end
 
   def show_for_city
     city = City.friendly.find(params[:id])
     @name_search = city.name
-    @search = Job.search do
+    @search = Job.includes(:city).search do
       text = city.name.to_s
       if text == "Khác"
         fulltext "\"#{text}\"" do
