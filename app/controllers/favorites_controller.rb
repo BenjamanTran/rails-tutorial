@@ -2,8 +2,8 @@ class FavoritesController < ApplicationController
   before_action :authenticate_user!
 
   def index
-    @jobs_favorite = Favorite.where(user_id: current_user.id).order(created_at: :desc).map(&:job)
-    @jobs_favorite = Kaminari.paginate_array(@jobs_favorite).page(params[:page]).per(20)
+    @jobs_favorite = Favorite.includes(job: :city).where(user_id: current_user.id).order(created_at: :desc).page(params[:page]).per(20)
+    # @jobs_favorite = Kaminari.paginate_array(@jobs_favorite).page(params[:page]).per(20)
   end
 
   def create
