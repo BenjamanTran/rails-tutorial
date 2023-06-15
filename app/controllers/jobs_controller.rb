@@ -8,17 +8,19 @@ class JobsController < ApplicationController
   end
 
   def search
-    @search = Job.includes(:city).search do
+    @job_list = Job.search do
       keywords(params[:search])
       paginate page: params[:page], per_page: 20
     end
+    @search = @job_list.results
+    @search = Job.includes(:city).where(id: @search.map(&:id))
     @name_search = params[:search]
   end
 
   def show_for_city
     city = City.friendly.find(params[:id])
     @name_search = city.name
-    @search = Job.includes(:city).search do
+    @job_list = Job.search do
       text = city.name.to_s
       if text == "Khác"
         fulltext "\"#{text}\"" do
@@ -29,6 +31,8 @@ class JobsController < ApplicationController
       end
       paginate :page => params[:page], :per_page => 20
     end
+    @search = @job_list.results
+    @search = Job.includes(:city).where(id: @search.map(&:id))
     render "search"
   end
 
