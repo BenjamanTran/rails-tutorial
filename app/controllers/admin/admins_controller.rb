@@ -1,16 +1,24 @@
 class Admin::AdminsController < ApplicationController
   before_action :authenticate_admin, only: [:index]
+  # around_action :skip_bullet
+
+  # def skip_bullet
+  #   Bullet.enable = false
+  #   yield
+  # ensure
+  #   Bullet.enable = true
+  # end
 
   def index
     @cities = City.all
     @industries = Industry.all
     @user_find = User.find_by(email: params[:email]) if !params[:email].nil?
     if @user_find.nil?
-      u_apply=Apply.find_by(email: params[:email])
-      @user_find=u_apply&.user
+      u_apply = Apply.find_by(email: params[:email])
+      @user_find = u_apply&.user
     end
     if !@user_find.nil? && params[:date_from].present? && params[:date_to].present?
-      applied = user_find.applies.where(created_at: params[:date_from]..params[:date_to])
+      applied = @user_find.applies.where(created_at: params[:date_from]..params[:date_to])
     elsif !@user_find.nil? && params[:date_from].blank? && params[:date_to].blank?
       applied = @user_find.applies
     elsif @user_find.nil? && params[:date_from].present? && params[:date_to].present?
@@ -31,12 +39,14 @@ class Admin::AdminsController < ApplicationController
     else
       @matched_applied = applied
     end
-    @matched_applied.each do |apply|
+    ids_apply=@matched_applied.map(&:id)
+    @results=Apply.includes(:job).where(id: ids_apply)
+    @results.each do |apply|
       utc_time = Time.strptime(apply.created_at.to_s, "%Y-%m-%d %H:%M:%S")
-      local_time = utc_time.in_time_zone("Asia/Ho_Chi_Minh")
-      apply.created_at = local_time
+      apply.created_at = utc_time
     end
-    @matched_applied = Kaminari.paginate_array(@matched_applied).page(params[:page]).per(10)
+
+    @results = Kaminari.paginate_array(@results).page(params[:page]).per(10)
   end
 
   def new
@@ -59,10 +69,11 @@ class Admin::AdminsController < ApplicationController
     session.delete(:admin_id)
     redirect_to "/admin/login"
   end
+
   def show
-    user_click=User.find(params[:user_id])
-    @user=User.new(email: user_click.email,full_name: user_click.full_name,cv: user_click.cv)
-    render '/users/index'
+    user_click = User.find(params[:user_id])
+    @user = User.new(email: user_click.email, full_name: user_click.full_name, cv: user_click.cv)
+    render "/users/index"
   end
 
   private
