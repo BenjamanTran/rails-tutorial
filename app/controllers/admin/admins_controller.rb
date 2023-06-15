@@ -18,13 +18,13 @@ class Admin::AdminsController < ApplicationController
     else
       applied = Apply.all
     end
-   
-    list_id_apply=applied.pluck(:job_id).uniq
-    list_job_apply= Job.where('id in (?)',list_id_apply)
+    # sunspot solr cannot search in list of jobs
+    # list_id_apply=applied.pluck(:job_id).uniq
+    # list_job_apply= Job.where('id in (?)',list_id_apply)
     if params[:industry_name].present? || params[:city_name].present?
-      search = list_job_apply.search do
+      search = Job.search do
         fulltext "\"#{params[:city_name]}\"" "\"#{params[:industry_name]}\""
-        paginate(page: 1, per_page: list_job_apply.size)
+        paginate(page: 1, per_page: Job.count)
       end
       id_job_search = search.results.map(&:id)
       @matched_applied = applied.select { |apply| id_job_search.include?(apply.job_id) }
@@ -48,7 +48,7 @@ class Admin::AdminsController < ApplicationController
 
     if admin && admin.authenticate(params[:admin][:password])
       session[:admin_id] = admin.id
-      redirect_to "/admin/applies"
+      redirect_to admin_applies_path
     else
       flash.now[:notice] = "Email hoặc mật khẩu không đúng."
       render :new
@@ -57,12 +57,12 @@ class Admin::AdminsController < ApplicationController
 
   def destroy
     session.delete(:admin_id)
-    redirect_to "/admin/login"
+    redirect_to admin_login_path
   end
   def show
     user_click=User.find(params[:user_id])
     @user=User.new(email: user_click.email,full_name: user_click.full_name,cv: user_click.cv)
-    render '/users/index'
+    render admin_applies_path
   end
 
   private
