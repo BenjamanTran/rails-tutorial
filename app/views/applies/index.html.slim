@@ -5,27 +5,27 @@
     hr
     -if  @applied_job.size > 0 
        ul.lastest_job-list.row.justify-content-md-center.bg-content-job
-        -@applied_job.each do |job|
+        -@applied_job.each do |apply|
             li.lastest_job-item.col-sm-8
                 .job_item-content
                   h4.job_item-title
-                    = link_to "#{job.name}" , detail_job_path(job.id), class: "none-underline"  
+                    = link_to "#{apply.job.name}" , detail_job_path(apply.job_id), class: "none-underline"  
                   p.job_item-company-name
-                    =  job.description&.first(250)  
+                    =  apply.job.description&.first(250)  
                   .locate-salary
                     p.job_item-place
                       i.fa-solid.fa-location-dot
                       span
-                         =  job.city.name
+                         =  apply.job.city.name
                     p.job_item-salary
                       i.fa-solid.fa-dollar-sign
                       span
-                        =  job.salary
+                        =  apply.job.salary
                 .job_item-block-date-favorite
                   p.item_block-favorite
                     i.fa-solid.fa-calendar-days
                     |APPLIED AT:  
-                    = job.created_at
+                    = apply.created_at
         .panigation
             = paginate @applied_job
     -else
