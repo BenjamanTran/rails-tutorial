@@ -45,3 +45,8 @@
       = button_to create_favorite_path, method: :post, class: 'favorite'
         i.fa-solid.fa-heart-circle-plus
         | FAVORITE JOB
+- if @apply_last.nil?
+  = link_to apply_job_path(job_id: @job.id),class: 'apply in-top'
+    i.fa-solid.fa-check
+    | APPLY JOB
+ 
