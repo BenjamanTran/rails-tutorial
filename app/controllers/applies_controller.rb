@@ -1,16 +1,15 @@
 class AppliesController < ApplicationController
   before_action :authenticate_user!
-  def index
-    @applied_job=Apply.where(user_id: current_user.id).order(created_at: :desc).map(&:job)
-    time_applied=Apply.where(user_id: current_user.id).order(created_at: :desc).pluck(:created_at)
-    @applied_job.each_with_index do |job, index|
-      utc_time = Time.strptime(time_applied[index].to_s, "%Y-%m-%d %H:%M:%S")
-      local_time = utc_time.in_time_zone("Asia/Ho_Chi_Minh")
-      job.created_at = local_time
-    end
-    @applied_job = Kaminari.paginate_array(@applied_job).page(params[:page]).per(20)
 
+  def index
+    @applied_job = Apply.includes(job: :city).where(user_id: current_user.id).order(created_at: :desc).page(params[:page]).per(20)
+    @applied_job.each_with_index do |apply, index|
+      utc_time = Time.strptime(apply.created_at.to_s, "%Y-%m-%d %H:%M:%S")
+      apply.created_at = utc_time
+    end
+    # @applied_job = Kaminari.paginate_array(@applied_job).page(params[:page]).per(20)
   end
+
   def new_apply
     @apply = Apply.new
     if !params[:job_id].nil?
@@ -38,7 +37,7 @@ class AppliesController < ApplicationController
     apply_info["title"] = apply.job.name
     apply_info["location"] = apply.job.city.name
     apply_info["company"] = apply.job.company_name
-    apply_info["cv"] = 'http://127.0.0.1:3000'+apply.user.cv.url.to_s
+    apply_info["cv"] = "http://127.0.0.1:3000" + apply.user.cv.url.to_s
 
     ApplyMailer.job_application_success(apply_info).deliver_now
     apply.save!
@@ -62,7 +61,7 @@ class AppliesController < ApplicationController
   private
 
   def apply_params
-    params.require(:apply).permit(:email, :full_name, :cv,:job_id)
+    params.require(:apply).permit(:email, :full_name, :cv, :job_id)
   end
 
   def submit_params

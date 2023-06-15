@@ -23,17 +23,17 @@
       i.fa-solid.fa-circle-info
       | DESCRIPTION
     pre.info
-      =strip_tags(@job.description)
+      = strip_tags(@job.description)
     span.description.requirement-title
       i.fa-solid.fa-circle-info
       | REQUIREMENT 
     pre.info.requirement-text
-      =strip_tags(@job.requirement)
+      = strip_tags(@job.requirement)
     span.description.benefit-title
       i.fa-solid.fa-circle-info
       | BENEFIT
     pre.info.benefit-text
-      =sanitize(@job.benefit)
+      = sanitize(@job.benefit)
   .button_apply-and-favorite
     - if !current_user.nil? && @check_applied == true
       =link_to :back,class: 'warning'
@@ -50,38 +50,14 @@
       = link_to new_user_session_path,class: 'favorite click-favorite'
         i.fa-solid.fa-heart-circle-plus
         | FAVORITE JOB
-    -else
+    - else
       div id="favorites_grid_#{@job.id}"
        = render partial: 'favorites/favorite_button', locals: {job: @job}
     / = button_to create_favorite_path, method: :post, class: 'favorite'
     /   i.fa-solid.fa-heart
     /   | FAVORITE JOB
+- if @apply_last.nil?
+  = link_to apply_job_path(job_id: @job.id),class: 'apply in-top'
+    i.fa-solid.fa-check
+    | APPLY JOB
 = javascript_include_tag 'detail_job'
-/ = javascript_include_tag 'favorite'
-/ javascript:
- 
-/     var benefit_title = document.querySelector(".description.benefit-title");
-/     var requirement_title = document.querySelector(".requirement-title");
-/     var benefit_text = document.querySelector(".benefit-text");
-/     var requirement_text = document.querySelector(".requirement-text");
-/     benefit_title.addEventListener("click", () => {
-
-/         if (benefit_text.classList.contains('show')) {
-/             benefit_text.classList.remove('show');
-/         }
-/         else {
-/             benefit_text.classList.toggle("show");
-/         }
-
-/     });
-/     requirement_title.addEventListener("click", () => {
-
-/         if (requirement_text.classList.contains('show')) {
-/             requirement_text.classList.remove('show');
-/         }
-/         else {
-/             requirement_text.classList.toggle("show");
-/         }
-
-/     });
-  

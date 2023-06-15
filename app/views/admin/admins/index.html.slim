@@ -34,10 +34,10 @@
       | RESULT    
       = "#{params[:email]} #{params[:city_name]} #{params[:industry_name]}" 
     hr
-      -if !@matched_applied.nil?
-        -if  @matched_applied.size > 0 
+      - if !@results.nil?
+        - if  @results.size > 0 
            ul.lastest_job-list.row.justify-content-md-center.bg-content-job
-            -@matched_applied.each do |apply|
+            - @results.each do |apply|
                 li.lastest_job-item.col-sm-8
                     .job_item-content
                       h4.job_item-title
@@ -57,7 +57,7 @@
                         |APPLIED AT:  
                         = apply.created_at
            .panigation.for-admin
-             = paginate @matched_applied 
+             = paginate @results 
                
         -else
           h3.title_favorited

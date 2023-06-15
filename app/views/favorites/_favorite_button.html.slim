@@ -1,5 +1,5 @@
 - if current_user.favorites.pluck(:job_id).include?(job.id)
-    = link_to un_favorite_favorites_path(job_id: job.id),method: :delete, :remote => true,class: 'favorite un-favorite'
+    = link_to un_favorite_favorites_path(job_id: job.id),method: :delete, remote: true,class: 'favorite un-favorite'
         i.fa-solid.fa-heart-circle-minus
         | UNFAVORITE
 - else
