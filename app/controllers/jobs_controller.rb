@@ -29,7 +29,7 @@ class JobsController < ApplicationController
       else
         fulltext "\"#{text}\""
       end
-      paginate :page => params[:page], :per_page => 20
+      paginate page: params[:page], per_page: 20
     end
     @search = @job_list.results
     @search = Job.includes(:city).where(id: @search.map(&:id))
