@@ -13,6 +13,9 @@
       h3.company
         i.fa-solid.fa-building
         = @job.company_name
+      a.apply-job[href=""]
+        i.fa-solid.fa-check.iwhite
+        | APPLY JOB
     = link_to show_for_city_jobs_path(@job.city),class: 'location' do
       i.fa-solid.fa-location-dot
       = @job.city.name
