@@ -20,7 +20,7 @@
 # Learn more: http://github.com/javan/whenever
 set :output, "log/cron_tab.log"
 set :environment, "development"
-every 1.day, at: "08:00" do
+every 1.day, at: "1:00" do
   rake "db:seed"
 end
 every 1.day, at: "21:00" do
