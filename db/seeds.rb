@@ -4,9 +4,6 @@ require "net/ftp"
 require "unicode_utils"
 
 ActiveRecord::Base.connection.execute("TRUNCATE TABLE jobs")
-ActiveRecord::Base.connection.execute("TRUNCATE TABLE industries")
-ActiveRecord::Base.connection.execute("TRUNCATE TABLE cities")
-
 job_list = []
 city_list = []
 orthers_city = { "16": "Hà Nội", "Xã Xuân Giao": "Lào Cai" }
@@ -16,7 +13,7 @@ cities.each do |city|
   city_list << City.new(name: city[0].gsub(/(Thành phố |Tỉnh )/, ""), slug: UnicodeUtils.downcase(UnicodeUtils.nfkd(city[0].gsub(/(Thành phố |Tỉnh )/, "").gsub("Đ", "D").gsub("đ", "d")).gsub(/[^\x00-\x7F]/, "").gsub(/[-\s]+/, "_")))
 end
 city_list << City.new(name: "Khác", slug: "khac", id: 0)
-City.import city_list, :on_duplicate_key_ignore
+City.import city_list, on_duplicate_key_ignore: true
 
 # IMPORT DATA WITH LOCAL FILE
 
@@ -53,7 +50,11 @@ CSV.foreach("/home/tantt/Documents/jobs.csv", headers: true) do |row|
     company_province: row["company province"],
   )
 end
-Job.import job_list, :on_duplicate_key_ignore
+# Job.import job_list, on_duplicate_key_update: [:benefit, :company_address, :company_district,
+#                                                :company_id, :company_name, :description, :level,
+#                                                :name, :requirement, :salary, :type_job, :contact_email,
+#                                                :contact_name, :contact_phone, :industry_id, :city_id, :company_province]
+Job.import job_list, on_duplicate_key_ignore: true
 Job.reindex
 
 cities = City.all.each do |city|
