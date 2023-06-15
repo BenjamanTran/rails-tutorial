@@ -44,6 +44,7 @@ class AppliesController < ApplicationController
     apply.save!
     favorited =Favorite.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
     if !favorited.nil?
+      session[:total_favorite] -= 1
       favorited.destroy
     end
     session.delete(:apply)
