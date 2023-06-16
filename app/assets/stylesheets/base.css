@@ -106,3 +106,6 @@ i {
     font-size:1.4rem;
     color:var(--primary-color)
 }
+.can-hover:hover{
+    opacity: 0.6;
+}

@@ -6,8 +6,8 @@ h2.total_job
 / .header_search
 = form_with url: search_jobs_path, class: 'header_search', method: :get do |f|
         i.fa-solid.fa-magnifying-glass.search-icon
-        = text_field_tag :search , params[:search], class: 'search-input', :placeholder =>"Tìm kiếm theo kỹ năng, chức vụ, công ty..."
-        = submit_tag "SEARCH", class: 'search-button'
+        = text_field_tag :search , params[:search], class: 'search-input', :placeholder =>"Tìm kiếm theo kỹ năng, chức vụ, công ty...", id: 'user-input'
+        = submit_tag "SEARCH", class: 'search-button can-hover'
 .content
   .content_lastest-job
     h1.heading-content
@@ -45,10 +45,10 @@ h2.total_job
                   p.city_item-total-jobs
                     | TOTAL JOBS :
                     = city.count_job
-                  = link_to 'VIEW MORES' , show_for_city_jobs_path(city),class: 'city_item-btn item-btn'
+                  = link_to 'VIEW MORES' , show_for_city_jobs_path(city),class: 'city_item-btn item-btn can-hover'
                   / button.city_item-btn
                   /   | VIEW MORES
-    = link_to 'ALL CITIES' , cities_path ,class: 'view-all item-btn'    
+    = link_to 'ALL CITIES' , cities_path ,class: 'view-all item-btn can-hover'    
     / button.view-all
     /   | ALL CITIES
   .content_industry
@@ -66,6 +66,7 @@ h2.total_job
                   p.industry_item-total-jobs
                     | TOTAL JOBS :
                     = industry.count_job
-                  = link_to 'VIEW MORES' , show_for_industry_jobs_path(industry),class: 'city_item-btn item-btn'
+                  = link_to 'VIEW MORES' , show_for_industry_jobs_path(industry),class: 'city_item-btn item-btn can-hover'
 
-    =link_to 'ALL INDUSTRIES' , industries_path ,class: 'view-all item-btn'  
+    =link_to 'ALL INDUSTRIES' , industries_path ,class: 'view-all item-btn can-hover'  
+= javascript_include_tag 'detail_job'

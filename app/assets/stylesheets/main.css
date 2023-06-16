@@ -200,6 +200,14 @@ span.header_total_favorite {
     border-radius: 4px;
     position: relative;
     color: #666;
+    position: relative;
+    transition: transform ease-in 0.1s;
+    will-change: transform;
+}
+
+.lastest_job-item:hover {
+    box-shadow: 0 1px 20px 0 rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
 
 }
 
@@ -369,6 +377,10 @@ span.header_total_favorite {
     display: flex;
     align-items: center;
     padding: 0 8px;
+}
+
+.city_item-btn:hover {
+    color: white;
 }
 
 .view-all {
