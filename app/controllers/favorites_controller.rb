@@ -21,6 +21,7 @@ class FavoritesController < ApplicationController
       respond_to do |format|
         @favorite.save
         session[:total_favorite] += 1
+        session[:favorite_list] = session[:favorite_list].push(job_id.to_i)
         format.js { render "favorites/set_favorite" }
       end
     end
@@ -35,6 +36,7 @@ class FavoritesController < ApplicationController
     @job = @favorite.job
     respond_to do |format|
       @favorite.destroy
+      session[:favorite_list].delete(@favorite.job_id)
       session[:total_favorite] -= 1
       if params[:id].present?
         format.js { render "favorites/unfavorite" }

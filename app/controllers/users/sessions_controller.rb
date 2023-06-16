@@ -12,7 +12,8 @@ class Users::SessionsController < Devise::SessionsController
   # POST /resource/sign_in
   def create
     super
-    session[:total_favorite] = Favorite.where(user_id: current_user.id).length
+    session[:total_favorite] = Favorite.where(user_id: current_user.id).length 
+    session[:favorite_list] = Favorite.where(user_id: current_user.id).pluck(:job_id)
     viewed_jobs=History.where(user_id: current_user.id).order(created_at: :desc)
     if viewed_jobs.count > 20
       oldest_viewed_jobs = viewed_jobs.offset(20)
@@ -27,6 +28,7 @@ class Users::SessionsController < Devise::SessionsController
   def destroy
     super
     session.delete(:total_favorite)
+    session.delete(:favorite_list)
   end
 
   # protected

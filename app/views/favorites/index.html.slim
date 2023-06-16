@@ -24,11 +24,12 @@
                             i.fa-solid.fa-dollar-sign
                             span
                               = favorite.job.salary
-                      = link_to un_favorite_favorites_path(id: favorite.job_id),method: :delete, remote: true, class: 'favorite un-favorite'
+                      
+                      = link_to un_favorite_favorites_path(id: favorite.job_id), method: :delete, remote: true, class: 'favorite un-favorite'
                         i.fa-solid.fa-heart-circle-minus
                         | UNFAVORITE
           .panigation
-            = paginate @jobs_favorite
+            / = paginate @jobs_favorite
           .item-center
             = f.submit 'APPLY', class: 'btn btn-danger my-4 apply'  
     -else
