@@ -21,12 +21,5 @@ stopwordb
 # Standard english stop words taken from Lucene's StopAnalyzer
 
 thi 
-la 
-o
-tien
-luong
-muc
+
 hoac
-va
-co
-song
