@@ -1,4 +1,4 @@
-- if Favorite.find_by(user_id: current_user.id,job_id: job.id)
+- if session[:favorite_list].include?(job.id)
     = link_to un_favorite_favorites_path(job_id: job.id),method: :delete, remote: true,class: 'favorite un-favorite'
         i.fa-solid.fa-heart-circle-minus
         | UNFAVORITE

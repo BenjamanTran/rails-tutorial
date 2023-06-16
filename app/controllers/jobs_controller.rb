@@ -79,6 +79,7 @@ class JobsController < ApplicationController
     if current_user.present?
       @jobs_id_favorite = Favorite.where(user_id: current_user.id).pluck(:job_id)
       @jobs_id_apply = Apply.where(user_id: current_user.id).pluck(:job_id)
+      session[:favorite_list] = Favorite.where(user_id: current_user.id).pluck(:job_id)
     end
   end
 end

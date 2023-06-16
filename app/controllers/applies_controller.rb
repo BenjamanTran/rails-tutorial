@@ -45,6 +45,7 @@ class AppliesController < ApplicationController
     historied =History.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
     if !favorited.nil?
       favorited.destroy
+      session[:favorite_list].delete(favorite.job_id)
       session[:total_favorite] -= 1
     end
     if !historied.nil?
