@@ -70,7 +70,6 @@ class Admin::AdminsController < ApplicationController
 
   def destroy
     session.delete(:admin_id)
-    session.delete(:data)
     redirect_to admin_login_path
   end
 
