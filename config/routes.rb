@@ -41,6 +41,7 @@ Rails.application.routes.draw do
     get '/applies', to: 'admins#index'
     delete '/logout', to: 'admins#destroy'
     get "/show_infor", to: "admins#show"
+    get '/download_csv', to: 'admins#download'
   end
 end
 

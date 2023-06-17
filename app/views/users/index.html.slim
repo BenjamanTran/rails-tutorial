@@ -20,8 +20,7 @@
                 input#exampleInputEmail1.form-control.none-underline[type="email" aria-describedby="emailHelp" value="Chưa có CV" readonly=true]   
         .block-btn  
             / = link_to edit_user_registration_path(code: @user.confirmation_token) ,class:"apply-btn background-green"
-            -if session[:admin_id].nil?
-              = link_to edit_current_user_path ,class:"apply-btn background-green"
-                | Update
-              = link_to my_jobs_path ,class:"apply-btn"
-                | My jobs
+            = link_to edit_current_user_path ,class:"apply-btn background-green"
+              | Update
+            = link_to my_jobs_path ,class:"apply-btn"
+              | My jobs

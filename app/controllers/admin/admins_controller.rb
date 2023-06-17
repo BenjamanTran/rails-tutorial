@@ -1,5 +1,7 @@
+require "csv"
+
 class Admin::AdminsController < ApplicationController
-  before_action :authenticate_admin, only: [:index]
+  before_action :authenticate_admin, only: [:index, :show]
   # around_action :skip_bullet
 
   # def skip_bullet
@@ -8,7 +10,6 @@ class Admin::AdminsController < ApplicationController
   # ensure
   #   Bullet.enable = true
   # end
-
   def index
     @cities = City.all
     @industries = Industry.all
@@ -39,13 +40,13 @@ class Admin::AdminsController < ApplicationController
     else
       @matched_applied = applied
     end
-    ids_apply=@matched_applied.map(&:id)
-    @results=Apply.includes(:job).where(id: ids_apply)
+    ids_apply = @matched_applied.map(&:id)
+    @results = Apply.includes(:job).where(id: ids_apply)
     @results.each do |apply|
       utc_time = Time.strptime(apply.created_at.to_s, "%Y-%m-%d %H:%M:%S")
       apply.created_at = utc_time
     end
-
+    session[:data] = @results.map(&:id)
     @results = Kaminari.paginate_array(@results).page(params[:page]).per(10)
   end
 
@@ -55,10 +56,9 @@ class Admin::AdminsController < ApplicationController
 
   def create
     admin = Admin.find_by(username: params[:admin][:username])
-
     if admin && admin.authenticate(params[:admin][:password])
       session[:admin_id] = admin.id
-      redirect_to "/admin/applies"
+      redirect_to admin_applies_path
     else
       flash.now[:notice] = "Email hoặc mật khẩu không đúng."
       render :new
@@ -67,13 +67,24 @@ class Admin::AdminsController < ApplicationController
 
   def destroy
     session.delete(:admin_id)
-    redirect_to "/admin/login"
+    session.delete(:data)
+    redirect_to admin_login_path
   end
 
   def show
     user_click = User.find(params[:user_id])
     @user = User.new(email: user_click.email, full_name: user_click.full_name, cv: user_click.cv)
-    render "/users/index"
+  end
+
+  def download
+    ids_applied = session[:data]
+    results = Apply.includes(:job).where(id: ids_applied)
+    respond_to do |format|
+      format.csv do
+        csv_data = generate_csv_data(results)
+        send_data csv_data, filename: "results.csv"
+      end
+    end
   end
 
   private
@@ -87,5 +98,14 @@ class Admin::AdminsController < ApplicationController
 
   def current_admin
     @current_admin = Admin.find(session[:admin_id]) if session[:admin_id]
+  end
+
+  def generate_csv_data(results)
+    CSV.generate do |csv|
+      csv << ["Apply ID", "Job Title", "Created At"]
+      results.each do |apply|
+        csv << [apply.id, apply.job.name, apply.created_at]
+      end
+    end
   end
 end
