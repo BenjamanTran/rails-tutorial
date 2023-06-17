@@ -2,6 +2,7 @@ require "csv"
 
 class Admin::AdminsController < ApplicationController
   before_action :authenticate_admin, only: [:index, :show]
+  $ids_applied
   # around_action :skip_bullet
 
   # def skip_bullet
@@ -31,8 +32,10 @@ class Admin::AdminsController < ApplicationController
     # list_id_apply=applied.pluck(:job_id).uniq
     # list_job_apply= Job.where('id in (?)',list_id_apply)
     if params[:industry_name].present? || params[:city_name].present?
+      ids_job = applied.pluck(:job_id)
       search = Job.search do
         fulltext "\"#{params[:city_name]}\"" "\"#{params[:industry_name]}\""
+        with(:id, ids_job)
         paginate(page: 1, per_page: Job.count)
       end
       id_job_search = search.results.map(&:id)
@@ -46,7 +49,7 @@ class Admin::AdminsController < ApplicationController
       utc_time = Time.strptime(apply.created_at.to_s, "%Y-%m-%d %H:%M:%S")
       apply.created_at = utc_time
     end
-    session[:data] = @results.map(&:id)
+    $ids_applied = @results.map(&:id)
     @results = Kaminari.paginate_array(@results).page(params[:page]).per(10)
   end
 
@@ -77,12 +80,11 @@ class Admin::AdminsController < ApplicationController
   end
 
   def download
-    ids_applied = session[:data]
-    results = Apply.includes(:job).where(id: ids_applied)
+    results = Apply.includes(:job).where(id: $ids_applied)
     respond_to do |format|
       format.csv do
         csv_data = generate_csv_data(results)
-        send_data csv_data, filename: "results.csv"
+        send_data csv_data, filename: "#{Time.now}.csv"
       end
     end
   end
