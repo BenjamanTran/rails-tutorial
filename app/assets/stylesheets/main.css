@@ -27,6 +27,9 @@
 .block_account>a:hover {
     color: var(--primary-color)
 }
+.block_account>a:hover >i{
+    color: var(--primary-color)
+}
 
 .block_notify>a:hover {
     color: var(--primary-color)

@@ -89,7 +89,7 @@ i {
 
 
 .modal__body {
-    width:400px;
+    width: 400px;
     box-shadow: 1px 1px #ccc;
     margin: auto;
     background-color: white;
@@ -97,15 +97,19 @@ i {
     border-radius: 5px;
     animation: growth linear 0.2s;
 }
-.background-account{
+
+.background-account {
     padding: 102px 0 12px 0;
-    background-color: #464444 ;
-    
+    background-color: #464444;
+
 }
-.error1{
-    font-size:1.4rem;
-    color:var(--primary-color)
+
+.error1 {
+    font-size: 1.4rem;
+    color: var(--primary-color)
 }
-.can-hover:hover{
+
+.can-hover:hover {
     opacity: 0.6;
+    color: white;
 }

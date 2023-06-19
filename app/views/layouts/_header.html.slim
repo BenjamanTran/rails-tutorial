@@ -7,17 +7,17 @@ header
       -if @current_admin.nil?
           .block_account
             - if user_signed_in? 
-                = link_to my_page_path , class: 'account_login' 
+                = link_to my_page_path , class: 'account_login change-button' 
                   i.fa-solid.fa-user
                   | My page 
                 = button_to destroy_user_session_path, method: :delete, class: 'account_register change-button'
                   i.fa-solid.fa-right-to-bracket
                   | Sign out 
             - else 
-                = link_to  new_user_session_path , class: 'account_login' 
+                = link_to  new_user_session_path , class: 'account_login change-button' 
                   i.fa-solid.fa-user
                   | Login  
-                = link_to  new_user_registration_path , class: 'account_register' 
+                = link_to  new_user_registration_path , class: 'account_register change-button' 
                   i.fa-solid.fa-registered
                   | Register 
           .block_notify
