@@ -26,7 +26,7 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    if params[:password].blank?
+    if params[:user][:password].blank?
       params[:user][:password] = params[:user][:current_password]
     end
     params.require(:user).permit(:full_name, :cv, :password)
