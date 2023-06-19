@@ -1,4 +1,5 @@
-=render partial: 'jobs/carousel'
+- content_for :title, "MY FAVORITE"
+= render partial: 'jobs/carousel'
 .content_lastest-job
     h2.heading-content.title_favorited
       | MY FAVORITED JOBS    
@@ -29,7 +30,7 @@
                         i.fa-solid.fa-heart-circle-minus
                         | UNFAVORITE
           .panigation
-            / = paginate @jobs_favorite
+             = paginate @jobs_favorite
           .item-center
             = f.submit 'APPLY', class: 'btn btn-danger my-4 apply'  
     -else

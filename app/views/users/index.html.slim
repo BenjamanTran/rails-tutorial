@@ -1,3 +1,4 @@
+- content_for :title, "MY ACCOUNT"
 .user-info
     .apply-form
       h2.apply-title
@@ -20,7 +21,7 @@
                 input#exampleInputEmail1.form-control.none-underline[type="email" aria-describedby="emailHelp" value="Chưa có CV" readonly=true]   
         .block-btn  
             / = link_to edit_user_registration_path(code: @user.confirmation_token) ,class:"apply-btn background-green"
-            = link_to edit_current_user_path ,class:"apply-btn background-green"
+            = link_to edit_current_user_path ,class:"apply-btn background-green can-hover"
               | Update
-            = link_to my_jobs_path ,class:"apply-btn"
+            = link_to my_jobs_path ,class:"apply-btn can-hover"
               | My jobs

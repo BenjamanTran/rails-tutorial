@@ -1,6 +1,7 @@
+<% content_for :title, "EDIT ACCOUNT" %>
 <div class="user-info">
   <div class="apply-form">
-    <h2 class="apply-title">My account</h2>
+    <h2 class="apply-title">EDIT MY ACCOUNT</h2>
     <%= form_for(current_user, url: update_current_user_path ,html: { method: :put, class: 'mt-78' },data:{turbo: false}) do |f| %>
       <%flash.each do |name,message|%>
         <%= content_tag :div,message, class: "name notice text-center pb-8"%>
@@ -33,8 +34,8 @@
         <%= f.password_field :current_password, autocomplete: "current-password" , class: "form-control",placeholder: 'Enter your current password'%>
       </div>
       <div class="actions block-btn">
-        <%= link_to 'BACK',:back ,class: "apply-btn" %>
-        <%= f.submit "UPDATE", class: "apply-btn background-green" %>
+        <%= link_to 'BACK',:back ,class: "apply-btn can-hover" %>
+        <%= f.submit "UPDATE", class: "apply-btn background-green can-hover" %>
       </div>
     <% end %>
   </div>

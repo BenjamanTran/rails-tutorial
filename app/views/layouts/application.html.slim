@@ -2,7 +2,7 @@ doctype html
 html
   head
     title
-      | TestVenjob
+      = content_for?(:title) ? yield(:title) : "VENJOB"
     meta[name="viewport" content="width=device-width,initial-scale=1"]
     = csrf_meta_tags
     = csp_meta_tag
