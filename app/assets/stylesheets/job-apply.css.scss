@@ -136,11 +136,14 @@
     margin-top: 89px;
     background-color: var(--content-color);
 }
+.a-line.download {
+    padding-bottom: 0 !important;
+}
 .notice {
     font-size: 1.6rem;
     color: var(--primary-color);
 }
 .forgot-password-form {
     padding-bottom: 48px;
-    padding-top:120px;
+    padding-top: 120px;
 }
