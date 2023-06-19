@@ -47,97 +47,99 @@
     }
     p.not-check {
         background-color: #f7abb2;
-        span{
+        span {
             color: #f7abb2;
         }
     }
 }
-.apply-form{
+.apply-form {
     display: flex;
     flex-wrap: wrap;
     width: 100%;
     margin-top: 5%;
     justify-content: center;
-    
-    .apply-title{
-        padding-top:12px;
+
+    .apply-title {
+        padding-top: 12px;
         text-align: center;
         width: 100%;
         color: var(--background-color);
     }
-    form{
-        padding:18px;
-        border:1px solid var(--border-item-color);
+    form {
+        padding: 18px;
+        border: 1px solid var(--border-item-color);
         border-radius: 4px;
         background-color: white;
         width: 60%;
         margin-top: 10px;
         font-size: 1.6rem;
         margin-bottom: 48px;
-        .a-line{
+        .a-line {
             display: flex;
             padding-bottom: 12px;
             align-items: center;
-            
         }
     }
 }
-.a-line{
-    label{
+.a-line {
+    label {
         width: 25%;
     }
-    input{
+    input {
         font-size: 1.6rem;
         position: relative;
         top: -2px;
     }
 }
-.apply_btn-list{
+.apply_btn-list {
     display: flex;
     justify-content: space-between;
 }
-.apply-btn{
+.apply-btn {
     border: none;
     background-color: var(--primary-color);
-    text-align:center;
+    text-align: center;
     text-decoration: none;
     color: white;
     padding: 8px 0;
     width: 45%;
 }
-.apply-btn.done{
+.apply-btn.done {
     background-color: #198754;
 }
-.apply-btn.edit{
+.apply-btn.edit {
     background-color: #ffc107;
 }
-.apply-btn.finish-page{
+.apply-btn.finish-page {
     font-size: 1.6rem;
     margin-top: 32px;
 }
-.fs1-6{
+.fs1-6 {
     font-size: 1.6rem;
 }
-.none-underline{
+.none-underline {
     text-decoration: none;
-    color: var(--primary-color)
+    color: var(--primary-color);
 }
-.none-underline:hover{
+.none-underline:hover {
     opacity: 0.8;
-    color: var(--primary-color)
+    color: var(--primary-color);
 }
-.block-btn{
-    display:flex;
+.block-btn {
+    display: flex;
     justify-content: space-between;
 }
-.background-green{
-    background-color:var(--success-color) ;
+.background-green {
+    background-color: var(--success-color);
 }
-.user-info{
-    margin-top:89px;
+.user-info {
+    margin-top: 89px;
     background-color: var(--content-color);
 }
-.notice{
-    font-size:1.6rem;
-    color:var(--primary-color)
+.notice {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+}
+.a-line.download {
+    padding-bottom: 0 !important;
 }
