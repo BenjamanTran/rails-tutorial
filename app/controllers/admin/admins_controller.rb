@@ -103,9 +103,9 @@ class Admin::AdminsController < ApplicationController
 
   def generate_csv_data(results)
     CSV.generate do |csv|
-      csv << ["Apply ID", "Job Title", "Created At"]
+      csv << ["Apply ID", "Job Title", "Email", "User Name", "Created At"]
       results.each do |apply|
-        csv << [apply.id, apply.job.name, apply.created_at]
+        csv << [apply.id, apply.job.name, apply.email, apply.full_name,apply.created_at]
       end
     end
   end
