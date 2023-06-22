@@ -13,9 +13,14 @@
   <div class="apply-form">
     <h2 class="apply-title">APPLY FORM</h2>
     <%= form_for(@apply, url: create_apply_path, method: :post) do |f| %>
+      <% flash.each do |type, msg| %>
+        <div class="alert alert-<%= type %>">
+          <%= msg %>
+        </div>
+      <% end %>
       <div class="mb-3 a-line">
         <label for="exampleInputFullName" class="form-label">FULL NAME:</label>
-        <%= f.text_field :full_name, value: "#{current_user.full_name}" , class: "form-control" %>
+        <%= f.text_field :full_name, value: "#{current_user.full_name}", maxlength: 200 , class: "form-control" %>
       </div>
       <div class="mb-3 a-line">
         <label for="exampleInputEmail1" class="form-label">EMAIL ADDRESS:</label>
@@ -25,16 +30,12 @@
         <label for="exampleInputEmail1" class="form-label">CV:</label>
         <% if current_user.cv.present? %>
           <%= f.hidden_field :cv, value: "#{File&.basename(current_user.cv&.url)}"%>
-          <%= link_to "Download CV #{File&.basename(current_user.cv&.url.to_s)}", current_user.cv&.url, download: true , id: 'exampleInputEmail1' ,class: 'form-control fs1-6 none-underline' %>
+          <%= link_to "Download CV #{File&.basename(current_user.cv&.url.to_s)}", current_user.cv&.url, download: File&.basename(current_user.cv&.url.to_s) , id: 'exampleInputEmail1' ,class: 'form-control fs1-6 none-underline' %>
         <%else%>
           <input type="email" value="Chưa có CV" class="form-control none-underline" id="exampleInputEmail1" aria-describedby="emailHelp" readonly=true>
         <%end%>
       </div>
-      <% if current_user.cv.present? %>
-        <%= f.submit "Confirm", class: "apply-btn btn-w100"%>
-      <%else%>
-        <%= link_to 'Confirm' , apply_job_path , class: 'apply-btn btn-w100'%>
-      <%end%>
+      <%= f.submit "Confirm", class: "apply-btn btn-w100"%>
     <%end%>
   </div>
 </div>

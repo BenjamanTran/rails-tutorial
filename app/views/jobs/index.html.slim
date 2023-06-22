@@ -20,7 +20,7 @@ h2.total_job
               h4.job_item-title
                 = link_to "#{job.name}" , detail_job_path(job.id), class:"none-underline"
               p.job_item-company-name
-                = job.description
+                = strip_tags(job.description&.first(250))
               .locate-salary
                 p.job_item-place
                   i.fa-solid.fa-location-dot
@@ -69,4 +69,3 @@ h2.total_job
                   = link_to 'VIEW MORES' , show_for_industry_jobs_path(industry),class: 'city_item-btn item-btn can-hover'
 
     =link_to 'ALL INDUSTRIES' , industries_path ,class: 'view-all item-btn can-hover'  
-= javascript_include_tag 'detail_job'

@@ -11,9 +11,9 @@ class Users::RegistrationsController < Devise::RegistrationsController
     user_param = params.require(:user).permit(:email)
     @user = User.new(user_param)
     @user.password = generate_random_password
+    @user.full_name = 'update_later'
     if @user.save
-      flash[:notice] = "successfully created product"
-      # @user.send_confirmation_instructions
+      flash[:notice] = "successfully created account"
       redirect_to register_step_two_path
     else
       render :new
@@ -28,7 +28,8 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # PUT /resource
   def update
     if resource.update(user_params)
-      redirect_to root_path
+      sign_in(resource, bypass: true)
+      redirect_to my_page_path
     else
       render :edit
     end

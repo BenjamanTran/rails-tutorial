@@ -12,29 +12,47 @@ class Admin::AdminsController < ApplicationController
   #   Bullet.enable = true
   # end
   def index
-    @cities = City.all
-    @industries = Industry.all
+    @cities = City.all.order(name: :asc)
+    @industries = Industry.all.order(name: :asc)
+    if params["date_from(1i)"].present?
+      date_from = DateTime.new(
+        params["date_from(1i)"].to_i,
+        params["date_from(2i)"].to_i,
+        params["date_from(3i)"].to_i, 0, 0, 1
+      )
+      date_to = DateTime.new(
+        params["date_to(1i)"].to_i,
+        params["date_to(2i)"].to_i,
+        params["date_to(3i)"].to_i, 23, 59, 59
+      )
+    end
     @user_find = User.find_by(email: params[:email]) if !params[:email].nil?
     if @user_find.nil?
       u_apply = Apply.find_by(email: params[:email])
       @user_find = u_apply&.user
     end
-    if !@user_find.nil? && params[:date_from].present? && params[:date_to].present?
-      applied = @user_find.applies.where(created_at: params[:date_from]..params[:date_to])
-    elsif !@user_find.nil? && params[:date_from].blank? && params[:date_to].blank?
-      applied = @user_find.applies
-    elsif @user_find.nil? && params[:date_from].present? && params[:date_to].present?
-      applied = Apply.where(created_at: params[:date_from]..params[:date_to])
+    if !@user_find.nil? && date_from.present? && date_to.present?
+      applied = @user_find.applies.where(created_at: date_from..date_to)
+    elsif @user_find.nil? && date_from.present? && date_to.present?
+      applied = Apply.where(created_at: date_from..date_to)
     else
       applied = Apply.all
     end
+
     # sunspot solr cannot search in list of jobs
     # list_id_apply=applied.pluck(:job_id).uniq
     # list_job_apply= Job.where('id in (?)',list_id_apply)
     if params[:industry_name].present? || params[:city_name].present?
       ids_job = applied.pluck(:job_id)
       search = Job.search do
-        fulltext "\"#{params[:city_name]}\"" "\"#{params[:industry_name]}\""
+        fulltext "\"#{params[:city_name]}\"" "\"#{params[:industry_name]}\"" do
+          if params[:city_name] == "Khác"
+            fields(:work_name)
+          end
+          if params[:industry_name] == "Khác"
+            fields(:industry_name)
+          end
+        end
         with(:id, ids_job)
         paginate(page: 1, per_page: Job.count)
       end
@@ -51,6 +69,7 @@ class Admin::AdminsController < ApplicationController
     end
     $ids_applied = @results.map(&:id)
     @results = Kaminari.paginate_array(@results).page(params[:page]).per(10)
+    
   end
 
   def new
@@ -105,7 +124,7 @@ class Admin::AdminsController < ApplicationController
     CSV.generate do |csv|
       csv << ["Apply ID", "Job Title", "Email", "User Name", "Created At"]
       results.each do |apply|
-        csv << [apply.id, apply.job.name, apply.email, apply.full_name,apply.created_at]
+        csv << [apply.id, apply.job.name, apply.email, apply.full_name, apply.created_at]
       end
     end
   end

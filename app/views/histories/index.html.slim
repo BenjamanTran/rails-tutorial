@@ -5,9 +5,12 @@
       | MY HISTORY    
     hr
     -if  @history_jobs.size > 0 
-        = form_with url: apply_job_path(job_id: params[:job_id]), method: :get do |f|
+        = form_with url: apply_job_path(job_id: params[:job_id]),class: "w-100" ,method: :get do |f|
           
           ul.lastest_job-list.row.justify-content-md-center.bg-content-job
+            - flash.each do |type, msg|
+              div class="alert alert-#{type} fs1-6 text-center"
+                = msg
             -  @history_jobs.each do |history|
                   li.lastest_job-item.col-sm-8
                       =f.radio_button :job_id, history.job_id,checked: params[:job_id] == history.job_id
@@ -15,7 +18,7 @@
                         h4.job_item-title
                           = link_to "#{history.job.name}" , detail_job_path(history.job_id), class: "none-underline"  
                         p.job_item-company-name
-                          =  history.job.description&.first(250)  
+                          =  strip_tags(history.job.description&.first(250))  
                         .locate-salary
                           p.job_item-place
                             i.fa-solid.fa-location-dot

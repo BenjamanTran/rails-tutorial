@@ -63,7 +63,6 @@
             border-color: transparent transparent transparent #f7abb2;
         }
     }
-
 }
 .apply-form {
     display: flex;
@@ -92,6 +91,10 @@
             padding-bottom: 12px;
             align-items: center;
         }
+        i{
+            padding-left:0;
+            color: #adaaaa;
+        }
     }
 }
 .a-line {
@@ -116,6 +119,10 @@
     color: white;
     padding: 8px 0;
     width: 45%;
+    &:hover {
+        opacity: 0.6;
+        color: white;
+    }
 }
 .apply-btn.done {
     background-color: #198754;
@@ -178,4 +185,21 @@ a.btn-w100 {
 }
 .content-apply.done {
     padding-bottom: 118px;
+}
+.field_with_errors {
+    // display: none;
+    width: 100%;
+}
+// .field_with_errors:nth-child(2) {
+//     // display: none;
+//     width: 75%;
+// }
+form {
+    li.message {
+        text-align: center;
+        color: var(--primary-color);
+    }
+    .a-line:first-child {
+        padding-top: 8px;
+    }
 }

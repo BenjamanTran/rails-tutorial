@@ -25,10 +25,10 @@
         <label for="exampleInputEmail1" class="form-label">CV:</label>
         <%= f.hidden_field :job_id, value: "#{session[:apply]['job_id']}"%>
         <%= f.hidden_field :user_id, value: "#{session[:apply]['user_id']}"%>
-        <%= f.text_field :cv, value: "#{session[:apply]['cv']}" , class: "form-control" , readonly: true %>
+        <%= link_to "Download CV #{File&.basename(current_user.cv&.url.to_s)}", current_user.cv&.url, download: File&.basename(current_user.cv&.url.to_s) , id: 'exampleInputEmail1' ,class: 'form-control fs1-6 none-underline' %>
       </div>
       <div class="block-btn ">
-        <%= link_to 'EDIT' , apply_job_path , class: 'apply-btn btn-link background-yellow'%>
+        <%= link_to 'EDIT' , apply_job_path(job_id: session[:job_id]) , class: 'apply-btn btn-link background-yellow'%>
         <%= f.submit "DONE", class: "apply-btn background-green" %>
       </div>
     <%end%>

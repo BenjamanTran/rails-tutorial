@@ -6,11 +6,12 @@
 
 }
 
-.modal__login-close>i {
+.modal__login-close> a {
     font-size: 2.3rem;
-    color: #ccc;
-
-
+    color: #8b8989;
+}
+.modal__login-close> a:hover{
+    color: var(--background-color);
 }
 
 .modal__login {
@@ -120,6 +121,9 @@
     font-size: 1.6rem;
     border-radius: 2px;
 }
+.modal__form-input-submit:hover{
+    opacity: 0.6;
+}
 
 .modal__login-forget {
     margin: 8px 0;
@@ -164,6 +168,9 @@
     font-size: 1.2rem;
     font-weight: 300;
     border: 1px solid #ccc;
+}
+.modal__login-app-item:hover{
+    opacity: 0.6;
 }
 
 .modal__login-link-register {

@@ -73,7 +73,14 @@ i {
 
     }
 }
-
+@keyframes dropdown-animation {
+    0% {
+      transform: scaleY(0);
+    }
+    100% {
+      transform: scaleY(1);
+    }
+  }
 @keyframes growth {
     from {
         transform: scale(var(--growth-from));

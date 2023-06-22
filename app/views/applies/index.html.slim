@@ -11,7 +11,7 @@
                   h4.job_item-title
                     = link_to "#{apply.job.name}" , detail_job_path(apply.job_id), class: "none-underline"  
                   p.job_item-company-name
-                    =  apply.job.description&.first(250)  
+                    =  strip_tags(apply.job.description&.first(250))  
                   .locate-salary
                     p.job_item-place
                       i.fa-solid.fa-location-dot

@@ -15,27 +15,27 @@
       <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: 'modal__login-form' },data:{turbo: false}) do |f| %>
         <%= render "devise/shared/error_messages", resource: resource %>
         <div class="field">
-          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "modal__form-input", readonly: true %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "modal__form-input",maxlength: 200 ,readonly: true %>
         </div>
         <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
           <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
         <% end %>
-         <div class="field">
-          <%= f.text_field :full_name, class: "modal__form-input", placeholder: 'Họ và tên' %>
+        <div class="field">
+          <%= f.text_field :full_name, value:"" ,class: "modal__form-input",maxlength: 200 ,placeholder: 'Họ và tên' %>
         </div>
         <div class="field">
-          <i></i><br />
+          <i>Minimum password length of 8 characters.</i><br/>
           <%= f.password_field :password, autocomplete: "new-password" , class: "modal__form-input",placeholder: 'Enter your password'%>
-          
         </div>
         <div class="field">
           <%= f.password_field :password_confirmation, autocomplete: "new-password",  class: "modal__form-input",placeholder: 'Enter your confirmation password' %>
         </div>
         <div class="field">
+          <i>File: doc, pdf, xls, xlsx, zip. Maxium size: 5MB</i><br/>
           <%= f.file_field :cv, accept: '.doc, .pdf, .xls, .xlsx, .zip', input_html: { multiple: false }, class: "modal__form-input" %>
         </div>
         <div class="actions">
-          <%= f.submit "Update", class: "modal__form-input-submit" %>
+          <%= f.submit "REGISTER", class: "modal__form-input-submit" %>
         </div>
       <% end %>
       <div class="modal__login-style register">
@@ -65,8 +65,6 @@
         </p>
       </div>
       <div class="modal__register--hava-account">
-        
-       
         <p>Bạn đã có tài khoản? <%= render "devise/shared/links" %></p>
       </div>
     </div>

@@ -46,5 +46,6 @@ Rails.application.routes.draw do
     get '/show_infor', to: 'admins#show'
     get '/download_csv', to: 'admins#download'
   end
+  match "*path", to: "application#not_found", via: :all
 end
 

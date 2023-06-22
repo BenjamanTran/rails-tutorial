@@ -46,12 +46,12 @@
     height: 100%;
     text-decoration: none;
     font-size: 1.3rem;
-    color: var(--success-color);
+    color: #0d6efd;
     i {
         font-size: 1.6rem;
     }
     &:hover {
-        color: var(--success-color);
+        color: #0d6efd;
         opacity: 0.5;
     }
 }
@@ -63,12 +63,12 @@
     height: 100%;
     text-decoration: none;
     font-size: 1.3rem;
-    color: #ffc107;
+    color: var(--success-color);
     i {
         font-size: 1.6rem;
     }
     &:hover {
-        color: #ffc107;
+        color: var(--success-color);
         opacity: 0.5;
     }
 }

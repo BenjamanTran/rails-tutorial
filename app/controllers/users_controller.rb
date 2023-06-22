@@ -5,20 +5,25 @@ class UsersController < ApplicationController
   end
 
   def edit
-    @user = current_user
+    # @user = current_user
   end
 
   def update
+    params[:user][:password].blank? ? change_password = false : change_password = true
+    # params[:user][:cv]=current_user.cv if params[:user][:cv].blank?
     if current_user.valid_password?(params[:user][:current_password])
       if current_user.update(user_params)
+        if change_password == true
+          mailer = Devise::Mailer.new
+          mailer.password_change(current_user).deliver
+        end
         sign_in(current_user, bypass: true)
         redirect_to my_page_path
       else
-        flash.now[:notice] = "your new password shoter than 8 characters"
         render :edit
       end
     else
-      flash.now[:notice] = "your current password not correct"
+      flash.now[:danger] = "Your old password is not correct."
       render :edit
     end
   end
@@ -31,4 +36,18 @@ class UsersController < ApplicationController
     end
     params.require(:user).permit(:full_name, :cv, :password)
   end
+
+  # def check_size_file
+  #   uploaded_file = params[:user][:cv]
+  #   if uploaded_file.present?
+  #     uploader = CvUploader.new
+  #     begin uploader.store!(uploaded_file)
+  #       return true
+  #     rescue
+  #       return false
+  #     end
+  #   else
+  #     return true
+  #   end
+  # end
 end

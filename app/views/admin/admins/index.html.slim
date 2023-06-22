@@ -5,24 +5,32 @@
       
     = form_with(url: admin_applies_path, method: :get) do |f|
       .mb-3.a-line
+
         label.form-label[for="email"]
           | EMAIL ADDRESS:
         = f.email_field :email , class: "form-control"
       .mb-3.a-line
         label.form-label[for="city_name"]
           | CITY:
-        = f.select :city_name ,options_for_select(@cities.map{|city| city=city['name']}),{ prompt: "Select a city" } ,class: "form-control"
+        = f.select :city_name  ,options_for_select(@cities.map{|city| city=city['name']},params[:city_name]),{ prompt: "all city" } ,class: "form-control"
       .mb-3.a-line
         label.form-label[for="industry_name"]
           | INDUSTRY:
-        = f.select :industry_name ,options_for_select(@industries.map{|industry| industry=industry['name']}),{ prompt: "Select a industry" } ,class: "form-control"
+        = f.select :industry_name ,options_for_select(@industries.map{|industry| industry=industry['name']},params[:industry_name]),{ prompt: "all industry" } ,class: "form-control"
+      / .mb-3.a-line
+      /   label.form-label[for="date_from"]
+      /     | DATE:
+      /   = f.datetime_field :date_from , value: (DateTime.now - 1.year).strftime("%Y-%m-%dT%H:%M:%S")   ,class: "form-control"
+      /   span
+      /     | ~
+      /   = f.datetime_field :date_to ,value: (DateTime.now).strftime("%Y-%m-%dT%H:%M:%S") ,class: "form-control"
       .mb-3.a-line
         label.form-label[for="date_from"]
-          | DATE:
-        = f.datetime_field :date_from,class: "form-control"
+          | DATE:      
+        = f.date_select :date_from ,default: (Date.today - 1.month)  ,order: [:day, :month, :year],use_month_numbers: true ,class: "form-control"
         span
           | ~
-        = f.datetime_field :date_to,class: "form-control"
+        = f.date_select :date_to ,default: Date.today, order: [:day, :month, :year],use_month_numbers: true,class: "form-control"
       .block-btn
         = f.submit "SEARCH", class: "apply-btn background-green"
         / -if @user_find.nil?

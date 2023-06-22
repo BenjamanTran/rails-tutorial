@@ -2,9 +2,9 @@
   i.fa-solid.fa-heart
   span
     | FAVORITE
-    - if !session[:total_favorite].nil?
+    - if user_signed_in?
       span.header_total_favorite
-        = session[:total_favorite]
+        = Favorite.where(user_id: current_user.id).count
 =link_to history_path, class: "notify_hisrory"
   i.fa-solid.fa-bell
   span

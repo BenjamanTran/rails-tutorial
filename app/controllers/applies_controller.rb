@@ -12,17 +12,29 @@ class AppliesController < ApplicationController
 
   def new_apply
     @apply = Apply.new
-    if !params[:job_id].nil?
-      session[:job_id]=params[:job_id]
+    if params[:job_id].present?
+      session[:job_id] = params[:job_id]
+    else
+      flash[:info] = "No job is selected !!!"
+      redirect_to request.referrer
     end
   end
 
   def create_apply
-    apply = Apply.new(apply_params)
-    apply.job_id = session[:job_id]
-    apply.user_id = current_user.id
-    session[:apply] = apply
-    redirect_to show_confirm_apply_path
+    if params[:apply][:cv].blank?
+      flash[:warning] = "PLEASE UPDATE YOUR CV !!!"
+      redirect_to edit_current_user_path
+    elsif params[:apply][:full_name].blank? || params[:apply][:email].blank?
+      flash[:info] = "Your fullname can't be blank !!!" if params[:apply][:full_name].blank? 
+      flash[:warning] = "Your email can't be blank !!!" if params[:apply][:email].blank? 
+      redirect_to apply_job_path(job_id: session[:job_id])
+    else
+      apply = Apply.new(apply_params)
+      apply.job_id = session[:job_id]
+      apply.user_id = current_user.id
+      session[:apply] = apply
+      redirect_to show_confirm_apply_path
+    end
   end
 
   def show_confirm
@@ -41,12 +53,10 @@ class AppliesController < ApplicationController
 
     ApplyMailer.job_application_success(apply_info).deliver_now
     apply.save!
-    favorited =Favorite.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
-    historied =History.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
+    favorited = Favorite.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
+    historied = History.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
     if !favorited.nil?
       favorited.destroy
-      session[:favorite_list].delete(favorited.job_id)
-      session[:total_favorite] -= 1
     end
     if !historied.nil?
       historied.destroy
