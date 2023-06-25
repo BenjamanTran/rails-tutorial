@@ -1,0 +1,156 @@
+@media (min-width: 1320px) {
+    .user-info {
+        min-height: 677px;
+        padding-top: 6px;
+    }
+    .background-account {
+        min-height: 767px;
+        padding-top: 10%;
+    }
+    .mail-info {
+        min-height: 665px;
+    }
+}
+@media (min-width: 577px) {
+    .btn-menu {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .head {
+        flex-wrap: wrap;
+        padding: 0;
+        padding-top: 18px;
+        #logo-header {
+            height: 69px;
+        }
+    }
+
+    .head_block {
+        display: none;
+        background-color: var(--background-color);
+        width: 100%;
+        .block_notify {
+            padding-bottom: 6px;
+        }
+        a {
+            text-align: center;
+            width: 100%;
+        }
+        form {
+            width: 100%;
+            button {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    }
+    .header_search {
+        .search-input {
+            width: 90%;
+            position: relative;
+            right: 16px;
+        }
+        .search-icon {
+            z-index: 1;
+            left: 16px;
+        }
+        .search-button {
+            margin-top: 8px;
+        }
+    }
+
+    .btn-menu {
+        padding-right: 16px;
+        line-height: 2;
+        font-size: 3rem;
+        color: white;
+    }
+    .job_item-salary {
+        left: 35%;
+    }
+    a.view-all.item-btn.can-hover {
+        width: 80%;
+        text-align: center;
+    }
+    .lastest_job-item {
+        width: 98%;
+        margin-left: 4px;
+    }
+    .lastest_job-item.for-mobile {
+        margin-left: 4px;
+        flex-wrap: wrap;
+        .job_item-content {
+            flex: auto;
+        }
+        .job_item-block-date-favorite {
+            position: unset;
+        }
+    }
+    .lastest_job-list.index {
+        .lastest_job-item.col-sm-7 {
+            margin-left: 11px;
+        }
+    }
+    .footer {
+        text-align: center;
+    }
+    .footer__item-link.icon {
+        display: block;
+    }
+    .footer__service.need-width {
+        display: none;
+    }
+    form.w-100 {
+        .lastest_job-item.col-sm-7 {
+            margin-left: 4px;
+            // .locate-salary {
+            //     p {
+            //         display: none;
+            //     }
+            // }
+        }
+    }
+    .modal__body {
+        width: 98%;
+    }
+    .content_city-item {
+        margin-top: 2px;
+    }
+    .content_industry-item {
+        margin-top: 2px;
+    }
+    .apply.in-top {
+        display: none;
+    }
+    .apply-form {
+        form {
+            width: 100%;
+        }
+    }
+    .button_apply-and-favorite {
+        flex-wrap: wrap;
+        text-align: center;
+        a {
+            width: 100%;
+        }
+        .apply {
+            margin-right: 0;
+        }
+        div {
+            width: 100%;
+        }
+        .favorite {
+            margin-top: 6px;
+            margin-left: 0;
+        }
+    }
+    .click-to-open {
+        display: block;
+        transition: dropdown-animation 0.3s ease-in;
+    }
+    .admin-li {
+        flex-wrap: nowrap;
+    }
+}

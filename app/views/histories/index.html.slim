@@ -12,7 +12,7 @@
               div class="alert alert-#{type} fs1-6 text-center"
                 = msg
             -  @history_jobs.each do |history|
-                  li.lastest_job-item.col-sm-8
+                  li.lastest_job-item.col-sm-7
                       =f.radio_button :job_id, history.job_id,checked: params[:job_id] == history.job_id
                       .job_item-content
                         h4.job_item-title
@@ -29,7 +29,7 @@
                             span
                               =  history.job.salary
           .item-center
-            = f.submit 'APPLY', class: 'btn btn-danger my-4 apply'  
+            = f.submit 'APPLY', name: nil ,class: 'btn btn-danger my-4 apply'  
     -else
       h3.title_favorited
        | Chưa có lịch sử 

@@ -25,6 +25,7 @@
         <label for="exampleInputEmail1" class="form-label">CV:</label>
         <%= f.hidden_field :job_id, value: "#{session[:apply]['job_id']}"%>
         <%= f.hidden_field :user_id, value: "#{session[:apply]['user_id']}"%>
+        <%= f.hidden_field :cv, value: "#{current_user.cv_identifier}"%>
         <%= link_to "Download CV #{File&.basename(current_user.cv&.url.to_s)}", current_user.cv&.url, download: File&.basename(current_user.cv&.url.to_s) , id: 'exampleInputEmail1' ,class: 'form-control fs1-6 none-underline' %>
       </div>
       <div class="block-btn ">

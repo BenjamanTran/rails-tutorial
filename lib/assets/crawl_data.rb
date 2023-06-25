@@ -4,7 +4,7 @@ require "uri"
 
 base_url = "https://careerbuilder.vn/viec-lam/tat-ca-viec-lam-trang-"
 page = 0
-number_crawl_job = 100
+number_crawl_job = 176
 job_links = {}
 job_list = []
 cities = City.all

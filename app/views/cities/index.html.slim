@@ -20,7 +20,7 @@
                   p.item-total-jobs
                     | Total:   
                     = city.count_job
-                  = link_to 'VIEW MORES' , show_for_city_jobs_path(city),class: 'item-btn can-hover'
+                  = link_to 'VIEW MORE' , show_for_city_jobs_path(city),class: 'item-btn can-hover'
                     
 .international_city#international
   h1.heading-title
@@ -36,4 +36,4 @@
           p.item-total-jobs
             | Total: 
             = @orther_city.count_job
-          = link_to 'VIEW MORES' , show_for_city_jobs_path(@orther_city),class: 'item-btn can-hover'
+          = link_to 'VIEW MORE' , show_for_city_jobs_path(@orther_city),class: 'item-btn can-hover'

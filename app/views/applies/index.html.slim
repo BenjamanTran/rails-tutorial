@@ -6,7 +6,7 @@
     -if  @applied_job.size > 0 
        ul.lastest_job-list.row.justify-content-md-center.bg-content-job
         -@applied_job.each do |apply|
-            li.lastest_job-item.col-sm-8
+            li.lastest_job-item.col-sm-7.for-mobile
                 .job_item-content
                   h4.job_item-title
                     = link_to "#{apply.job.name}" , detail_job_path(apply.job_id), class: "none-underline"  

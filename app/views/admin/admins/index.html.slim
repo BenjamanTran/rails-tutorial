@@ -3,12 +3,12 @@
     h2.apply-title
       | APPLIED JOBS     
       
-    = form_with(url: admin_applies_path, method: :get) do |f|
+    = form_with(url: admin_applies_path, method: :get ,class: "col-sm-7 ") do |f|
       .mb-3.a-line
 
         label.form-label[for="email"]
           | EMAIL ADDRESS:
-        = f.email_field :email , class: "form-control"
+        = f.email_field :email, value: "#{params[:email]}" ,class: "form-control"
       .mb-3.a-line
         label.form-label[for="city_name"]
           | CITY:
@@ -46,10 +46,10 @@
         - if  @results.size > 0 
            ul.lastest_job-list.row.justify-content-md-center.bg-content-job
             - @results.each do |apply|
-                li.lastest_job-item.col-sm-8
+                li.lastest_job-item.col-sm-7.for-mobile.admin-li
                     .job_item-content
                       h4.job_item-title
-                        = link_to "#{apply.job.name}" , detail_job_path(apply.job_id), class: "none-underline"  
+                        = link_to "#{apply.job&.name}" , detail_job_path(apply&.job_id), class: "none-underline"  
                       = link_to admin_show_infor_path(user_id: apply.user_id), class: 'info'
                         | FULLNAME:  
                         =  apply.full_name  

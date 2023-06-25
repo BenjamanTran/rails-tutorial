@@ -14,7 +14,7 @@
     hr
     ul.lastest_job-list.row.justify-content-md-center.bg-content-job
       - @search.each do |job|
-            li.lastest_job-item.col-sm-8
+            li.lastest_job-item.col-sm-7
                 .job_item-content
                   h4.job_item-title
                     = link_to "#{job.name}" , detail_job_path(job.id), class: "none-underline"  

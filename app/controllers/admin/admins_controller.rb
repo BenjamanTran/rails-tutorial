@@ -43,14 +43,26 @@ class Admin::AdminsController < ApplicationController
     # list_id_apply=applied.pluck(:job_id).uniq
     # list_job_apply= Job.where('id in (?)',list_id_apply)
     if params[:industry_name].present? || params[:city_name].present?
-      ids_job = applied.pluck(:job_id)
+      ids_job = applied.pluck(:job_id).uniq
       search = Job.search do
-        fulltext "\"#{params[:city_name]}\"" "\"#{params[:industry_name]}\"" do
-          if params[:city_name] == "Khác"
-            fields(:work_name)
+        if params[:city_name] != "Khác" && params[:industry_name] != "Khác"
+          fulltext "\"#{params[:city_name]}\"" "\"#{params[:industry_name]}\""
+        elsif params[:city_name] == "Khác" && params[:industry_name] != "Khác"
+          fulltext "\"#{params[:city_name]}\"" do
+            fields(:work_name, :company_province)
           end
-          if params[:industry_name] == "Khác"
+          fulltext "\" #{params[:industry_name]}\"" if params[:industry_name].present?
+        elsif params[:industry_name] == "Khác" && params[:city_name] != "Khác"
+          fulltext "\"#{params[:industry_name]}\"" do
             fields(:industry_name)
+          end
+          fulltext "\"#{params[:city_name]}\"" if params[:city_name].present?
+        elsif params[:industry_name] == "Khác" && params[:city_name] == "Khác"
+          fulltext "\"#{params[:industry_name]}\"" do
+            fields(:industry_name)
+          end
+          fulltext "\"#{params[:city_name]}\"" do
+            fields(:work_name)
           end
         end
         with(:id, ids_job)
@@ -69,7 +81,6 @@ class Admin::AdminsController < ApplicationController
     end
     $ids_applied = @results.map(&:id)
     @results = Kaminari.paginate_array(@results).page(params[:page]).per(10)
-    
   end
 
   def new
@@ -112,7 +123,7 @@ class Admin::AdminsController < ApplicationController
   def authenticate_admin
     if current_admin.nil?
       flash[:error] = "Bạn không có quyền truy cập trang này."
-      redirect_to root_path
+      redirect_to admin_login_path
     end
   end
 
@@ -124,7 +135,7 @@ class Admin::AdminsController < ApplicationController
     CSV.generate do |csv|
       csv << ["Apply ID", "Job Title", "Email", "User Name", "Created At"]
       results.each do |apply|
-        csv << [apply.id, apply.job.name, apply.email, apply.full_name, apply.created_at]
+        csv << [apply.id, "\"#{apply.job.name}\"", apply.email, apply.full_name, apply.created_at]
       end
     end
   end

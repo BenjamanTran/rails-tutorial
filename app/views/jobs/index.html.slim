@@ -45,7 +45,7 @@ h2.total_job
                   p.city_item-total-jobs
                     | TOTAL JOBS :
                     = city.count_job
-                  = link_to 'VIEW MORES' , show_for_city_jobs_path(city),class: 'city_item-btn item-btn can-hover'
+                  = link_to 'VIEW MORE' , show_for_city_jobs_path(city),class: 'city_item-btn item-btn can-hover'
                   / button.city_item-btn
                   /   | VIEW MORES
     = link_to 'ALL CITIES' , cities_path ,class: 'view-all item-btn can-hover'    
@@ -66,6 +66,6 @@ h2.total_job
                   p.industry_item-total-jobs
                     | TOTAL JOBS :
                     = industry.count_job
-                  = link_to 'VIEW MORES' , show_for_industry_jobs_path(industry),class: 'city_item-btn item-btn can-hover'
+                  = link_to 'VIEW MORE' , show_for_industry_jobs_path(industry),class: 'city_item-btn item-btn can-hover'
 
     =link_to 'ALL INDUSTRIES' , industries_path ,class: 'view-all item-btn can-hover'  

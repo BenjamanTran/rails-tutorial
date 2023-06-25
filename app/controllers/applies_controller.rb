@@ -25,8 +25,8 @@ class AppliesController < ApplicationController
       flash[:warning] = "PLEASE UPDATE YOUR CV !!!"
       redirect_to edit_current_user_path
     elsif params[:apply][:full_name].blank? || params[:apply][:email].blank?
-      flash[:info] = "Your fullname can't be blank !!!" if params[:apply][:full_name].blank? 
-      flash[:warning] = "Your email can't be blank !!!" if params[:apply][:email].blank? 
+      flash[:info] = "Your fullname can't be blank !!!" if params[:apply][:full_name].blank?
+      flash[:warning] = "Your email can't be blank !!!" if params[:apply][:email].blank?
       redirect_to apply_job_path(job_id: session[:job_id])
     else
       apply = Apply.new(apply_params)
@@ -51,19 +51,23 @@ class AppliesController < ApplicationController
     apply_info["company"] = apply.job.company_name
     apply_info["cv"] = "http://127.0.0.1:3000" + apply.user.cv.url.to_s
 
-    ApplyMailer.job_application_success(apply_info).deliver_now
-    apply.save!
-    favorited = Favorite.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
-    historied = History.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
-    if !favorited.nil?
-      favorited.destroy
+    if apply.save
+      ApplyMailer.job_application_success(apply_info).deliver_now
+      favorited = Favorite.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
+      historied = History.where("job_id= :job_id AND user_id = :user_id", { job_id: apply.job_id, user_id: apply.user_id }).last
+      if !favorited.nil?
+        favorited.destroy
+      end
+      if !historied.nil?
+        historied.destroy
+      end
+      session.delete(:apply)
+      session.delete(:job_id)
+      redirect_to done_apply_path
+    else
+      flash[:warning] = "The job was applied for by you"
+      redirect_to apply_job_path(job_id: session[:job_id])
     end
-    if !historied.nil?
-      historied.destroy
-    end
-    session.delete(:apply)
-    session.delete(:job_id)
-    redirect_to done_apply_path
   end
 
   def done_apply

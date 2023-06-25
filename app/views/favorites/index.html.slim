@@ -11,7 +11,7 @@
               div class="alert alert-#{type} fs1-6 text-center"
                 = msg
             - @jobs_favorite.each do |favorite|
-                  li.lastest_job-item.col-sm-8 data-id="#{favorite.job_id}"
+                  li.lastest_job-item.col-sm-7 data-id="#{favorite.job_id}"
                       = f.radio_button :job_id, favorite.job_id,checked: params[:job_id] == favorite.job_id
                       .job_item-content
                         h4.job_item-title
@@ -34,7 +34,7 @@
           .panigation
              = paginate @jobs_favorite
           .item-center
-            = f.submit 'APPLY', class: 'btn btn-danger my-4 apply'  
+            = f.submit 'APPLY',name: nil ,class: 'btn btn-danger my-4 apply'  
     -else
       h3.title_favorited
        | Chưa có công việc yêu thích 
