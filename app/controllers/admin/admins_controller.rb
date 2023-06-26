@@ -15,16 +15,18 @@ class Admin::AdminsController < ApplicationController
     @cities = City.all.order(name: :asc)
     @industries = Industry.all.order(name: :asc)
     if params["date_from(1i)"].present?
-      date_from = DateTime.new(
+      input_time_from = DateTime.new(
         params["date_from(1i)"].to_i,
         params["date_from(2i)"].to_i,
         params["date_from(3i)"].to_i, 0, 0, 1
-      )
-      date_to = DateTime.new(
+      ) - 7.hours
+      input_time_to = DateTime.new(
         params["date_to(1i)"].to_i,
         params["date_to(2i)"].to_i,
-        params["date_to(3i)"].to_i, 23, 59, 59
+        params["date_to(3i)"].to_i, 16, 59, 59
       )
+      date_from = input_time_from.in_time_zone("Hanoi")
+      date_to = input_time_to.in_time_zone("Hanoi")
     end
     @user_find = User.find_by(email: params[:email]) if !params[:email].nil?
     if @user_find.nil?
@@ -33,12 +35,11 @@ class Admin::AdminsController < ApplicationController
     end
     if !@user_find.nil? && date_from.present? && date_to.present?
       applied = @user_find.applies.where(created_at: date_from..date_to)
-    elsif @user_find.nil? && date_from.present? && date_to.present?
+    elsif params[:email].blank? && date_from.present? && date_to.present?
       applied = Apply.where(created_at: date_from..date_to)
-    else
-      applied = Apply.all
+    elsif @user_find.nil?
+      applied = []
     end
-
     # sunspot solr cannot search in list of jobs
     # list_id_apply=applied.pluck(:job_id).uniq
     # list_job_apply= Job.where('id in (?)',list_id_apply)
@@ -90,7 +91,11 @@ class Admin::AdminsController < ApplicationController
   def create
     admin = Admin.find_by(username: params[:admin][:username])
     if admin && admin.authenticate(params[:admin][:password])
-      session[:admin_id] = admin.id
+      cookies[:admin_id] = {
+        value: admin.id,
+        expires: 1.week.from_now,
+        httponly: true,
+      }
       redirect_to admin_applies_path
     else
       flash.now[:notice] = "Email hoặc mật khẩu không đúng."
@@ -99,7 +104,7 @@ class Admin::AdminsController < ApplicationController
   end
 
   def destroy
-    session.delete(:admin_id)
+    cookies.delete(:admin_id)
     redirect_to admin_login_path
   end
 
@@ -128,14 +133,14 @@ class Admin::AdminsController < ApplicationController
   end
 
   def current_admin
-    @current_admin = Admin.find(session[:admin_id]) if session[:admin_id]
+    @current_admin = Admin.find(cookies[:admin_id]) if cookies[:admin_id]
   end
 
   def generate_csv_data(results)
     CSV.generate do |csv|
-      csv << ["Apply ID", "Job Title", "Email", "User Name", "Created At"]
+      csv << ["Apply ID", "Job Title", "Email", "User Name", "Created At", "Job ID", "User ID"]
       results.each do |apply|
-        csv << [apply.id, "\"#{apply.job.name}\"", apply.email, apply.full_name, apply.created_at]
+        csv << [apply.id, "\"#{apply.job.name}\"", apply.email, apply.full_name, apply.created_at, apply.job_id, apply.user_id]
       end
     end
   end

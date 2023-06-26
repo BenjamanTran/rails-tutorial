@@ -5,7 +5,7 @@ header
         = image_tag "new-logo.png", id:"logo-header"
     i.fa-solid.fa-bars.btn-menu#btn-menu
     .head_block#head_block
-      -if @current_admin.nil?
+      - if @current_admin.nil?
           .block_account
             - if user_signed_in? && current_user.full_name != "update_later"
                 = link_to my_page_path , class: 'account_login change-button' 

@@ -8,7 +8,7 @@
 
         label.form-label[for="email"]
           | EMAIL ADDRESS:
-        = f.email_field :email, value: "#{params[:email]}" ,class: "form-control"
+        = f.email_field :email, value: "#{params[:email]}" ,class: "form-control", placeholder: "Leave it blank if you want to search using all email addresses."
       .mb-3.a-line
         label.form-label[for="city_name"]
           | CITY:
@@ -33,14 +33,14 @@
         = f.date_select :date_to ,default: Date.today, order: [:day, :month, :year],use_month_numbers: true,class: "form-control"
       .block-btn
         = f.submit "SEARCH", class: "apply-btn background-green"
-        / -if @user_find.nil?
-        /   a.apply-btn.btn-link.none-click = 'DOWNLOAD CV'
-        / -else
-        = link_to "Download CSV", admin_download_csv_path(format: :csv) ,class: 'apply-btn btn-link click' 
+        -if $ids_applied.size==0
+          a.apply-btn.btn-link.none-click = 'DOWNLOAD'
+        -else
+          = link_to "Download CSV", admin_download_csv_path(format: :csv) ,class: 'apply-btn btn-link click' 
 .content_lastest-job.
     h2.heading-content.title_favorited
       | RESULT    
-      = "#{params[:email]} #{params[:city_name]} #{params[:industry_name]}" 
+      = "#{params[:email]} #{params[:city_name]} #{params[:industry_name]} #{@error}" 
     hr
       - if !@results.nil?
         - if  @results.size > 0 

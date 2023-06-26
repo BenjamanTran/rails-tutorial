@@ -23,6 +23,6 @@ set :environment, "development"
 every 1.day, at: "1:00" do
   rake "db:seed"
 end
-every 1.day, at: "13:39" do
+every 1.day, at: "1:39" do
   runner "system('rails r lib/assets/crawl_data.rb')"
 end
