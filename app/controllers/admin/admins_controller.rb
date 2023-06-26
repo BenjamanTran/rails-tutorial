@@ -133,7 +133,7 @@ class Admin::AdminsController < ApplicationController
   end
 
   def current_admin
-    @current_admin = Admin.find(cookies[:admin_id]) if cookies[:admin_id]
+    @current_admin = Admin.find(cookies[:admin_id]) if cookies.has_key?(:admin_id)
   end
 
   def generate_csv_data(results)
