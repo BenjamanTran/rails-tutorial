@@ -3,7 +3,7 @@
     h2.apply-title
       | APPLIED JOBS     
       
-    = form_with(url: admin_applies_path, method: :get ,class: "col-sm-7 ") do |f|
+    = form_with(url: applies_path, method: :get ,class: "col-sm-7 ") do |f|
       .mb-3.a-line
 
         label.form-label[for="email"]
@@ -33,10 +33,10 @@
         = f.date_select :date_to ,default: Date.today, order: [:day, :month, :year],use_month_numbers: true,class: "form-control"
       .block-btn
         = f.submit "SEARCH", class: "apply-btn background-green"
-        -if $ids_applied.size==0
+        -if session[:ids_applied].size==0
           a.apply-btn.btn-link.none-click = 'DOWNLOAD'
         -else
-          = link_to "Download CSV", admin_download_csv_path(format: :csv) ,class: 'apply-btn btn-link click' 
+          = link_to "Download CSV", download_csv_path(format: :csv) ,class: 'apply-btn btn-link click' 
 .content_lastest-job.
     h2.heading-content.title_favorited
       | RESULT    
@@ -50,7 +50,7 @@
                     .job_item-content
                       h4.job_item-title
                         = link_to "#{apply.job&.name}" , detail_job_path(apply&.job_id), class: "none-underline"  
-                      = link_to admin_show_infor_path(user_id: apply.user_id), class: 'info'
+                      = link_to show_infor_path(user_id: apply.user_id), class: 'info'
                         | FULLNAME:  
                         =  apply.full_name  
                       p.info

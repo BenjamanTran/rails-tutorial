@@ -1,7 +1,6 @@
-require_relative "boot"
+require_relative 'boot'
 
-require "rails/all"
-
+require 'rails/all'
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -19,10 +18,11 @@ module TestVenjob
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
-    config.i18n.load_path += Dir[Rails.root.join("config", "locales", "**", "*.{rb,yml}")]
+    config.i18n.load_path += Dir[Rails.root.join('config', 'locales', '**', '*.{rb,yml}')]
     config.i18n.default_locale = :en
-    #Quy ước en: English, vi: Tiếng Việt, ja: Tiếng Nhật
-    config.i18n.available_locales = [:en, :vi, :ja]
+    # Quy ước en: English, vi: Tiếng Việt, ja: Tiếng Nhật
+    config.i18n.available_locales = %i[en vi ja]
     config.time_zone = 'Asia/Ho_Chi_Minh'
+    # config.active_job.queue_adapter = :delayed_job
   end
 end

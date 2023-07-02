@@ -12,14 +12,16 @@ class Apply < ApplicationRecord
 
   def unique_job_id_within_user_id_and_time
     three_months_ago = 3.months.ago
-    if Apply.exists?(job_id: job_id, user_id: user_id)
-      errors.add(:job_id, "has already been taken within the scope of user_id") unless Apply.where(job_id: job_id, user_id: user_id).where("created_at > ?", three_months_ago).count.zero?
-    end
+    return unless Apply.exists?(job_id: job_id, user_id: user_id)
+
+    errors.add(:job_id, 'has already been taken within the scope of user_id') unless Apply.where(job_id: job_id, user_id: user_id).where(
+'created_at > ?', three_months_ago
+).count.zero?
   end
 
   def user_not_register_done
-    if user.full_name == "update_later"
-      errors.add(:base, "Cannot apply if full_name is 'update_later'")
-    end
+    return unless user.full_name == 'update_later'
+
+    errors.add(:base, "Cannot apply if full_name is 'update_later'")
   end
 end

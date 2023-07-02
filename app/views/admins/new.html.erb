@@ -10,7 +10,7 @@
         <header class="modal__login-title">
           <h3>Admin</h3>
         </header>
-        <%= form_for(Admin.new,url: admin_login_path  ,html: { method: :post }) do |f| %>
+        <%= form_for(Admin.new,url: login_path  ,html: { method: :post }) do |f| %>
           <%flash.each do |name,message|%>
             <%= content_tag :div,message, class: 'name error1'%>
           <%end%>
@@ -30,6 +30,6 @@
 <%else%>
   <div class="min-body">
     <h3>Bạn đã đăng nhập admin</h3>
-     <%=link_to 'Go to DASHBOARD',admin_applies_path, class:'apply-btn finish-page'%>
+     <%=link_to 'Go to DASHBOARD',applies_path, class:'apply-btn finish-page'%>
   </div>
 <%end%>

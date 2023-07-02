@@ -13,6 +13,7 @@
     = paginate @job_list, window: 1 
     hr
     ul.lastest_job-list.row.justify-content-md-center.bg-content-job
+      
       - @search.each do |job|
         - cache job do
           = render job

@@ -9,7 +9,7 @@ class CvUploader < CarrierWave::Uploader::Base
 
   # Limit the maximum file size to 5MB
   def size_range
-    1.byte..5.megabytes
+    (1.byte)..(5.megabytes)
   end
 
   # Choose what kind of storage to use for this uploader:

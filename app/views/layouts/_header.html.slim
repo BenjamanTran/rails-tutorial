@@ -7,7 +7,7 @@ header
     .head_block#head_block
       - if @current_admin.nil?
           .block_account
-            - if user_signed_in? && current_user.full_name != "update_later"
+            - if user_signed_in?
                 = link_to my_page_path , class: 'account_login change-button' 
                   i.fa-solid.fa-user
                   | My page 
@@ -24,8 +24,8 @@ header
           .block_notify
            = render partial: 'layouts/total_favorite', cached: true
       -else
-          =link_to 'DASHBOARD',admin_applies_path, class: "account_register head-admin-dashboard"     
-          = button_to admin_logout_path, method: :delete, class: 'account_register change-button head-admin-logout'
+          =link_to 'DASHBOARD',applies_path, class: "account_register head-admin-dashboard"     
+          = button_to logout_path, method: :delete, class: 'account_register change-button head-admin-logout'
             i.fa-solid.fa-right-to-bracket
             | LOGOUT 
 = javascript_include_tag "header_menu"

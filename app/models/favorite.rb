@@ -1,5 +1,5 @@
 class Favorite < ApplicationRecord
-    belongs_to :job
-    belongs_to :user
-    validates :job_id, uniqueness: { scope: :user_id }
+  belongs_to :job
+  belongs_to :user
+  validates :job_id, uniqueness: { scope: :user_id }
 end

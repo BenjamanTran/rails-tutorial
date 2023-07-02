@@ -124,5 +124,6 @@ gem 'turbolinks', '~> 2.5', '>= 2.5.3'
 gem 'jquery-ui-rails'
 gem 'mechanize', '~> 2.9', '>= 2.9.1'
 gem 'nokogiri', '~> 1.15', '>= 1.15.2'
-
- 
+gem 'delayed_job_active_record', '~> 4.1', '>= 4.1.1'
+gem 'delayed_job', '~> 4.1', '>= 4.1.2'
+gem 'daemons'

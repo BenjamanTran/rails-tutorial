@@ -9,7 +9,7 @@ class UsersController < ApplicationController
   end
 
   def update
-    params[:user][:password].blank? ? change_password = false : change_password = true
+    change_password = !params[:user][:password].blank?
     # params[:user][:cv]=current_user.cv if params[:user][:cv].blank?
     if current_user.valid_password?(params[:user][:current_password])
       if current_user.update(user_params)
@@ -23,7 +23,7 @@ class UsersController < ApplicationController
         render :edit
       end
     else
-      flash.now[:danger] = "Your old password is not correct."
+      flash.now[:danger] = 'Your old password is not correct.'
       render :edit
     end
   end
@@ -31,9 +31,7 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    if params[:user][:password].blank?
-      params[:user][:password] = params[:user][:current_password]
-    end
+    params[:user][:password] = params[:user][:current_password] if params[:user][:password].blank?
     params.require(:user).permit(:full_name, :cv, :password)
   end
 
