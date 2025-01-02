@@ -6,7 +6,7 @@
 #
 default: &default
   adapter: mysql2
-  host: localhost
+  host: <%= ENV["MSQL_HOST"] %>
   port: 3306
   username: <%= ENV["MSQL_USER"] %>
   password: <%= ENV["MSQL_PASSWORD"] %>
@@ -25,4 +25,3 @@ test:
 production:
   <<: *default
   database: venjob_product
-
